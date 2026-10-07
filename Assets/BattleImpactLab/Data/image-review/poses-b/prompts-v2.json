@@ -1,0 +1,31 @@
+{
+  "tool": "built-in image_gen",
+  "version": 2,
+  "status": "pending user approval; no runtime assignment",
+  "requested_size": "1536x1536",
+  "transparent_background": true,
+  "references": [
+    "C:/_UnityProjects/ProjectBS/Assets/ImagesGenerated/Character/animation/character.seojin.1/idle/frame-00.png",
+    "C:/_UnityProjects/ProjectBS/Assets/ImagesGenerated/Character/portrait/character.seojin.1.portrait.png"
+  ],
+  "poses": [
+    {
+      "id": "kung",
+      "prompt": "Use case: precise-object-edit. Asset type: transparent Seojin attack Sprite, final edge cleanup v2. Image1 is EDIT TARGET; images2/3 only reference character identity. Preserve the image1 EXACT same young Korean swordsman face/topknot/compact proportions, ivory mottled watercolor robe, slate lapel and long blue-gray sash, brown trousers, white calf wraps/sandals, one left lamellar pauldron, pouch, empty scabbard and ONE drawn sword. Preserve EXACT same committed kung pose and camera, muted watercolor/dry-ink illustration and costume colors.\nSINGLE CLEANUP TASK: remove ALL thin bright RED/YELLOW/GREEN/MAGENTA/CYAN rainbow color fringes and stray neon colored pixels around clothing, sleeves, arms, hair, face, legs, sword and all silhouette boundaries. Rebuild affected edges using only the natural neutral dark brown/gray dry-ink outline and softly antialiased true transparent alpha. Remove ALL stray pixels outside the figure/weapon, including nearly transparent outer pixels. No halo or colored rim, no white fringe, no black solid background. Preserve fine watercolor details INSIDE the figure.\nKeep original pose/placement/scale; ensure body, soles and sword all fully contained with transparent margin.\nOne square transparent output, request1536x1536; genuine transparent_background=true. No text, labels, HUD, VFX, ground shadow, background, borders or extra objects. Keep the empty scabbard with no extra hilt.",
+      "original_path": "C:/Users/machal89/.codex/generated_images/01a0f6df-748c-7022-80c5-a3efad0d72cf/exec-235efc43-e5db-4c5a-a5d5-bcaa14363d9b.png",
+      "source_v1": "Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/SeojinPoses/B/seojin-kung-v1.png"
+    },
+    {
+      "id": "deo",
+      "prompt": "Use case: precise-object-edit. Asset type: transparent Seojin attack Sprite, final edge cleanup v2. Image1 is EDIT TARGET; images2/3 only reference character identity. Preserve the image1 EXACT same young Korean swordsman face/topknot/compact proportions, ivory mottled watercolor robe, slate lapel and long blue-gray sash, brown trousers, white calf wraps/sandals, one left lamellar pauldron, pouch, empty scabbard and ONE drawn sword. Preserve EXACT same committed deo pose and camera, muted watercolor/dry-ink illustration and costume colors.\nSINGLE CLEANUP TASK: remove ALL thin bright RED/YELLOW/GREEN/MAGENTA/CYAN rainbow color fringes and stray neon colored pixels around clothing, sleeves, arms, hair, face, legs, sword and all silhouette boundaries. Rebuild affected edges using only the natural neutral dark brown/gray dry-ink outline and softly antialiased true transparent alpha. Remove ALL stray pixels outside the figure/weapon, including nearly transparent outer pixels. No halo or colored rim, no white fringe, no black solid background. Preserve fine watercolor details INSIDE the figure.\nKeep same pose, but uniformly reduce the WHOLE existing character plus sword/scabbard enough to leave at least 5% canvas margin on every side (especially RIGHT sword tip); center this existing silhouette within transparent canvas. Do not change anatomy or pose or make only sword shorter.\nOne square transparent output, request1536x1536; genuine transparent_background=true. No text, labels, HUD, VFX, ground shadow, background, borders or extra objects. Keep the empty scabbard with no extra hilt.",
+      "original_path": "C:/Users/machal89/.codex/generated_images/01a0f6df-748c-7022-80c5-a3efad0d72cf/exec-19789a0d-d342-4846-9f67-564dd41e1b93.png",
+      "source_v1": "Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/SeojinPoses/B/seojin-deo-v1.png"
+    },
+    {
+      "id": "reo",
+      "prompt": "Use case: precise-object-edit. Asset type: transparent Seojin attack Sprite, final edge cleanup v2. Image1 is EDIT TARGET; images2/3 only reference character identity. Preserve the image1 EXACT same young Korean swordsman face/topknot/compact proportions, ivory mottled watercolor robe, slate lapel and long blue-gray sash, brown trousers, white calf wraps/sandals, one left lamellar pauldron, pouch, empty scabbard and ONE drawn sword. Preserve EXACT same committed reo pose and camera, muted watercolor/dry-ink illustration and costume colors.\nSINGLE CLEANUP TASK: remove ALL thin bright RED/YELLOW/GREEN/MAGENTA/CYAN rainbow color fringes and stray neon colored pixels around clothing, sleeves, arms, hair, face, legs, sword and all silhouette boundaries. Rebuild affected edges using only the natural neutral dark brown/gray dry-ink outline and softly antialiased true transparent alpha. Remove ALL stray pixels outside the figure/weapon, including nearly transparent outer pixels. No halo or colored rim, no white fringe, no black solid background. Preserve fine watercolor details INSIDE the figure.\nKeep same pose, but uniformly reduce the WHOLE existing character plus sword/scabbard enough to leave at least 5% canvas margin on every side (especially LEFT sword tip and RIGHT fingertips); center this existing silhouette within transparent canvas. Do not change anatomy or pose or make only sword shorter.\nOne square transparent output, request1536x1536; genuine transparent_background=true. No text, labels, HUD, VFX, ground shadow, background, borders or extra objects. Keep the empty scabbard with no extra hilt.",
+      "original_path": "C:/Users/machal89/.codex/generated_images/01a0f6df-748c-7022-80c5-a3efad0d72cf/exec-84b2491b-7535-4521-be3a-cee8fa1de8a8.png",
+      "source_v1": "Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/SeojinPoses/B/seojin-reo-v1.png"
+    }
+  ]
+}

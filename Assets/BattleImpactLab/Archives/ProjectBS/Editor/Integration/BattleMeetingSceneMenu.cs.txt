@@ -1,0 +1,29 @@
+#if UNITY_EDITOR
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+namespace BattleImpactLab
+{
+    public static class BattleMeetingSceneMenu
+    {
+        public const string SceneRoot = "Assets/Prototypes/BattleImpactLab/Scenes/";
+        [MenuItem("Tools/Battle Impact Lab/Meeting/1 - Rhythm Reaction")]
+        public static void Open1() { Open("BattleOption1.unity"); }
+        [MenuItem("Tools/Battle Impact Lab/Meeting/2 - Sharp Side Depth")]
+        public static void Open2() { Open("BattleOption2.unity"); }
+        [MenuItem("Tools/Battle Impact Lab/Meeting/3 - Ink Hybrid")]
+        public static void Open3() { Open("BattleOption3.unity"); }
+        static void Open(string name)
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                EditorUtility.DisplayDialog("Battle Meeting", "Stop Play Mode before changing the prototype scene.", "OK");
+                return;
+            }
+            if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+                EditorSceneManager.OpenScene(SceneRoot + name);
+        }
+    }
+}
+#endif

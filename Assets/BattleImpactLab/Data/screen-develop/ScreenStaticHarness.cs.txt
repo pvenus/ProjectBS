@@ -1,0 +1,266 @@
+// Standalone harness: compiles the real presentation sources with minimal Unity
+// value/lifecycle stubs. It cannot prove render-pipeline or Editor behavior.
+using System;
+using System.Reflection;
+using BattleImpactLab;
+using UnityEngine;
+
+static class ScreenStaticHarness
+{
+    static void Call(object value, string name) => value.GetType().GetMethod(name, BindingFlags.Instance | BindingFlags.NonPublic).Invoke(value, null);
+    static T Field<T>(object value, string name) => (T)value.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(value);
+    static void Check(bool result, string message) { if (!result) throw new Exception(message); }
+    static void Near(float actual, float expected, string message) => Check(Math.Abs(actual - expected) < .0001f, message + $" ({actual} vs {expected})");
+    static void Frame(NativeCameraEffect effect) { effect.RemoveBeforeNativeUpdate(); Call(effect, "LateUpdate"); }
+    static void Main()
+    {
+        var target = new Camera { orthographicSize = 5 };
+        var camera = new NativeCameraEffect { Target = target };
+        camera.ClampPosition = (c, p) => new Vector3(Mathf.Clamp(p.x, -2, 2), Mathf.Clamp(p.y, -2, 2), p.z);
+        Call(camera, "OnEnable");
+        camera.BeginComboZoom(0, .8f, .2f); camera.Tick(.2); Frame(camera);
+        Near(target.orthographicSize, 4, "combo zoom reached held scale");
+        Camera.Rendered(target); Near(target.orthographicSize, 5, "render completion restores native size");
+        for (int i = 0; i < 200; i++)
+        {
+            camera.RemoveBeforeNativeUpdate();
+            target.transform.position = new Vector3(1, 1, -10); // Native follow/focus baseline.
+            target.orthographicSize = 5 + i * .01f;
+            camera.Tick(.2 + i * .01); Call(camera, "LateUpdate");
+            Near(target.orthographicSize, (5 + i * .01f) * .8f, "held zoom follows new native baseline");
+            UnityEngine.Rendering.RenderPipelineManager.Rendered(target);
+            Near(target.orthographicSize, 5 + i * .01f, "SRP render restores without accumulated zoom");
+            Near(target.transform.position.x, 1, "no position drift");
+        }
+        camera.EndComboZoom(3, .2f); camera.Tick(3.2); Frame(camera);
+        Near(target.orthographicSize, 6.99f, "completion restore reaches baseline");
+        camera.BeginComboZoom(4, .8f, .2f); camera.Tick(4.2); Frame(camera);
+        float frozenSize = target.orthographicSize;
+        camera.Tick(4.2); Frame(camera); Near(target.orthographicSize, frozenSize, "frozen shared clock holds zoom");
+        camera.Shake(4.2, 1, 1); target.transform.position = new Vector3(2, 2, -10);
+        Frame(camera); Check(target.transform.position.x <= 2 && target.transform.position.y <= 2, "native bounds constrain shake");
+        camera.Clear(); Near(target.orthographicSize, 6.99f, "clear immediately restores size"); Near(target.transform.position.y, 2, "clear restores clamped additive delta");
+        camera.ClampPosition = null; camera.Shake(5, 1, 1); Frame(camera);
+        Near(target.transform.position.y, 2, "missing native clamp suppresses camera displacement");
+        camera.Clear(); camera.BeginComboZoom(6, .8f, .2f); camera.Tick(6.2); Frame(camera);
+        target.enabled = false; Call(camera, "Update"); target.enabled = true; Frame(camera);
+        Near(target.orthographicSize, 6.99f, "camera off/on does not replay held zoom");
+        camera.BeginComboZoom(7, .8f, .2f); camera.Tick(7.2); Frame(camera); Call(camera, "OnDisable");
+        Near(target.orthographicSize, 6.99f, "component off restores immediately"); Call(camera, "OnEnable"); Frame(camera);
+        Near(target.orthographicSize, 6.99f, "component on does not replay");
+
+        var bus = new NativePresentationEvents(); var flash = new NativeScreenFlashEffect();
+        var options = new NativeEffectOptions { CameraEffect = camera, Particles = new NativeParticleEffect() };
+        var screen = new NativeScreenPresentation { Events = bus, CameraEffect = camera, FlashEffect = flash, LegacyOptions = options };
+        options.ScreenPresentation = screen; Call(screen, "OnEnable");
+        bus.PublishBasic(new NativeAttackCue { At = 8 }); Check(!Field<bool>(flash, "flashing"), "basic flash optional default off");
+        bus.PublishCommand(new NativeAttackCue { At = 8, SubHitIndex = 1 }); Check(!Field<bool>(flash, "flashing"), "step frequency skips later subhits");
+        bus.PublishCommand(new NativeAttackCue { At = 8, SubHitIndex = 0 }); Check(Field<bool>(flash, "flashing"), "actual first command fires flash");
+        bus.Tick(8.04); float frozenAlpha = Field<float>(flash, "alpha"); bus.Tick(8.04);
+        Near(Field<float>(flash, "alpha"), frozenAlpha, "flash lifetime freezes on shared clock");
+        bus.Tick(8.2); Check(!Field<bool>(flash, "flashing"), "flash lifetime expires");
+        screen.CommandFlashFrequency = NativeCommandFlashFrequency.EverySubHit;
+        bus.PublishCommand(new NativeAttackCue { At = 9, SubHitIndex = 1 }); Check(Field<bool>(flash, "flashing"), "subhit mode fires later subhit");
+        flash.Clear(); screen.HitFlash.Enabled = true;
+        bus.PublishDamage(new NativeDamageCue { Damage = 0, At = 10 }); Check(!Field<bool>(flash, "flashing"), "zero damage creates no hit flash");
+        bus.PublishDamage(new NativeDamageCue { Damage = float.NaN, At = 10 }); Check(!Field<bool>(flash, "flashing"), "invalid damage creates no hit flash");
+        bus.PublishDamage(new NativeDamageCue { Damage = 1, At = 10 }); Check(Field<bool>(flash, "flashing"), "positive actual damage creates hit flash");
+        bus.PublishCancelled(10); Check(!Field<bool>(flash, "flashing"), "cancel clears live flash");
+        bus.PublishComboStarted("op-a", 11); bus.Tick(11.2); Frame(camera);
+        Near(target.orthographicSize, 6.99f * .88f, "bus starts default combo zoom");
+        options.Tick(11.2); Frame(camera); Near(target.orthographicSize, 6.99f * .88f, "legacy Off mode does not cancel bus zoom");
+        bus.PublishComboCompleted(12); bus.Tick(12.2); Frame(camera);
+        Near(target.orthographicSize, 6.99f, "bus completion restores held zoom");
+        screen.CameraEnabled = false; Call(screen, "Update");
+        bus.PublishComboStarted("op-b", 13); screen.CameraEnabled = true; bus.Tick(13.2); Frame(camera);
+        Near(target.orthographicSize, 6.99f, "master off/on never replays an old start");
+        screen.FlashEnabled = false; Call(screen, "Update"); bus.PublishCommand(new NativeAttackCue { At = 14 });
+        Check(!Field<bool>(flash, "flashing"), "flash master off blocks receipts"); screen.FlashEnabled = true;
+        Call(screen, "OnDisable"); screen.enabled = false; bus.PublishCommand(new NativeAttackCue { At = 15 });
+        Check(!Field<bool>(flash, "flashing"), "disabled subscriber detaches"); screen.enabled = true; Call(screen, "OnEnable");
+        Check(!Field<bool>(flash, "flashing"), "re-enable does not replay missed events");
+        bus.PublishCommand(new NativeAttackCue { At = 16 }); Call(options, "OnDisable");
+        Check(!Field<bool>(flash, "flashing"), "legacy options component disable clears screen immediately");
+        // New actual-commit step tuning and pulse regression boundaries.
+        bus.PublishCancelled(16);
+        screen.UseCommandStepEffects = true;
+        screen.CommandFlash.Alpha = .08f;
+        screen.CommandFlash.Duration = .08f;
+        screen.CommandFlashFrequency = NativeCommandFlashFrequency.EverySubHit;
+        bus.PublishComboStarted("pulse-combo", 20); bus.Tick(20.2); Frame(camera);
+        float nativeBase = 6.99f;
+        Near(target.orthographicSize, nativeBase * .88f, "step setup retains held combo frame");
+        for (int step = 0; step < 8; step++)
+        {
+            double at = 21 + step;
+            bus.PublishCommand(new NativeAttackCue { IsCombo = true, StepIndex = step, SubHitIndex = 0, At = at });
+            Near(Field<float>(flash, "alpha"), .08f * screen.CommandSteps[step].FlashAlphaMultiplier,
+                "each real syllable uses Inspector flash multiplier " + step);
+            bus.Tick(at + .04); Frame(camera);
+            Near(target.orthographicSize, nativeBase * .88f * screen.CommandSteps[step].ZoomPulseScale,
+                "each pulse is relative to held zoom " + step);
+            float frozen = target.orthographicSize;
+            bus.Tick(at + .04); Frame(camera);
+            Near(target.orthographicSize, frozen, "step pulse freezes under shared clock " + step);
+            bus.Tick(at + .2); Frame(camera);
+            Near(target.orthographicSize, nativeBase * .88f, "pulse restores held zoom rather than 1 " + step);
+        }
+        bus.PublishCommand(new NativeAttackCue { IsCombo = true, StepIndex = 7, At = 30 });
+        bus.PublishComboCompleted(30);
+        bus.Tick(30.04); Frame(camera);
+        Check(target.orthographicSize < nativeBase, "final pulse survives same-tick combo completion");
+        Check(Field<bool>(camera, "comboPulse"), "completion keeps actual last-note pulse alive");
+        bus.Tick(30.3); Frame(camera); Near(target.orthographicSize, nativeBase, "completion and pulse converge to native baseline");
+
+        camera.BeginComboZoom(31, .88f, .01f); camera.Tick(31.01);
+        camera.PulseComboZoom(31.01, .9f, .04f, .02f, .1f); camera.Tick(31.03); Frame(camera);
+        float interrupted = target.orthographicSize;
+        camera.PulseComboZoom(31.03, .95f, .04f, 0, .1f); Frame(camera);
+        Near(target.orthographicSize, interrupted, "overlapping note starts at live pulse factor without jump");
+        camera.Tick(31.2); Frame(camera); Near(target.orthographicSize, nativeBase * .88f, "overlap cannot accumulate scale");
+        camera.PulseComboZoom(31.2, .9f, .04f, .02f, .1f); camera.Tick(31.25); Frame(camera);
+        screen.ZoomPulseOnCommand = false; bus.Tick(31.25); Frame(camera);
+        Near(target.orthographicSize, nativeBase * .88f, "pulse toggle clears contribution but retains combo zoom");
+        screen.ZoomPulseOnCommand = true; bus.Tick(31.25); Frame(camera);
+        Near(target.orthographicSize, nativeBase * .88f, "pulse re-enable does not replay old note");
+        screen.CommandSteps[0].Enabled = false; flash.Clear(); camera.CancelShake();
+        bus.PublishCommand(new NativeAttackCue { IsCombo = true, StepIndex = 0, At = 32 });
+        Check(!Field<bool>(flash, "flashing") && !Field<bool>(camera, "comboPulse") && !Field<bool>(camera, "commandShaking"),
+            "per-syllable disabled blocks only new step presentation");
+        screen.CommandSteps[0].Enabled = true;
+        screen.ShakeOnDamage = screen.ShakeOnCompleted = screen.ShakeOnCommand = false;
+        bus.PublishCommand(new NativeAttackCue { IsCombo = true, StepIndex = 0, At = 33 });
+        Check(!Field<bool>(camera, "commandShaking"), "cast shake is independently optional");
+        flash.Clear(); screen.HitFlash.Enabled = true;
+        bus.PublishDamage(new NativeDamageCue { Damage = float.PositiveInfinity, At = 33 });
+        Check(!Field<bool>(flash, "flashing"), "nonfinite receipt does not produce hit effect");
+        bus.PublishCancelled(33); Frame(camera); Near(target.orthographicSize, nativeBase, "cancellation clears held plus pulsed zoom immediately");
+        screen.ZoomOnComboStart = false;
+        bus.PublishComboStarted("pulse-only", 34);
+        bus.PublishCommand(new NativeAttackCue { IsCombo = true, StepIndex = 0, At = 34 });
+        bus.Tick(34.04); Frame(camera);
+        Near(target.orthographicSize, nativeBase * screen.CommandSteps[0].ZoomPulseScale,
+            "command pulse works independently when start zoom disabled");
+        screen.CameraEnabled = false; Call(screen, "Update"); Frame(camera);
+        Near(target.orthographicSize, nativeBase, "camera master clears pulse immediately");
+        screen.CameraEnabled = true; bus.Tick(34.04); Frame(camera);
+        Near(target.orthographicSize, nativeBase, "camera master re-enable has no pulse replay");
+        camera.PulseComboZoom(35, .9f, .04f, 0, .1f); camera.Tick(35.04); Frame(camera);
+        var replacementCamera = new Camera { orthographicSize = 8 };
+        camera.Target = replacementCamera; Frame(camera);
+        Near(target.orthographicSize, nativeBase, "replacing target restores prior camera");
+        Near(replacementCamera.orthographicSize, 8, "new target does not inherit old pulse");
+        camera.Target = target; Frame(camera);
+        screen.UseCommandStepEffects = false; screen.CommandSteps = null; flash.Clear();
+        bus.PublishCommand(new NativeAttackCue { IsCombo = true, StepIndex = 7, At = 36 });
+        Near(Field<float>(flash, "alpha"), .08f, "legacy command flash preserved with tuning disabled");
+        screen.UseCommandStepEffects = true; flash.Clear();
+        bus.PublishCommand(new NativeAttackCue { IsCombo = true, StepIndex = 99, At = 37 });
+        Near(Field<float>(flash, "alpha"), .08f, "missing or invalid profile safely uses legacy flash");
+        screen.CommandSteps = NativeCommandScreenStep.CreateDefaults(); screen.ShakeOnCommand = screen.ShakeOnDamage = true;
+        bus.PublishDamage(new NativeDamageCue { Damage = 1, At = 38 });
+        bus.PublishCommand(new NativeAttackCue { IsCombo = true, StepIndex = 0, At = 38 });
+        Check(Field<bool>(camera, "shaking") && Field<bool>(camera, "commandShaking"), "hit and cast shake channels coexist");
+        Near(Field<float>(camera, "shakeStrength"), screen.HitShakeStrength, "cast cannot weaken confirmed hit shake");
+        screen.ShakeOnCommand = false; bus.Tick(38.02);
+        Check(Field<bool>(camera, "shaking") && !Field<bool>(camera, "commandShaking"), "cast switch clears only cast channel");
+        screen.ShakeOnCommand = true; bus.Tick(38.02);
+        Check(!Field<bool>(camera, "commandShaking"), "cast switch re-enable has no old receipt replay");
+        bus.PublishCancelled(39);
+        camera.BeginComboZoom(40, .88f, .01f); camera.Tick(40.01);
+        for (int i = 0; i < 200; i++)
+        {
+            double at = 40.1 + i * .03;
+            camera.RemoveBeforeNativeUpdate();
+            target.transform.position = new Vector3(.5f, .5f, -10);
+            float baseline = 5 + i * .01f; target.orthographicSize = baseline;
+            camera.PulseComboZoom(at, .97f, .035f, .01f, .1f);
+            camera.Tick(at + .02); Call(camera, "LateUpdate");
+            Check(target.orthographicSize > baseline * .8f && target.orthographicSize < baseline,
+                "200 overlap frames remain a relative contribution");
+            Camera.Rendered(target);
+            Near(target.orthographicSize, baseline, "200 overlap frames restore changing native size");
+            Near(target.transform.position.x, .5f, "200 overlap frames restore native position");
+        }
+        Call(screen, "OnDisable"); Call(camera, "OnDisable");
+        Console.WriteLine("PASS new step screen: 8 actual syllables, frozen pulse, held-frame restoration, same-tick final completion, overlap continuity/no scale accumulation, pulse-only start, independent switches/no replay, target replacement, null/invalid profile and finite damage.");
+        Console.WriteLine("PASS screen lifecycle: native baseline/render restoration, 200-frame no drift, bounds callback, missing clamp, frozen shared clock, positive damage gating, command frequency, legacy ownership, cancel, independent switches and no replay.");
+    }
+}
+
+namespace BattleImpactLab
+{
+    // Particle behavior is outside this harness; real options code is compiled.
+    public sealed class NativeParticleEffect : MonoBehaviour
+    {
+        public void Emit(Vector3 p, Vector2 d, double at, NativeParticleKind k, Sprite s, float scale, Color c, float lifetime) { }
+        public void Tick(double at) { }
+        public void Clear() { }
+    }
+}
+namespace UnityEngine
+{
+    public class MonoBehaviour
+    {
+        public bool enabled = true; public bool isActiveAndEnabled => enabled;
+        public GameObject gameObject = new GameObject(); public Transform transform => gameObject.transform;
+    }
+    public class GameObject
+    {
+        public Transform transform = new Transform(); public GameObject(string name = "") { }
+        public T AddComponent<T>() where T : new() => new T();
+    }
+    public class Transform { public Vector3 position; public void SetParent(Transform parent, bool world) { } }
+    public class Camera : MonoBehaviour
+    {
+        public static Camera main; public bool orthographic = true; public float orthographicSize;
+        public static event Action<Camera> onPostRender; public static void Rendered(Camera c) => onPostRender?.Invoke(c);
+    }
+    public class Sprite { } public class AnimationClip { }
+    public struct Vector2 { public float x, y; public Vector2(float x, float y) { this.x=x; this.y=y; } }
+    public struct Vector3
+    {
+        public float x,y,z; public Vector3(float x,float y,float z) { this.x=x;this.y=y;this.z=z; }
+        public static Vector3 zero => new Vector3();
+        public static Vector3 operator +(Vector3 a, Vector3 b) => new Vector3(a.x+b.x,a.y+b.y,a.z+b.z);
+        public static Vector3 operator -(Vector3 a, Vector3 b) => new Vector3(a.x-b.x,a.y-b.y,a.z-b.z);
+        public static Vector3 operator *(Vector3 a,float b) => new Vector3(a.x*b,a.y*b,a.z*b);
+    }
+    public struct Color
+    {
+        public float r,g,b,a; public Color(float r,float g,float b,float a=1) {this.r=r;this.g=g;this.b=b;this.a=a;}
+        public static Color white => new Color(1,1,1);
+    }
+    public static class Mathf
+    {
+        public const float PI = (float)Math.PI;
+        public static float Clamp(float v,float min,float max) => Math.Max(min,Math.Min(max,v));
+        public static float Clamp01(float v) => Clamp(v,0,1);
+        public static float Min(float a,float b) => Math.Min(a,b); public static float Max(float a,float b) => Math.Max(a,b);
+        public static float Lerp(float a,float b,float t) => a+(b-a)*Clamp01(t);
+        public static float SmoothStep(float a,float b,float t) { t=Clamp01(t);return Lerp(a,b,t*t*(3-2*t)); }
+        public static float Sin(float v) => (float)Math.Sin(v); public static float Cos(float v) => (float)Math.Cos(v);
+        public static bool Approximately(float a,float b) => Math.Abs(a-b)<.000001f;
+    }
+    public static class Application { public static bool isPlaying = true; }
+    public class DefaultExecutionOrder : Attribute { public DefaultExecutionOrder(int i) { } }
+    public class Tooltip : Attribute { public Tooltip(string s) { } }
+    public class Header : Attribute { public Header(string s) { } }
+    public class Min : Attribute { public Min(float f) { } }
+    public class Range : Attribute { public Range(float a,float b) { } }
+    public class Texture2D { public static Texture2D whiteTexture = new Texture2D(); }
+    public class Event { public static Event current = new Event(); public EventType type; }
+    public enum EventType { Repaint }
+    public struct Rect { public Rect(float x,float y,float w,float h) { } }
+    public static class GUI { public static Color color; public static int depth; public static void DrawTexture(Rect r,Texture2D t) { } }
+    public static class Screen { public static int width=1920,height=1080; }
+}
+namespace UnityEngine.Rendering
+{
+    public struct ScriptableRenderContext { }
+    public static class RenderPipelineManager
+    {
+        public static event Action<ScriptableRenderContext,UnityEngine.Camera> endCameraRendering;
+        public static void Rendered(UnityEngine.Camera c) => endCameraRendering?.Invoke(default,c);
+    }
+}

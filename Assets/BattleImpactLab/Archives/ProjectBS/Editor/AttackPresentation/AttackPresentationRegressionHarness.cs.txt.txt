@@ -1,0 +1,92 @@
+using System;
+using BattleImpactLab;
+
+// The native ApplyPresentation/RestoreAndHide method bodies are read directly from
+// the production source by the runner. Only Unity renderer carriers are stubbed.
+sealed class RendererCarrier
+{
+    public bool enabled = true, forceRenderingOff, flipX, flipY;
+    public object sprite, sharedMaterial, color, sortingLayerID, sortingOrder, maskInteraction;
+    public TransformCarrier transform = new TransformCarrier();
+    public void GetPropertyBlock(MaterialPropertyBlock block) { }
+    public void SetPropertyBlock(MaterialPropertyBlock block) { }
+}
+sealed class TransformCarrier { public object localPosition, localRotation, localScale; }
+sealed class MaterialPropertyBlock { }
+sealed class Vector3
+{
+    public Vector3(float x, float y, float z) { }
+    public static Vector3 zero = new Vector3(0,0,0), one = new Vector3(1,1,1);
+}
+static class Quaternion { public static object identity = new object(); }
+sealed class NativeVisibilityOwner
+{
+    public RendererCarrier sourceRenderer = new RendererCarrier();
+    public RendererCarrier proxyRenderer = new RendererCarrier { enabled = false };
+    bool sourceEnabledBeforeProxy;
+    float multiplier = 1.35f;
+    MaterialPropertyBlock propertyBlock;
+    /*NATIVE_APPLY*/
+    /*NATIVE_RESTORE*/
+    public void Tick() => ApplyPresentation();
+    public void Restore() => RestoreAndHide();
+}
+static class RegressionProgram
+{
+    static int checks;
+    static void Check(bool value, string name)
+    { checks++; if (!value) throw new Exception(name); }
+    public static void Main()
+    {
+        var legacy = new NativeVisibilityOwner(); legacy.Tick();
+        Check(!legacy.sourceRenderer.enabled && legacy.proxyRenderer.enabled, "Native initial source/proxy state");
+        // Old victim lease hides both enabled flags, then restores its saved baseline.
+        legacy.sourceRenderer.enabled = false; legacy.proxyRenderer.enabled = false;
+        legacy.Tick();
+        legacy.sourceRenderer.enabled = false; legacy.proxyRenderer.enabled = true;
+        legacy.Tick();
+        Check(!legacy.sourceRenderer.enabled && !legacy.proxyRenderer.enabled, "Legacy lease reproduces native baseline contamination");
+        legacy.Restore();
+        Check(!legacy.sourceRenderer.enabled, "Contaminated native baseline survives restore");
+
+        var nativeOnly = new NativeVisibilityOwner(); nativeOnly.Tick();
+        for (int frame = 0; frame < 12; frame++) nativeOnly.Tick();
+        Check(nativeOnly.proxyRenderer.enabled, "Removing victim lease preserves native visibility across repeated hits");
+        nativeOnly.Restore();
+        Check(nativeOnly.sourceRenderer.enabled, "Native original restores correctly without victim lease");
+
+        var renderOnly = new NativeVisibilityOwner(); renderOnly.Tick();
+        renderOnly.sourceRenderer.forceRenderingOff = renderOnly.proxyRenderer.forceRenderingOff = true;
+        for (int frame = 0; frame < 12; frame++) renderOnly.Tick();
+        Check(renderOnly.proxyRenderer.enabled, "Render-only suppression does not contaminate enabled baseline");
+        renderOnly.sourceRenderer.forceRenderingOff = renderOnly.proxyRenderer.forceRenderingOff = false;
+        renderOnly.Tick(); renderOnly.Restore();
+        Check(renderOnly.sourceRenderer.enabled, "Render-only cleanup preserves native restore");
+
+        var expected = new[] { NativeAttackPoseKey.Dung, NativeAttackPoseKey.Gi, NativeAttackPoseKey.Deok,
+            NativeAttackPoseKey.Kung, NativeAttackPoseKey.Deo, NativeAttackPoseKey.Reo, NativeAttackPoseKey.Reo, NativeAttackPoseKey.Reo };
+        for (int step = 0; step < 8; step++)
+            Check(NativeAttackPoseSelection.TryMap(step, out var key) && key == expected[step], "Syllable mapping " + step);
+        Check(!NativeAttackPoseSelection.TryMap(-1, out _) && !NativeAttackPoseSelection.TryMap(8, out _), "Out of range steps reject");
+        Check(!NativeAttackPoseSelection.CanReplace(true,true,false,true,true,true), "Unapproved images never replace even when populated");
+        Check(!NativeAttackPoseSelection.CanReplace(true,true,true,false,true,true), "Missing Sprite retains native fallback despite available clip");
+        Check(NativeAttackPoseSelection.CanReplace(true,true,true,true,false,true), "Approved Sprite can replace without body clip");
+        Check(NativeAttackPoseSelection.CanReplace(true,false,false,false,true,true), "Default uses existing clip without image approval");
+        Check(!NativeAttackPoseSelection.CanReplace(false,true,true,true,true,true), "Disabled component never replaces");
+        Check(!NativeAttackPoseSelection.CanReplace(true,true,true,true,true,false), "Missing native visual never suppresses body");
+        Check(!NativeAttackPoseSelection.CanReplace(true,false,true,true,false,true), "Missing default clip falls back");
+        Check(NativeCommandMotionPolicy.Distance(5f, 1.5f) == 1.5f, "Oversized step cannot exceed the command distance cap");
+        Check(NativeCommandMotionPolicy.Distance(-1, 1.5f) == 0 && NativeCommandMotionPolicy.Distance(float.NaN, 1.5f) == 0,
+            "Invalid movement distance is rejected");
+        Check(NativeCommandMotionPolicy.Step(1, 4, 3, .05f) == .2f, "Three second stall cannot become a catch-up leap");
+        Check(Math.Abs(NativeCommandMotionPolicy.Step(.08f, 4, .05f, .05f) - .08f) < .0001f, "Last step never overshoots remaining distance");
+        Check(NativeCommandMotionPolicy.Step(1, 4, 0, .05f) == 0 && NativeCommandMotionPolicy.Step(1, 4, -1, .05f) == 0,
+            "Paused or reversed clock produces no motion");
+        Check(Math.Abs(NativeCommandMotionPolicy.PoseHold(.12f, true, .8f) - .8f) < .0001f, "Rhythm panel holds through the gap");
+        Check(NativeCommandMotionPolicy.PoseHold(0, true, .8f) == 0 && NativeCommandMotionPolicy.PoseHold(.12f, false, .8f) == .12f,
+            "Disabled step and legacy hold remain respected");
+        Check(Math.Abs(NativeCommandMotionPolicy.Deadline(10, .4f, 4) - 10.35) < .0001,
+            "Native motion wait expires within duration plus safety allowance");
+        Console.WriteLine("PASS: " + checks + " native-source visibility / pose approval / 8-step mapping / bounded movement and hold checks. Renderer carriers only; Unity visuals unverified.");
+    }
+}

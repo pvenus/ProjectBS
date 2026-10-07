@@ -1,0 +1,33 @@
+{
+  "task": "Battle Impact Lab variant 1 image worker",
+  "date": "2026-10-01",
+  "mode": "built-in image_gen",
+  "transparent_background": true,
+  "independent_generation_calls": 4,
+  "assets": [
+    {
+      "key": "ink-slash",
+      "path": "Ink/ink-slash-v1.png",
+      "prompt": "Use case: stylized-concept\nAsset type: one standalone 2D game combat VFX sprite, transparent PNG, square canvas.\nPrimary request: a fast razor-sharp Korean ink-brush slash for jangdan rhythmic combat, a single strong sweeping diagonal crescent from lower left toward upper right, with tapered pointed ends and two subtle trailing ink streaks. Make a coherent compact silhouette, dynamic dry-brush edge filaments and a few restrained ink flecks.\nStyle/medium: hand-painted Korean black ink, expressive brush pressure, crisp gameplay readability.\nColor palette: deep black primary ink with very thin subtle ivory edge accents that make it readable over both a white map and dark battle background. The accents follow the ink contour, never a background panel.\nComposition: one slash only, centered, complete silhouette within canvas with safe transparent margins; main motion extends across about 75 percent of canvas; not a sprite sheet.\nConstraints: actual alpha transparency throughout all empty space and around/between brush filaments. No paper, no checkerboard drawing, no scene/background, no characters, no weapons, no frames, no labels, no numbers, no English or Korean lettering, no sound-effect text, no watermark. A real raster game asset, not a photo of a drawing.",
+      "source": "C:/Users/machal89/.codex/generated_images/01a0f69b-a237-7643-84d1-2696d68df0f2/exec-787b6f72-04da-4235-9add-e8bb34787446.png"
+    },
+    {
+      "key": "ink-impact",
+      "path": "Ink/ink-impact-v1.png",
+      "prompt": "Use case: stylized-concept\nAsset type: one standalone 2D game combat VFX sprite, transparent PNG, square canvas.\nPrimary request: a radial black ink impact for Korean jangdan rhythmic combat. A compact forceful ink-blot center explodes into irregular sharp brush rays, wet ink feathering and a few restrained satellite ink droplets. Show instantaneous hit energy, clear center and bold readable silhouette.\nStyle/medium: hand-painted Korean black ink, the same expressive dry-brush language as a razor-sharp ink slash; thin edge filaments, organic asymmetric rays.\nColor palette: deep black primary ink with very thin subtle ivory edge accents for visibility over a white map and dark battle background. Accents follow ink contours, never a backdrop.\nComposition: one radial impact only, centered, entire splatter and droplets within canvas with generous transparent margins, about 75 percent canvas coverage; not a sprite sheet.\nConstraints: actual alpha transparency throughout empty space and between all splashes. No paper, no checkerboard drawing, no scenery/background, no characters, no weapons, no frames, no labels, no numbers, no English or Korean lettering, no sound-effect text, no watermark. A real raster game asset, not a photograph.",
+      "source": "C:/Users/machal89/.codex/generated_images/01a0f69b-a237-7643-84d1-2696d68df0f2/exec-1cfdaa33-52da-485d-bc8c-18dd3fa6acfd.png"
+    },
+    {
+      "key": "comic-slash",
+      "path": "ComicSfx/comic-slash-v1.png",
+      "prompt": "Use case: stylized-concept\nAsset type: one standalone 2D game combat VFX sprite, transparent PNG, square canvas.\nPrimary request: a graphic comic speed slash for Korean jangdan rhythmic combat. One bold sweeping diagonal wedge slash from lower left toward upper right, blade-like tapered tips, with two narrow tapered parallel speed streaks. Strong dynamic cut-panel energy without any actual panel border.\nStyle/medium: polished hand-drawn comic action VFX, sharp confident black contour strokes, clear flat shapes, delicate edge details, occasional tiny graphic flecks, readable at small gameplay size.\nColor palette: warm creme and pale gold fills, strong black graphic outline strokes, sparing bright ivory edge accents. No other colors. Legible on both a white map and dark background.\nComposition: one slash only, centered, entire motion shape within canvas with safe transparent margins, about 75 percent canvas coverage; not a sheet.\nConstraints: actual alpha transparency everywhere outside shapes and between streaks. No background panel, no paper, no checkerboard drawing, no gradient rectangle, no scenery, no characters or weapons, no frame, no labels/numbers, no English or Korean lettering, no sound-effect text, no watermark. Real raster sprite.",
+      "source": "C:/Users/machal89/.codex/generated_images/01a0f69b-a237-7643-84d1-2696d68df0f2/exec-cab625db-b3a2-45ec-a923-3049183e0f47.png"
+    },
+    {
+      "key": "comic-impact",
+      "path": "ComicSfx/comic-impact-v1.png",
+      "prompt": "Use case: stylized-concept\nAsset type: one standalone 2D game combat VFX sprite, transparent PNG, square canvas.\nPrimary request: a punchy comic cut-style impact burst for Korean jangdan rhythmic combat. One centered irregular jagged starburst with sharp alternating ray lengths, a concentrated hit core and a few detached small tapered graphic speed shards. Instantaneous action-panel energy with strong silhouette, no actual panel border.\nStyle/medium: polished hand-drawn comic VFX, same sharp black contour stroke and flat warm fills as a comic speed slash, delicate edge details and small graphic flecks, readable at small gameplay size.\nColor palette: warm creme and pale gold fills with strong black graphic strokes and sparing ivory rim accents. No other colors. Legible on a white map and dark battle background.\nComposition: one compact radial impact burst only, centered, full silhouette and shards inside canvas with generous transparent margins, about 75 percent canvas coverage; not a sheet.\nConstraints: actual alpha transparency everywhere outside shapes and between shards. No background panel, no paper, no checkerboard drawing, no gradient rectangle, no scenery, no characters/weapons, no frame, no labels/numbers, no English or Korean lettering, no sound-effect text, no watermark. Real raster sprite.",
+      "source": "C:/Users/machal89/.codex/generated_images/01a0f69b-a237-7643-84d1-2696d68df0f2/exec-e9275a5b-c5b4-4010-bdf6-2974405d0a68.png"
+    }
+  ]
+}

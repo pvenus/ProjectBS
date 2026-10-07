@@ -1,0 +1,154 @@
+using System;
+using System.Collections.Generic;
+using Character;
+using Party;
+using UnityEngine;
+
+namespace BattleImpactLab
+{
+    // Scene-local policy; native collision, damage, movement and invulnerability retain authority.
+    [DefaultExecutionOrder(-21000)]
+    public sealed class Option3InkPolicy : MonoBehaviour
+    {
+        public NativeBattleCommandAdapter Adapter;
+        public NativeComboAttackPresentation AttackPresentation;
+        [Range(0,1)] public float MaxDepthSlope = .55f;
+        public bool KeepGroundSkills360 = true;
+        [Min(0)] public float DepthHitTolerance=1.2f;
+        public bool InkMotionTrail = true;
+        [Min(.01f)] public float TrailLifetime=.28f;
+        [Min(0)] public float TrailSpeedThreshold=4;
+        [Min(1)] public int MaxTrailSprites=16;
+        public Color TrailColor=new Color(.07f,.085f,.11f,.36f);
+        CharacterManager actor;
+        Vector3 previousPosition;
+        bool havePosition;
+        float nextTrail;
+        readonly List<Trail> trails=new List<Trail>();
+        Func<int,Skill.SkillAimMode,Vector2,Vector2> previousSkillDirection;
+        Func<GameObject,GameObject,Vector2,bool> previousContact;
+        bool installed;
+        sealed class Trail { public GameObject Root; public SpriteRenderer Renderer; public float Start; }
+        public int TrailCount => trails.Count;
+        public int TrailEmissions { get; private set; }
+        public Vector2 LastCommandDirection { get; private set; } = Vector2.right;
+
+        void Awake()
+        {
+            if(Adapter==null)Adapter=GetComponent<NativeBattleCommandAdapter>();
+            if(Adapter!=null)Adapter.CommandAimOverride=CommandAim;
+            if(AttackPresentation!=null)
+            {
+                AttackPresentation.SpriteSet=NativeHitSpriteSet.Ink;
+            }
+        }
+        void Install()
+        {
+            if(installed)return;
+            previousSkillDirection=BattleExtensionHooks.SkillDirectionOverride;
+            previousContact=BattleExtensionHooks.ContactAllowed;
+            BattleExtensionHooks.SkillDirectionOverride=SkillDirection;
+            BattleExtensionHooks.ContactAllowed=ContactAllowed;
+            installed=true;
+        }
+        Vector2 SkillDirection(int slot,Skill.SkillAimMode mode,Vector2 raw)
+        {
+            if(!isActiveAndEnabled||actor==null||actor.gameObject.scene!=gameObject.scene)
+                return previousSkillDirection!=null?previousSkillDirection(slot,mode,raw):raw;
+            // The authoritative native skill mode selects free ground aim; held keys cannot change basic aim.
+            if(KeepGroundSkills360&&mode==Skill.SkillAimMode.GroundPoint)return raw;
+            return HybridDirection(raw,MaxDepthSlope);
+        }
+        bool ContactAllowed(GameObject owner,GameObject target,Vector2 spawn)
+        {
+            if(previousContact!=null&&!previousContact(owner,target,spawn))return false;
+            if(actor==null||owner==null||target==null||owner!=actor.gameObject||owner.scene!=gameObject.scene)return true;
+            var victim=target.GetComponentInParent<CharacterManager>();
+            return victim==null||Mathf.Abs(victim.transform.position.y-spawn.y)<=Mathf.Max(0,DepthHitTolerance);
+        }
+        public static Vector2 HybridDirection(Vector2 direction,float depthSlope)
+        {
+            if(!Finite(direction.x)||!Finite(direction.y)||direction.sqrMagnitude<.000001f)return Vector2.right;
+            float side=direction.x<0?-1:1;
+            float horizontal=Mathf.Max(.001f,Mathf.Abs(direction.x));
+            return new Vector2(side,Mathf.Clamp(direction.y/horizontal,-Mathf.Clamp01(depthSlope),Mathf.Clamp01(depthSlope))).normalized;
+        }
+        static bool Finite(float value)=>!float.IsNaN(value)&&!float.IsInfinity(value);
+        Vector2 CommandAim(Vector2 raw,int step)
+        {
+            LastCommandDirection=KeepGroundSkills360&&(step==0||step==3) ? raw.normalized : HybridDirection(raw,MaxDepthSlope);
+            return LastCommandDirection;
+        }
+        void Update()
+        {
+            if(actor==null)
+            {
+                var members=PartyManager.Instance?.Members;
+                if(members!=null)foreach(var member in members)
+                    if(member?.RuntimeData?.characterSO?.CharacterId?.StartsWith("character.seojin.",StringComparison.Ordinal)==true)
+                    { actor=member; havePosition=false; break; }
+            }
+            if(Time.deltaTime<=0)return;
+            for(int i=trails.Count-1;i>=0;i--)
+            {
+                var trail=trails[i];
+                float age=Time.time-trail.Start;
+                if(trail.Root==null||age>=TrailLifetime) { Remove(i); continue; }
+                var color=TrailColor;color.a*=1-Mathf.Clamp01(age/TrailLifetime);trail.Renderer.color=color;
+            }
+            if(actor==null)return;
+            Vector3 position=actor.transform.position;
+            // Only observed fast movement emits a trail. Pressing Space alone fabricates no dash.
+            bool transition=Battle.Morpg.BattleMorpgLiveRoute.IsTransitionLocked(actor);
+            float speed=havePosition?Vector2.Distance(previousPosition,position)/Time.deltaTime:0;
+            if(InkMotionTrail&&!transition&&actor.IsTargetable&&!actor.IsDying&&speed>=TrailSpeedThreshold&&
+                speed<80&&Time.time>=nextTrail)
+            {
+                var animation=actor.GetComponentInChildren<AnimationMono>();
+                var source=NativeSpritePoseLease.FindVisibleBody(animation!=null?animation.transform:null);
+                if(source!=null)
+                {
+                    if(trails.Count>=Mathf.Max(1,MaxTrailSprites))Remove(0);
+                    var root=new GameObject("Option3 native motion ink residue");
+                    root.transform.SetParent(transform,false);
+                    root.transform.SetPositionAndRotation(source.transform.position,source.transform.rotation);
+                    root.transform.localScale=source.transform.lossyScale;
+                    var renderer=root.AddComponent<SpriteRenderer>();renderer.sprite=source.sprite;
+                    renderer.flipX=source.flipX;renderer.flipY=source.flipY;
+                    renderer.sortingLayerID=source.sortingLayerID;renderer.sortingOrder=source.sortingOrder-1;
+                    renderer.color=TrailColor;
+                    trails.Add(new Trail{Root=root,Renderer=renderer,Start=Time.time});TrailEmissions++;
+                    nextTrail=Time.time+.035f;
+                }
+            }
+            previousPosition=position;havePosition=true;
+        }
+        void Remove(int index)
+        {
+            if(trails[index].Root!=null) { trails[index].Root.SetActive(false);Destroy(trails[index].Root); }
+            trails.RemoveAt(index);
+        }
+        void OnGUI()
+        {
+            GUILayout.BeginArea(new Rect(Mathf.Max(12,Screen.width-440),12,428,116),GUI.skin.box);
+            GUILayout.Label("03 INK HYBRID / HybridDepth + BeatSweep");
+            GUILayout.Label("WASD move/depth | Mouse side + bounded depth");
+            GUILayout.Label("LMB attack | J K K L I I I I | Space native evade | C cancel");
+            GUILayout.Label("Ground skills keep 360 aim | native fast motion leaves ink residue");
+            GUILayout.EndArea();
+        }
+        void OnDisable()
+        {
+            if(Adapter!=null&&Adapter.CommandAimOverride==CommandAim)Adapter.CommandAimOverride=null;
+            if(installed)
+            {
+                if(BattleExtensionHooks.SkillDirectionOverride==SkillDirection)BattleExtensionHooks.SkillDirectionOverride=previousSkillDirection;
+                if(BattleExtensionHooks.ContactAllowed==ContactAllowed)BattleExtensionHooks.ContactAllowed=previousContact;
+                installed=false;
+            }
+            for(int i=trails.Count-1;i>=0;i--)Remove(i);
+            havePosition=false;
+        }
+        void OnEnable() { Install(); if(Adapter!=null)Adapter.CommandAimOverride=CommandAim; }
+    }
+}

@@ -1,0 +1,26 @@
+using UnityEngine;
+
+namespace BattleImpactLab
+{
+    // Meeting scenes suppress verbose existing shader telemetry; warnings and errors stay visible.
+    [DefaultExecutionOrder(-31000)]
+    public sealed class BattleMeetingDiagnostics : MonoBehaviour
+    {
+        public bool SuppressVerboseLogs = true;
+        LogType previousFilter;
+        bool installed;
+        void OnEnable()
+        {
+            if (!SuppressVerboseLogs) return;
+            previousFilter = Debug.unityLogger.filterLogType;
+            Debug.unityLogger.filterLogType = LogType.Warning;
+            installed = true;
+        }
+        void OnDisable()
+        {
+            if (installed && Debug.unityLogger.filterLogType == LogType.Warning)
+                Debug.unityLogger.filterLogType = previousFilter;
+            installed = false;
+        }
+    }
+}

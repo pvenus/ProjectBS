@@ -1,0 +1,132 @@
+using System;
+using Character;
+using UnityEngine;
+
+namespace BattleImpactLab
+{
+    [DefaultExecutionOrder(-20000)]
+    public sealed class BattleOption2Controller : MonoBehaviour
+    {
+        public NativeBattleCommandAdapter Adapter;
+        public ApproachingNotesView CommandView;
+        public SharpContactFeedback ContactFeedback;
+        [Min(.01f)] public float DepthHitTolerance = .6f;
+        [Min(0)] public float MouseDepthCorrection = .6f;
+        public bool ShowHelp = true;
+        public int RejectedDepthContacts { get; private set; }
+        Func<Vector2,Vector2,Vector2> previousAimPoint, ownedAimPoint;
+        Func<GameObject,GameObject,Vector2,bool> previousContact, ownedContact;
+        Func<Vector2,int,Vector2> previousCommandAim, ownedCommandAim;
+        Func<Vector2,Vector2> previousEvade, ownedEvade;
+        Func<int,Skill.SkillAimMode,Vector2,Vector2> previousSkillDirection, ownedSkillDirection;
+        float facing = 1;
+        bool installed;
+
+        void Awake()
+        {
+            if (Adapter == null) Adapter = FindFirstObjectByType<NativeBattleCommandAdapter>();
+            if (CommandView == null) CommandView = GetComponent<ApproachingNotesView>();
+            if (CommandView == null) CommandView = gameObject.AddComponent<ApproachingNotesView>();
+            if (Adapter == null) { Debug.LogError("Battle Option 2 requires the native battle adapter", this); enabled = false; return; }
+            Adapter.CommandViewOverride = CommandView;
+            Adapter.ShowDiagnostics = false;
+            Adapter.VariantLabel = "Variant 2 · SharpLaser / SideDepth / ApproachingNotes";
+            // The original animation/Sprite approval state is retained. New contact
+            // slash visuals are primitive fallback layers and need no pending art.
+            if (Adapter.AttackPresentation != null) Adapter.AttackPresentation.Particles = false;
+            if (Adapter.Effects != null) Adapter.Effects.ParticleEnabled = false;
+        }
+        void OnEnable()
+        {
+            if (Adapter == null || installed) return;
+            previousAimPoint = BattleExtensionHooks.AimPointOverride;
+            previousContact = BattleExtensionHooks.ContactAllowed;
+            previousCommandAim = Adapter.CommandAimOverride;
+            previousEvade = BattleExtensionHooks.EvadeDirectionOverride;
+            previousSkillDirection = BattleExtensionHooks.SkillDirectionOverride;
+            ownedAimPoint = AimPoint;
+            ownedContact = AllowContact;
+            ownedCommandAim = CommandAim;
+            ownedEvade = Evade;
+            ownedSkillDirection = SkillDirection;
+            BattleExtensionHooks.AimPointOverride = ownedAimPoint;
+            BattleExtensionHooks.ContactAllowed = ownedContact;
+            Adapter.CommandAimOverride = ownedCommandAim;
+            BattleExtensionHooks.EvadeDirectionOverride = ownedEvade;
+            BattleExtensionHooks.SkillDirectionOverride = ownedSkillDirection;
+            installed = true;
+        }
+        Vector2 AimPoint(Vector2 origin, Vector2 raw)
+        {
+            if (previousAimPoint != null) raw = previousAimPoint(origin, raw);
+            if (float.IsNaN(raw.x) || float.IsInfinity(raw.x)) raw = origin + Vector2.right * facing;
+            Vector2 aim = SideDepthPolicy.AttackAim(raw - origin, facing);
+            facing = aim.x;
+            float range = Mathf.Max(.1f, Mathf.Abs(raw.x - origin.x));
+            // Ground-point skills may address a nearby depth lane, while their
+            // attack direction and automatic body step remain horizontal.
+            return origin + aim * range + new Vector2(0, Mathf.Clamp(raw.y-origin.y, -MouseDepthCorrection, MouseDepthCorrection));
+        }
+        Vector2 CommandAim(Vector2 raw, int step)
+        {
+            if (previousCommandAim != null) raw = previousCommandAim(raw, step);
+            Vector2 aim = SideDepthPolicy.AttackAim(raw, facing); facing = aim.x; return aim;
+        }
+        Vector2 Evade(Vector2 raw)
+        {
+            if (previousEvade != null) raw = previousEvade(raw);
+            return SideDepthPolicy.EvadeAim(raw, raw, facing);
+        }
+        Vector2 SkillDirection(int slot, Skill.SkillAimMode mode, Vector2 raw)
+        {
+            if (previousSkillDirection != null) raw = previousSkillDirection(slot, mode, raw);
+            // Native Capture excludes keyboard-directed dash before this hook;
+            // every call reaching here is a mouse skill direction.
+            Vector2 aim = SideDepthPolicy.AttackAim(raw, facing); facing = aim.x; return aim;
+        }
+        bool AllowContact(GameObject owner, GameObject colliderObject, Vector2 spawn)
+        {
+            if (previousContact != null && !previousContact(owner, colliderObject, spawn)) return false;
+            if (owner == null || colliderObject == null || owner.scene != gameObject.scene) return true;
+            var caster = owner.GetComponentInParent<CharacterManager>();
+            var target = colliderObject.GetComponentInParent<CharacterManager>();
+            string id = caster?.RuntimeData?.characterSO?.CharacterId;
+            if (target == null || target.gameObject.scene != gameObject.scene || id == null ||
+                !id.StartsWith("character.seojin.", StringComparison.Ordinal)) return true;
+            bool allowed = Mathf.Abs(target.transform.position.y - spawn.y) <= Mathf.Max(.01f, DepthHitTolerance);
+            if (!allowed) RejectedDepthContacts++;
+            return allowed;
+        }
+        void Update()
+        {
+            if (CommandView != null && Adapter != null) CommandView.CaptureKeyboard = Adapter.CanAcceptCommands;
+        }
+        void OnGUI()
+        {
+            if (!ShowHelp || Adapter == null) return;
+            GUILayout.BeginArea(new Rect(12,12,560,170), GUI.skin.box);
+            GUILayout.Label("2안 · 날카로운 횡축 / SideDepth / ApproachingNotes");
+            GUILayout.Label("A D 좌우 · W S 지면 깊이 · 마우스 좌우 방향 선택");
+            GUILayout.Label("시동: " + Adapter.Settings.ComboStart + " · J K K L I I I I · C 취소");
+            var startAction = Adapter.GetComponent<NativeComboStartAction>();
+            if (Adapter.Settings.ComboStart == ComboStartCondition.ManualAction && startAction != null)
+                GUILayout.Label(startAction.ActiveStartKey + " 콤보 시동 · " + startAction.ActiveEvadeKey + " 회피");
+            else GUILayout.Label("Space 회피");
+            GUILayout.Label("깊이 허용 " + DepthHitTolerance.ToString("F2") + " · 깊이 빗맞음 " + RejectedDepthContacts);
+            var opportunity = Adapter.ActiveOpportunity;
+            GUILayout.Label(opportunity == null ? "사전 설정한 시동 조건으로 콤보를 시작하세요" : opportunity.Id + " / " + opportunity.State + " / 단계 " + opportunity.StepIndex);
+            GUILayout.Label("시제품 참격 레이어 · 승인 대기 이미지는 적용하지 않음");
+            GUILayout.EndArea();
+        }
+        void OnDisable()
+        {
+            if (!installed) return;
+            if (BattleExtensionHooks.AimPointOverride == ownedAimPoint) BattleExtensionHooks.AimPointOverride = previousAimPoint;
+            if (BattleExtensionHooks.ContactAllowed == ownedContact) BattleExtensionHooks.ContactAllowed = previousContact;
+            if (BattleExtensionHooks.EvadeDirectionOverride == ownedEvade) BattleExtensionHooks.EvadeDirectionOverride = previousEvade;
+            if (BattleExtensionHooks.SkillDirectionOverride == ownedSkillDirection) BattleExtensionHooks.SkillDirectionOverride = previousSkillDirection;
+            if (Adapter != null && Adapter.CommandAimOverride == ownedCommandAim) Adapter.CommandAimOverride = previousCommandAim;
+            installed = false;
+        }
+    }
+}

@@ -1,0 +1,498 @@
+{
+  "task": "Battle common image review, 2026-10-01",
+  "tool": "built-in image_gen",
+  "user_approved": false,
+  "scene_or_runtime_assigned": false,
+  "unity_import_verified": false,
+  "assets": [
+    {
+      "id": "rhythm-option-1",
+      "path": "Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/RhythmUI/rhythm-option-1-v1.png",
+      "guid": "eeba9e5ff63947569940028a2dc8b361",
+      "original_path": "C:/Users/machal89/.codex/generated_images/01a0f6de-f843-70a3-adc0-3cc279b03a57/exec-77237105-3854-4f91-bb29-ea6c53615f1a.png",
+      "prompt": "Edit this concept image with ONE targeted change only. In the small top MIDDLE panel \"2. 키 위치 통과 → 입력\", the turquoise progress fill currently extends beyond the J location to around the K. Correct that fill so its rightmost glowing vertical boundary ends exactly under the fixed J tile at x≈652, and the remainder right of J is dark/unfilled. This must visually show the moment the fill edge passes J. Remove any turquoise fill to the right of J in that panel. Keep all Korean text, main large lower gauge, keys, syllables, bracket, timings, colors, illustration and other panels identical. Korean text and sequence J K K L I I I I / 덩 기 덕 쿵 더 러 러 러 must remain exactly unchanged.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "sha256": "0bdeb122de6af47138999d8fe7f37eb5fbb848464bc31449a3aad36b2ab405d1",
+      "byte_identical_to_original": true,
+      "sprite_file_id": 21300000,
+      "pixels_per_unit": 100,
+      "semantic_review": "Exact J K K L I I I I / 덩 기 덕 쿵 더 러 러 러 visible. Fixed keys, left-to-right fill; corrected step2 fill edge at J. Four final I share phrase bracket; Bad/Good/Perfect all activate.",
+      "status": "pending user approval; not assigned",
+      "selected_source": "C:/Users/machal89/.codex/generated_images/01a0f6de-f843-70a3-adc0-3cc279b03a57/exec-77237105-3854-4f91-bb29-ea6c53615f1a.png",
+      "prompt_file": "C:/_UnityProjects/ProjectBS/Assets/Prototypes/BattleImpactLab/Data/image-review/ui/Prompts.json",
+      "generation_history": [
+        {
+          "prompt": "Use case: infographic-diagram.\nCreate one Korean game HUD concept review image, landscape 1536x1024. This is OPTION 1, a polished explanatory concept board. Dark ink-navy background, restrained parchment ivory and turquoise-gold accents, readable modern Korean typography. No character, brand or logos. Subject: a very long wide horizontal rhythm gauge for lower-center placement during combat. Show one large dominant HUD across the lower middle, and small process diagrams above to explain it.\nTitle exactly: \"1안 · 한 게이지 전체 커맨드\"\nThe exact sequence is eight tokens: keys \"J K K L I I I I\" and syllables \"덩 기 덕 쿵 더 러 러 러\". Show each key above its paired syllable, aligned to its fixed point above the long gauge. Use times .80,1.40,1.70,2.30,2.90,3.25,3.60,3.95 seconds for proportional horizontal key placement across a 4.1 second gauge. Thus the initial left gap is significant, 기-덕 closer than 덩-기, the last four evenly closely grouped. Only eight key tiles and exactly eight paired syllables. Put all key tiles ABOVE the gauge, no moving key icon. The gauge contains a broad turquoise progress fill from the LEFT to roughly 42%, and an emphasized vertical moving fill boundary. Unfilled right remains dark. At each fixed key x coordinate show a small downward connector to gauge.\nA thin bracket spans only final four I/더 러 러 러, exact label \"더러러러 · 한 가락 · 공유 게이지\". No split gauge for these.\nLarge arrow below long gauge points left to right, exact label \"진행바가 왼쪽 → 오른쪽으로 찬다\".\nCallout beside key tiles exact \"키 위치는 고정\".\nCallout to current fill edge exact \"진행바가 키 위치를 지나는 순간 입력\".\nAbove main HUD use three horizontally arranged compact miniature gauge snapshots linked by arrows. Same fixed J position across all three, with fill boundary before J, at J, then beyond J. Exact captions \"1. 시작\", \"2. 키 위치 통과 → 입력\", \"3. 다음 박자로 진행\". These illustrate progress fill moving; keys remain fixed.\nAt bottom inset illustrate a wide timing tolerance zone containing nested broad Bad, Good, Perfect, Good, Bad bands around one fixed key line. Exact heading \"넓은 입력 판정\". Exact labels \"Bad\", \"Good\", \"Perfect\", \"Good\", \"Bad\". Exact Korean statement \"Perfect / Good / Bad 모두 공격 발동\". This is an explanatory timing inset, not a second gameplay gauge.\nUse Korean text exactly as supplied, clear spacing, sharp readable lettering. Prioritize accurate system behavior over decoration. No arrow notes travelling, no circular right-end target, no automatic gauge replacement. Functional reference is wide rhythm lanes only; invent original styling.",
+          "role": "initial_generation",
+          "source": "C:/Users/machal89/.codex/generated_images/01a0f6de-f843-70a3-adc0-3cc279b03a57/exec-700a3988-cc1d-4b48-8f04-f2e43c42ef87.png"
+        },
+        {
+          "prompt": "Edit this concept image with ONE targeted change only. In the small top MIDDLE panel \"2. 키 위치 통과 → 입력\", the turquoise progress fill currently extends beyond the J location to around the K. Correct that fill so its rightmost glowing vertical boundary ends exactly under the fixed J tile at x≈652, and the remainder right of J is dark/unfilled. This must visually show the moment the fill edge passes J. Remove any turquoise fill to the right of J in that panel. Keep all Korean text, main large lower gauge, keys, syllables, bracket, timings, colors, illustration and other panels identical. Korean text and sequence J K K L I I I I / 덩 기 덕 쿵 더 러 러 러 must remain exactly unchanged.",
+          "role": "selected_edit",
+          "source": "C:/Users/machal89/.codex/generated_images/01a0f6de-f843-70a3-adc0-3cc279b03a57/exec-77237105-3854-4f91-bb29-ea6c53615f1a.png"
+        }
+      ],
+      "worker_manifest": "Assets/Prototypes/BattleImpactLab/Data/image-review/ui/Manifest.json",
+      "original_sha256": "0bdeb122de6af47138999d8fe7f37eb5fbb848464bc31449a3aad36b2ab405d1",
+      "sprite_fileID": 21300000,
+      "ppu": 100,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "verification_file": "Assets/Prototypes/BattleImpactLab/Data/image-review/Verification.json"
+    },
+    {
+      "id": "rhythm-option-2",
+      "path": "Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/RhythmUI/rhythm-option-2-v1.png",
+      "guid": "ba228f7989554021af84c9fa24e15d05",
+      "original_path": "C:/Users/machal89/.codex/generated_images/01a0f6de-f843-70a3-adc0-3cc279b03a57/exec-2e463565-3a93-4555-8920-4e1252ee1f05.png",
+      "prompt": "Use case: infographic-diagram.\nCreate one Korean rhythm combat HUD concept review image, landscape 1536x1024. This is OPTION 2. Polished explanatory board in dark ink navy, parchment ivory, turquoise/gold accents, readable crisp modern Korean typography. No characters, brand or logos. Show very long wide lower-center game HUD, with a circular judgment target fixed at its RIGHT END and a moving round note travelling LEFT TO RIGHT. Only the currently requested command key is shown inside each HUD; future commands never appear inside that current HUD.\nTitle exactly: \"2안 · 현재 커맨드 개별 게이지\"\nAbove illustration display small explanation-only sequence table clearly captioned \"전체 순서 안내\". Exact eight aligned pairs keys \"J K K L I I I I\" over syllables \"덩 기 덕 쿵 더 러 러 러\". Underline final I I I I with bracket caption \"더러러러 · 한 가락 · 공유 게이지\". This sequence is explanation outside HUD only.\nMiddle row show three wide small HUD snapshots connected with thick directional arrows. Snapshot 1 caption \"1. 현재 커맨드 J\", a single J tile with \"덩\", note in gauge left. Snapshot 2 caption \"2. 판정박스 도달 → J 입력\", still only J and 덩, note now centered inside the RIGHT circular target; show J key press icon beside the arrow to next step. Snapshot 3 caption \"3. 성공 입력 → 다음 게이지\", only K and 기, note reset to gauge left. Arrow from snapshot2 to snapshot3 caption exactly \"성공 키 입력이 교체 트리거\". Never describe replacement as automatic time transition.\nLarge dominant HUD lower middle: a single large J tile above center labelled \"현재 키\" with paired syllable \"덩\". One long broad dark gauge ending in large clear CIRCLE target on RIGHT. Turquoise small circular note on left 35% of lane. A clear arrow FROM THIS NOTE pointing right TO THE CIRCLE, caption exactly \"노트 이동 · 왼쪽 → 오른쪽\". Target callout exact \"오른쪽 끝 원형 판정박스\". Small input instruction exact \"노트가 판정박스에 도달하면 J 입력\". Note moves, gauge does not fill. No turquoise progress bar fill.\nBottom boxed inset for exceptional four-input shared phrase: caption exactly \"더러러러는 한 게이지 유지\". Inside one single long gauge with one current key tile \"I\", paired phrase \"더러러러\". Four tiny beat circles distributed along lane, and same fixed right circular target. Explain exact \"같은 I 키 4회 입력\" and \"더 → 러 → 러 → 러\". Exact sentence \"4음을 같은 게이지에서 입력한 뒤 다음 가락으로 교체\". This inset must clearly depict one shared gauge for the entire four syllables; do not draw four separate gauge containers. Put small progress counter \"1 / 4\" near I. Arrow note direction left to right. Four beat circles represent shared phrase input timing, not four future keys.\nAdd concise rule labels \"일반 커맨드: 성공 입력마다 다음 게이지\" and \"더러러러: I 4음을 한 게이지에 공유\".\nExact Korean text as specified, prioritize clear distinctions and semantic accuracy. No automatic time replacement claim, no phrase like 자동전환 or 자동시간, no all-key tiles above any active gauge, no keyboard set inside active HUD. Functional layout reference is wide rhythm lanes and circular target only, invent original styling.",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "sha256": "3eec04d5d7dd9dff762bcc5daa87ebe0f34655bf1267958dad179ed7d55f0bdb",
+      "byte_identical_to_original": true,
+      "sprite_file_id": 21300000,
+      "pixels_per_unit": 100,
+      "semantic_review": "Exact sequence outside active HUD; each current HUD shows one J or K. Note moves left-to-right to right circle, successful input triggers replacement. Four I phrase shares one gauge, 1/4 counter.",
+      "status": "pending user approval; not assigned",
+      "selected_source": "C:/Users/machal89/.codex/generated_images/01a0f6de-f843-70a3-adc0-3cc279b03a57/exec-2e463565-3a93-4555-8920-4e1252ee1f05.png",
+      "prompt_file": "C:/_UnityProjects/ProjectBS/Assets/Prototypes/BattleImpactLab/Data/image-review/ui/Prompts.json",
+      "generation_history": [
+        {
+          "prompt": "Use case: infographic-diagram.\nCreate one Korean rhythm combat HUD concept review image, landscape 1536x1024. This is OPTION 2. Polished explanatory board in dark ink navy, parchment ivory, turquoise/gold accents, readable crisp modern Korean typography. No characters, brand or logos. Show very long wide lower-center game HUD, with a circular judgment target fixed at its RIGHT END and a moving round note travelling LEFT TO RIGHT. Only the currently requested command key is shown inside each HUD; future commands never appear inside that current HUD.\nTitle exactly: \"2안 · 현재 커맨드 개별 게이지\"\nAbove illustration display small explanation-only sequence table clearly captioned \"전체 순서 안내\". Exact eight aligned pairs keys \"J K K L I I I I\" over syllables \"덩 기 덕 쿵 더 러 러 러\". Underline final I I I I with bracket caption \"더러러러 · 한 가락 · 공유 게이지\". This sequence is explanation outside HUD only.\nMiddle row show three wide small HUD snapshots connected with thick directional arrows. Snapshot 1 caption \"1. 현재 커맨드 J\", a single J tile with \"덩\", note in gauge left. Snapshot 2 caption \"2. 판정박스 도달 → J 입력\", still only J and 덩, note now centered inside the RIGHT circular target; show J key press icon beside the arrow to next step. Snapshot 3 caption \"3. 성공 입력 → 다음 게이지\", only K and 기, note reset to gauge left. Arrow from snapshot2 to snapshot3 caption exactly \"성공 키 입력이 교체 트리거\". Never describe replacement as automatic time transition.\nLarge dominant HUD lower middle: a single large J tile above center labelled \"현재 키\" with paired syllable \"덩\". One long broad dark gauge ending in large clear CIRCLE target on RIGHT. Turquoise small circular note on left 35% of lane. A clear arrow FROM THIS NOTE pointing right TO THE CIRCLE, caption exactly \"노트 이동 · 왼쪽 → 오른쪽\". Target callout exact \"오른쪽 끝 원형 판정박스\". Small input instruction exact \"노트가 판정박스에 도달하면 J 입력\". Note moves, gauge does not fill. No turquoise progress bar fill.\nBottom boxed inset for exceptional four-input shared phrase: caption exactly \"더러러러는 한 게이지 유지\". Inside one single long gauge with one current key tile \"I\", paired phrase \"더러러러\". Four tiny beat circles distributed along lane, and same fixed right circular target. Explain exact \"같은 I 키 4회 입력\" and \"더 → 러 → 러 → 러\". Exact sentence \"4음을 같은 게이지에서 입력한 뒤 다음 가락으로 교체\". This inset must clearly depict one shared gauge for the entire four syllables; do not draw four separate gauge containers. Put small progress counter \"1 / 4\" near I. Arrow note direction left to right. Four beat circles represent shared phrase input timing, not four future keys.\nAdd concise rule labels \"일반 커맨드: 성공 입력마다 다음 게이지\" and \"더러러러: I 4음을 한 게이지에 공유\".\nExact Korean text as specified, prioritize clear distinctions and semantic accuracy. No automatic time replacement claim, no phrase like 자동전환 or 자동시간, no all-key tiles above any active gauge, no keyboard set inside active HUD. Functional layout reference is wide rhythm lanes and circular target only, invent original styling.",
+          "role": "selected_generation",
+          "source": "C:/Users/machal89/.codex/generated_images/01a0f6de-f843-70a3-adc0-3cc279b03a57/exec-2e463565-3a93-4555-8920-4e1252ee1f05.png"
+        }
+      ],
+      "worker_manifest": "Assets/Prototypes/BattleImpactLab/Data/image-review/ui/Manifest.json",
+      "original_sha256": "3eec04d5d7dd9dff762bcc5daa87ebe0f34655bf1267958dad179ed7d55f0bdb",
+      "sprite_fileID": 21300000,
+      "ppu": 100,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "verification_file": "Assets/Prototypes/BattleImpactLab/Data/image-review/Verification.json"
+    },
+    {
+      "id": "dung",
+      "previous_version": {
+        "id": "dung",
+        "path": "Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/SeojinPoses/A/seojin-dung-v1.png",
+        "guid": "57e20810e10d405ebcda77b1646f94f1",
+        "original_path": "C:/Users/machal89/.codex/generated_images/01a0f6df-36e3-7790-a9f4-25a6175890d9/exec-741ba7f5-7aea-4cc3-b265-9d4693c70d07.png",
+        "prompt": "Use case: stylized-concept. Asset type: independent single full-body transparent game Sprite, committed sword attack comic cut-in pose. Input 1 is the authoritative right-facing idle reference for identity, proportions, view and style. Input 2 portrait is costume-detail reference. Input 3 native action is semantic context only. Preserve the same Seojin: young clean-shaven Korean male with pale face, small dark eyes, thick brows, black topknot with gray tie, compact five-and-a-half-head proportions. Ivory/taupe watercolor robe, dark slate crossed lapel and long blue-gray sash, brown baggy trousers, white crisscross calf wraps and flat sandals. Exactly one dark brown lamellar pauldron on anatomical left shoulder (reference viewer right), tan drawstring pouch at left hip, dark scabbard, ONE gently curved steel sword. Same muted watercolor and dry-ink illustration as references, never realistic or muscular adult redesign. Requested square 1536x1536 canvas, facing screen right in three-quarter view, mild elevated camera matching idle. Standing character about 75% canvas height, feet about 88% down, full body, whole sword and scabbard inside generous margin. TRUE transparent background with clean alpha, no backdrop or ground disk, no text/syllables/HUD/border/glow/enemies/speedlines. Change only pose; keep identity/costume/style/view/scale.\nPrimary request: DUNG / gather strike: a distinct compact planted stance, knees bent, body rotating inward, one sword gripped in right hand sweeping diagonally inward across the front of the body from screen-right toward the left hip. The blade remains clearly visible outside the sleeves, hand anatomy correct, off-hand pulled close for balance. Express gathering power rather than finishing downward blow. Freeze the committed action; this is an art proposal matching active_5 hit0 gathering semantic. No graphical attack trail.",
+        "width": 1254,
+        "height": 1254,
+        "mode": "RGBA",
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "alpha_zero_pixels": 1098251,
+        "alpha_partial_pixels": 473911,
+        "alpha_solid_pixels": 354,
+        "nonzero_alpha_edge_pixels": 15,
+        "alpha_bbox": [
+          59,
+          20,
+          1229,
+          1253
+        ],
+        "alpha16_edge_pixels": 0,
+        "alpha16_bbox": [
+          213,
+          101,
+          1095,
+          1194
+        ],
+        "sha256": "037a090df11ad361123e15844916fe98aa5d856a0fb447a33e80ea869bb2cfa5",
+        "original_sha256": "037a090df11ad361123e15844916fe98aa5d856a0fb447a33e80ea869bb2cfa5",
+        "bytes_preserved": true,
+        "requested_size": "1536x1536",
+        "sprite_fileID": 21300000,
+        "ppu": 100,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "status": "pending user approval; not applied",
+        "choreography": "art proposal matching native command meaning; not runtime proof",
+        "worker_manifest": "Assets/Prototypes/BattleImpactLab/Data/image-review/poses-a/Manifest.json"
+      },
+      "worker_manifest": "Assets/Prototypes/BattleImpactLab/Data/image-review/poses-a/Manifest.json",
+      "path": "Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/SeojinPoses/A/seojin-dung-v2.png",
+      "original_path": "C:/Users/machal89/.codex/generated_images/01a0f6db-978a-77e2-b660-e6baebad0270/exec-48a34ca2-da2f-4e70-aa30-f939e5d18877.png",
+      "prompt": "Use case: precise-object-edit / identity-preserve. Edit this transparent full-body Seojin DUNG sword pose image. Preserve the exact subject identity, face, five-and-a-half-head compact body proportions, three-quarter RIGHT-facing mild elevated camera, all costume details, single curved drawn steel sword and empty scabbard, planted inward-gathering diagonal action pose, framing and artwork positions. Preserve the muted ivory/taupe watercolor texture, dry black/neutral ink, blue-gray sash, one left shoulder lamellar pauldron, tan pouch, white calf wraps, sandals and gray topknot tie. Change ONLY the unwanted thin colored fringe surrounding the silhouette: remove every artificial red, green, yellow, magenta or rainbow pixel outline and speck around robe/sleeves/sword/head/legs. Replace those artifact contours with subtle neutral gray-black ink and clean antialiased transparent alpha. All painted body/clothing interiors should remain their same colors and visibility; do not recolor the artwork or turn interiors into translucent ghosts. Keep transparent areas truly transparent, not black or white matte. No background, text, symbols, effects, ground or new objects. Keep full body and whole weapon uncropped, square canvas same dimensions and pose, no extra handle or second blade.",
+      "revision_record": "Assets/Prototypes/BattleImpactLab/Data/image-review/DungRevision.json",
+      "guid": "3259afbd791f4cf8b5446cb3a7e4c123",
+      "sha256": "4ca9a9c5b8bdea3c5b99b4e9d865ab1058c871b597b32d4b8333e90c40786705",
+      "original_sha256": "4ca9a9c5b8bdea3c5b99b4e9d865ab1058c871b597b32d4b8333e90c40786705",
+      "byte_identical_to_original": true,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_zero_pixels": 1102479,
+      "alpha_partial_pixels": 468940,
+      "alpha_opaque_pixels": 1097,
+      "alpha_solid_pixels": 1097,
+      "alpha_bbox": [
+        97,
+        19,
+        1218,
+        1198
+      ],
+      "sprite_fileID": 21300000,
+      "ppu": 100,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "status": "pending user approval; not assigned",
+      "verification_file": "Assets/Prototypes/BattleImpactLab/Data/image-review/Verification.json"
+    },
+    {
+      "id": "gi",
+      "path": "Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/SeojinPoses/A/seojin-gi-v2.png",
+      "guid": "5de4457df118453e9c049f6fad12cff1",
+      "original_path": "C:/Users/machal89/.codex/generated_images/01a0f6df-36e3-7790-a9f4-25a6175890d9/exec-02d3592e-7787-49d1-a373-d531f83a04d5.png",
+      "prompt": "Use case: identity-preserve. Edit image 1 (Gi raised-sword pose) into sibling v2. Image2 Dung is exact character identity, watercolor/dry-ink style and body scale reference. Images3/4 are original idle/portrait identity references. Preserve Gi's distinct right-facing three-quarter compact upward attack, face, topknot, left shoulder pauldron, ivory robe, slate lapel/sash, brown trousers, calfwraps/sandals, pouch, scabbard, ONE steel sword. Make body/head/legs size match Dung image2, with feet near88% canvas down. Adjust the raised sword to a more compact lower angle with bent right elbow so ENTIRE sword tip stays at least8% inside all image edges. Canvas requested square1536x1536. Entire figure, sword and scabbard have8% clear transparent margin. Clean all colorful red, green, yellow edge fringe: only neutral dark dry-ink outlines and watercolor pigment, pristine true alpha silhouette. No background, disk, text, HUD, glow, enemy, effects. Change only size/framing and compact blade angle; preserve original identity/style/costume. Output truly transparent PNG.",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_zero_pixels": 1211655,
+      "alpha_partial_pixels": 360408,
+      "alpha_solid_pixels": 453,
+      "nonzero_alpha_edge_pixels": 7,
+      "alpha_bbox": [
+        210,
+        19,
+        1198,
+        1254
+      ],
+      "alpha16_edge_pixels": 0,
+      "alpha16_bbox": [
+        276,
+        97,
+        1061,
+        1200
+      ],
+      "sha256": "0799263089cfc4b9984f3296e9d2555474e6afc345b4e9223fb560e6d3339958",
+      "original_sha256": "0799263089cfc4b9984f3296e9d2555474e6afc345b4e9223fb560e6d3339958",
+      "bytes_preserved": true,
+      "requested_size": "1536x1536",
+      "sprite_fileID": 21300000,
+      "ppu": 100,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "status": "pending user approval; not assigned",
+      "choreography": "art proposal matching native command meaning; not runtime proof",
+      "worker_manifest": "Assets/Prototypes/BattleImpactLab/Data/image-review/poses-a/Manifest.json",
+      "byte_identical_to_original": true,
+      "alpha_opaque_pixels": 453,
+      "verification_file": "Assets/Prototypes/BattleImpactLab/Data/image-review/Verification.json"
+    },
+    {
+      "id": "deok",
+      "path": "Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/SeojinPoses/A/seojin-deok-v2.png",
+      "guid": "8664ca6f6dab4dba8e6186c8b3df9db0",
+      "original_path": "C:/Users/machal89/.codex/generated_images/01a0f6df-36e3-7790-a9f4-25a6175890d9/exec-4eab6035-ab7f-47b0-8477-34351cdbd520.png",
+      "prompt": "Use case: identity-preserve. Edit image1 Deok horizontal sword pose into sibling v2. Image2 Dung is exact character identity, watercolor/dry-ink style and body scale reference. Images3/4 original idle/portrait are identity/costume authority. Preserve distinct wide planted right-facing three-quarter strong linked horizontal cut, face/topknot/left shoulder pauldron/ivory robe/slate lapel-sash/brown trousers/calwraps/sandals/pouch/scabbard/ONE curved steel sword. Body/head/legs scale like Dung image2, feet near88% canvas down. Fix horizontal sword tip at right and sweeping clothes at left: compact the extended sword to modest foreshortening and bend the right elbow so sword and full clothing have at least8% clear transparent margins on ALL edges. Request square1536x1536 canvas. No cropped weapon or body. Clean colorful red/green/yellow outline fringe entirely; only neutral dark dry-ink outlines and watercolor pigment, true alpha silhouette. No background/disk/text/HUD/glow/enemy/effects. Change only framing and compact arm/sword geometry; keep committed horizontal action and identical costume/identity/style. Output truly transparent PNG.",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_zero_pixels": 1146130,
+      "alpha_partial_pixels": 425326,
+      "alpha_solid_pixels": 1060,
+      "nonzero_alpha_edge_pixels": 0,
+      "alpha_bbox": [
+        111,
+        23,
+        1134,
+        1160
+      ],
+      "alpha16_edge_pixels": 0,
+      "alpha16_bbox": [
+        129,
+        130,
+        1097,
+        1157
+      ],
+      "sha256": "4161347ef9d3168b469f29020655427939585742bc5eab30af37df22a58f5100",
+      "original_sha256": "4161347ef9d3168b469f29020655427939585742bc5eab30af37df22a58f5100",
+      "bytes_preserved": true,
+      "requested_size": "1536x1536",
+      "sprite_fileID": 21300000,
+      "ppu": 100,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "status": "pending user approval; not assigned",
+      "choreography": "art proposal matching native command meaning; not runtime proof",
+      "worker_manifest": "Assets/Prototypes/BattleImpactLab/Data/image-review/poses-a/Manifest.json",
+      "byte_identical_to_original": true,
+      "alpha_opaque_pixels": 1060,
+      "verification_file": "Assets/Prototypes/BattleImpactLab/Data/image-review/Verification.json"
+    },
+    {
+      "id": "kung",
+      "path": "Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/SeojinPoses/B/seojin-kung-v2.png",
+      "guid": "b3392025d6104ff1a290223c1bddb47f",
+      "original_path": "C:/Users/machal89/.codex/generated_images/01a0f6df-748c-7022-80c5-a3efad0d72cf/exec-235efc43-e5db-4c5a-a5d5-bcaa14363d9b.png",
+      "prompt": "Use case: precise-object-edit. Asset type: transparent Seojin attack Sprite, final edge cleanup v2. Image1 is EDIT TARGET; images2/3 only reference character identity. Preserve the image1 EXACT same young Korean swordsman face/topknot/compact proportions, ivory mottled watercolor robe, slate lapel and long blue-gray sash, brown trousers, white calf wraps/sandals, one left lamellar pauldron, pouch, empty scabbard and ONE drawn sword. Preserve EXACT same committed kung pose and camera, muted watercolor/dry-ink illustration and costume colors.\nSINGLE CLEANUP TASK: remove ALL thin bright RED/YELLOW/GREEN/MAGENTA/CYAN rainbow color fringes and stray neon colored pixels around clothing, sleeves, arms, hair, face, legs, sword and all silhouette boundaries. Rebuild affected edges using only the natural neutral dark brown/gray dry-ink outline and softly antialiased true transparent alpha. Remove ALL stray pixels outside the figure/weapon, including nearly transparent outer pixels. No halo or colored rim, no white fringe, no black solid background. Preserve fine watercolor details INSIDE the figure.\nKeep original pose/placement/scale; ensure body, soles and sword all fully contained with transparent margin.\nOne square transparent output, request1536x1536; genuine transparent_background=true. No text, labels, HUD, VFX, ground shadow, background, borders or extra objects. Keep the empty scabbard with no extra hilt.",
+      "source_v1": "Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/SeojinPoses/B/seojin-kung-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_zero_pixels": 1168557,
+      "alpha_partial_pixels": 402715,
+      "alpha_opaque_pixels": 1244,
+      "alpha_bbox": [
+        130,
+        21,
+        1228,
+        1230
+      ],
+      "alpha32_bbox": [
+        148,
+        68,
+        1203,
+        1179
+      ],
+      "alpha32_margins_pixels": [
+        148,
+        68,
+        51,
+        75
+      ],
+      "alpha32_margins_percent": [
+        11.8,
+        5.42,
+        4.07,
+        5.98
+      ],
+      "nonzero_edge_pixels": 0,
+      "max_edge_alpha": 0,
+      "vivid_detector": "max RGB>=240,min RGB<=100,span>=160,alpha>0",
+      "vivid_pixel_count": 792,
+      "vivid_max_alpha": 3,
+      "vivid_alpha32_count": 0,
+      "sha256": "5c7c03f1f9bdaa413fd18b422464e1d8a450ec390356e04aac21526425f093f0",
+      "bytecopy_matches_original": true,
+      "sprite_file_id": 21300000,
+      "pixels_per_unit": 100,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visual_review": {
+        "distinct_pose": true,
+        "full_body_and_whole_weapon": true,
+        "no_text_hud_background": true,
+        "same_identity_costume_style": true,
+        "one_sword_only": true,
+        "status": "pending user approval"
+      },
+      "worker_manifest": "Assets/Prototypes/BattleImpactLab/Data/image-review/poses-b/Manifest.json",
+      "original_sha256": "5c7c03f1f9bdaa413fd18b422464e1d8a450ec390356e04aac21526425f093f0",
+      "byte_identical_to_original": true,
+      "alpha_solid_pixels": 1244,
+      "sprite_fileID": 21300000,
+      "ppu": 100,
+      "status": "pending user approval; not assigned",
+      "verification_file": "Assets/Prototypes/BattleImpactLab/Data/image-review/Verification.json"
+    },
+    {
+      "id": "deo",
+      "path": "Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/SeojinPoses/B/seojin-deo-v2.png",
+      "guid": "12bc9d0592c745b1b5fa6e07bbfb26e0",
+      "original_path": "C:/Users/machal89/.codex/generated_images/01a0f6df-748c-7022-80c5-a3efad0d72cf/exec-19789a0d-d342-4846-9f67-564dd41e1b93.png",
+      "prompt": "Use case: precise-object-edit. Asset type: transparent Seojin attack Sprite, final edge cleanup v2. Image1 is EDIT TARGET; images2/3 only reference character identity. Preserve the image1 EXACT same young Korean swordsman face/topknot/compact proportions, ivory mottled watercolor robe, slate lapel and long blue-gray sash, brown trousers, white calf wraps/sandals, one left lamellar pauldron, pouch, empty scabbard and ONE drawn sword. Preserve EXACT same committed deo pose and camera, muted watercolor/dry-ink illustration and costume colors.\nSINGLE CLEANUP TASK: remove ALL thin bright RED/YELLOW/GREEN/MAGENTA/CYAN rainbow color fringes and stray neon colored pixels around clothing, sleeves, arms, hair, face, legs, sword and all silhouette boundaries. Rebuild affected edges using only the natural neutral dark brown/gray dry-ink outline and softly antialiased true transparent alpha. Remove ALL stray pixels outside the figure/weapon, including nearly transparent outer pixels. No halo or colored rim, no white fringe, no black solid background. Preserve fine watercolor details INSIDE the figure.\nKeep same pose, but uniformly reduce the WHOLE existing character plus sword/scabbard enough to leave at least 5% canvas margin on every side (especially RIGHT sword tip); center this existing silhouette within transparent canvas. Do not change anatomy or pose or make only sword shorter.\nOne square transparent output, request1536x1536; genuine transparent_background=true. No text, labels, HUD, VFX, ground shadow, background, borders or extra objects. Keep the empty scabbard with no extra hilt.",
+      "source_v1": "Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/SeojinPoses/B/seojin-deo-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_zero_pixels": 1227435,
+      "alpha_partial_pixels": 343882,
+      "alpha_opaque_pixels": 1199,
+      "alpha_bbox": [
+        0,
+        57,
+        1218,
+        1158
+      ],
+      "alpha32_bbox": [
+        81,
+        169,
+        1215,
+        1125
+      ],
+      "alpha32_margins_pixels": [
+        81,
+        169,
+        39,
+        129
+      ],
+      "alpha32_margins_percent": [
+        6.46,
+        13.48,
+        3.11,
+        10.29
+      ],
+      "nonzero_edge_pixels": 1,
+      "max_edge_alpha": 1,
+      "vivid_detector": "max RGB>=240,min RGB<=100,span>=160,alpha>0",
+      "vivid_pixel_count": 838,
+      "vivid_max_alpha": 3,
+      "vivid_alpha32_count": 0,
+      "sha256": "4ea4ecaddbff709554672d4ae4218549de469233799288a161e748b00ad1be32",
+      "bytecopy_matches_original": true,
+      "sprite_file_id": 21300000,
+      "pixels_per_unit": 100,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visual_review": {
+        "distinct_pose": true,
+        "full_body_and_whole_weapon": true,
+        "no_text_hud_background": true,
+        "same_identity_costume_style": true,
+        "one_sword_only": true,
+        "status": "pending user approval"
+      },
+      "worker_manifest": "Assets/Prototypes/BattleImpactLab/Data/image-review/poses-b/Manifest.json",
+      "original_sha256": "4ea4ecaddbff709554672d4ae4218549de469233799288a161e748b00ad1be32",
+      "byte_identical_to_original": true,
+      "alpha_solid_pixels": 1199,
+      "sprite_fileID": 21300000,
+      "ppu": 100,
+      "status": "pending user approval; not assigned",
+      "verification_file": "Assets/Prototypes/BattleImpactLab/Data/image-review/Verification.json"
+    },
+    {
+      "id": "reo",
+      "path": "Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/SeojinPoses/B/seojin-reo-v2.png",
+      "guid": "19b387888a5f40f8b4481d7fdc88d0bd",
+      "original_path": "C:/Users/machal89/.codex/generated_images/01a0f6df-748c-7022-80c5-a3efad0d72cf/exec-84b2491b-7535-4521-be3a-cee8fa1de8a8.png",
+      "prompt": "Use case: precise-object-edit. Asset type: transparent Seojin attack Sprite, final edge cleanup v2. Image1 is EDIT TARGET; images2/3 only reference character identity. Preserve the image1 EXACT same young Korean swordsman face/topknot/compact proportions, ivory mottled watercolor robe, slate lapel and long blue-gray sash, brown trousers, white calf wraps/sandals, one left lamellar pauldron, pouch, empty scabbard and ONE drawn sword. Preserve EXACT same committed reo pose and camera, muted watercolor/dry-ink illustration and costume colors.\nSINGLE CLEANUP TASK: remove ALL thin bright RED/YELLOW/GREEN/MAGENTA/CYAN rainbow color fringes and stray neon colored pixels around clothing, sleeves, arms, hair, face, legs, sword and all silhouette boundaries. Rebuild affected edges using only the natural neutral dark brown/gray dry-ink outline and softly antialiased true transparent alpha. Remove ALL stray pixels outside the figure/weapon, including nearly transparent outer pixels. No halo or colored rim, no white fringe, no black solid background. Preserve fine watercolor details INSIDE the figure.\nKeep same pose, but uniformly reduce the WHOLE existing character plus sword/scabbard enough to leave at least 5% canvas margin on every side (especially LEFT sword tip and RIGHT fingertips); center this existing silhouette within transparent canvas. Do not change anatomy or pose or make only sword shorter.\nOne square transparent output, request1536x1536; genuine transparent_background=true. No text, labels, HUD, VFX, ground shadow, background, borders or extra objects. Keep the empty scabbard with no extra hilt.",
+      "source_v1": "Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/SeojinPoses/B/seojin-reo-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_zero_pixels": 1157418,
+      "alpha_partial_pixels": 413788,
+      "alpha_opaque_pixels": 1310,
+      "alpha_bbox": [
+        60,
+        21,
+        1214,
+        1190
+      ],
+      "alpha32_bbox": [
+        63,
+        102,
+        1211,
+        1145
+      ],
+      "alpha32_margins_pixels": [
+        63,
+        102,
+        43,
+        109
+      ],
+      "alpha32_margins_percent": [
+        5.02,
+        8.13,
+        3.43,
+        8.69
+      ],
+      "nonzero_edge_pixels": 0,
+      "max_edge_alpha": 0,
+      "vivid_detector": "max RGB>=240,min RGB<=100,span>=160,alpha>0",
+      "vivid_pixel_count": 1664,
+      "vivid_max_alpha": 2,
+      "vivid_alpha32_count": 0,
+      "sha256": "cf2c71349505dc07a5b0ecd95e2d1a7b5129654fd35037ecddc14ee700f15638",
+      "bytecopy_matches_original": true,
+      "sprite_file_id": 21300000,
+      "pixels_per_unit": 100,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "visual_review": {
+        "distinct_pose": true,
+        "full_body_and_whole_weapon": true,
+        "no_text_hud_background": true,
+        "same_identity_costume_style": true,
+        "one_sword_only": true,
+        "status": "pending user approval"
+      },
+      "worker_manifest": "Assets/Prototypes/BattleImpactLab/Data/image-review/poses-b/Manifest.json",
+      "original_sha256": "cf2c71349505dc07a5b0ecd95e2d1a7b5129654fd35037ecddc14ee700f15638",
+      "byte_identical_to_original": true,
+      "alpha_solid_pixels": 1310,
+      "sprite_fileID": 21300000,
+      "ppu": 100,
+      "status": "pending user approval; not assigned",
+      "verification_file": "Assets/Prototypes/BattleImpactLab/Data/image-review/Verification.json"
+    }
+  ],
+  "native_pose_sequence": [
+    "dung",
+    "gi",
+    "deok",
+    "kung",
+    "deo",
+    "reo",
+    "reo",
+    "reo"
+  ],
+  "native_key_sequence": [
+    "J",
+    "K",
+    "K",
+    "L",
+    "I",
+    "I",
+    "I",
+    "I"
+  ],
+  "native_syllables": [
+    "덩",
+    "기",
+    "덕",
+    "쿵",
+    "더",
+    "러",
+    "러",
+    "러"
+  ],
+  "concept_caveats": [
+    "4.1 seconds shown on option 1 is a concept example; rhythm mode total duration and input windows remain undecided.",
+    "Accuracy wording does not establish implemented damage bonuses; current judgement presentation is visual.",
+    "The full sequence table on option 2 is explanatory only; the active HUD exposes one current key."
+  ]
+}

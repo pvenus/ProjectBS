@@ -1,0 +1,38 @@
+param([string]$ProjectRoot = (Resolve-Path (Join-Path $PSScriptRoot '../../../../..')).Path)
+$ErrorActionPreference = 'Stop'
+$prototype = Join-Path $ProjectRoot 'Assets/Prototypes/BattleImpactLab'
+$catalog = Get-Content (Join-Path $prototype 'ModuleCatalog.json') -Raw | ConvertFrom-Json
+$definitions = @(Get-ChildItem $prototype -Recurse -File | Where-Object Extension -in '.asmdef','.asmref')
+if ($definitions.Count) { throw 'Custom assembly definitions must not remain in the folder package.' }
+$members = @{}
+foreach ($module in $catalog.modules) {
+    foreach ($directory in $module.sourceDirectories) {
+        foreach ($source in Get-ChildItem (Join-Path $prototype $directory) -Recurse -Filter '*.cs') {
+            if ($members.ContainsKey($source.FullName)) { throw ('Duplicate folder membership: ' + $source.FullName) }
+            $members[$source.FullName] = $module.name
+        }
+    }
+}
+$allSources = @(Get-ChildItem (Join-Path $prototype 'Scripts') -Recurse -Filter '*.cs')
+if ($allSources.Count -ne $members.Count) { throw 'Unclassified runtime source.' }
+$guids = @{}
+foreach ($asset in Get-ChildItem $prototype -Recurse -File | Where-Object Extension -ne '.meta') {
+    if (-not (Test-Path ($asset.FullName + '.meta'))) { throw ('Missing metadata: ' + $asset.FullName) }
+}
+foreach ($metadata in Get-ChildItem $prototype -Recurse -Filter '*.meta') {
+    $guid = [regex]::Match((Get-Content $metadata.FullName -Raw), '(?m)^guid: ([a-f0-9]{32})').Groups[1].Value
+    if ($guid) {
+        if ($guids.ContainsKey($guid)) { throw ('Duplicate asset GUID: ' + $metadata.FullName) }
+        $guids[$guid] = $metadata.FullName
+    }
+}
+$moved = Get-Content (Join-Path $ProjectRoot 'AgentDocs/task-handoffs/battle/impact-lab-control/modularization/FolderLayoutMoves-20261007.json') -Raw | ConvertFrom-Json
+foreach ($move in $moved) {
+    if ($move.from -ne $move.to -and (Test-Path (Join-Path $prototype $move.from))) { throw ('Old source still present: ' + $move.from) }
+    $guid = [regex]::Match((Get-Content ((Join-Path $prototype $move.to) + '.meta') -Raw), '(?m)^guid: ([a-f0-9]{32})').Groups[1].Value
+    if ($guid -ne $move.guid) { throw ('Script GUID changed: ' + $move.to) }
+}
+foreach ($scene in Get-ChildItem (Join-Path $prototype 'Scenes') -Filter '*.unity') {
+    if ((Get-Content $scene.FullName -Raw) -match 'BattleImpactLab\.(Core|Presentation)::') { throw ('Obsolete assembly name in scene: ' + $scene.Name) }
+}
+Write-Output ('PASS: ' + $members.Count + ' scripts in three folders; no asmdef/asmref, GUIDs/meta retained, scene assembly names restored.')

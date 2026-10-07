@@ -1,0 +1,75 @@
+using UnityEngine;
+using System.Collections.Generic;
+namespace BattleImpactLab {
+public sealed class BattleImpactLabRunner : MonoBehaviour {
+ public HitFeedbackProfile FeedbackProfile;
+ public CommandProfile Commands = new CommandProfile();
+ public bool EnableCombo=true, EnableFeedback=true, EnableMotion=true, EnableEvade=true, EnableReaction=true;
+ public float AttackDistance=1.8f, AttackCooldown=.3f;
+ public SkillMotionProfile BasicMotion=new SkillMotionProfile();
+ public SkillMotionProfile CommandMotion=new SkillMotionProfile { Distance=.2f, Duration=.08f };
+ readonly LabClock clock=new LabClock(); ComboCore combo; ICommandView view; IHitFeedback feedback;
+ MotionController player; Camera cam; readonly List<MotionController> targets=new List<MotionController>();
+ int execution; double nextAttack; int health=10; string trace="Ready"; bool boss; Sprite square; Transform aimMarker;
+ void Start(){
+  var tex=new Texture2D(1,1);tex.SetPixel(0,0,Color.white);tex.Apply();square=Sprite.Create(tex,new Rect(0,0,1,1),new Vector2(.5f,.5f),1);
+  cam=new GameObject("Lab Camera").AddComponent<Camera>();cam.transform.position=new Vector3(0,0,-10);cam.orthographic=true;cam.orthographicSize=5;cam.backgroundColor=new Color(.08f,.1f,.12f);cam.clearFlags=CameraClearFlags.SolidColor;
+  player=Actor("Caster",new Vector2(-2,0),new Color(.2f,.8f,1f));
+  var marker=new GameObject("Free360 Aim");aimMarker=marker.transform;var aimSprite=marker.AddComponent<SpriteRenderer>();aimSprite.sprite=square;aimSprite.color=Color.white;aimSprite.sortingOrder=10;aimMarker.localScale=new Vector3(.6f,.04f,1);
+  targets.Add(Actor("Dummy",new Vector2(1,0),new Color(1,.5f,.2f)));
+  targets.Add(Actor("Boss",new Vector2(3,2),new Color(.8f,.2f,.4f)));
+  var extra=new GameObject("Second collider");extra.transform.SetParent(targets[0].transform,false);extra.AddComponent<CircleCollider2D>().radius=.3f;
+  Wall(new Vector2(4,0),new Vector2(.3f,3));Wall(new Vector2(-5,0),new Vector2(.3f,8));Wall(new Vector2(0,4),new Vector2(10,.3f));Wall(new Vector2(0,-4),new Vector2(10,.3f));
+  combo=new ComboCore(Commands);view=gameObject.AddComponent<FixedCommandView>();var presenter=gameObject.AddComponent<HitFeedbackPresenter>();presenter.Profile=FeedbackProfile;feedback=presenter;
+  view.InputIntent+=action=>{if(clock.Paused||clock.HitstopRemaining>0||!EnableCombo||health<=0||player.IsBusy||combo.Active==null)return;combo.Input(new CommandInputIntent{OpportunityId=combo.Active.Id,Action=action,At=clock.Now});};
+  combo.Judged+=OnCommandJudged;
+  // Each successful step executes its own child attack; no extra final attack.
+  combo.Followup+=r=>{trace+=" / pattern completed";};
+ }
+ MotionController Actor(string name,Vector2 pos,Color color){var go=new GameObject(name);go.transform.position=pos;var sr=go.AddComponent<SpriteRenderer>();sr.sprite=square;sr.color=color;go.transform.localScale=new Vector3(.7f,.7f,1);go.AddComponent<CircleCollider2D>().radius=.5f;var rb=go.AddComponent<Rigidbody2D>();rb.bodyType=RigidbodyType2D.Kinematic;var motion=go.AddComponent<MotionController>();motion.Initialize();return motion;}
+ void Wall(Vector2 pos,Vector2 size){var go=new GameObject("Wall");go.transform.position=pos;go.transform.localScale=size;var sr=go.AddComponent<SpriteRenderer>();sr.sprite=square;sr.color=Color.gray;go.AddComponent<BoxCollider2D>();}
+ Vector2 Aim(){var point=cam.ScreenToWorldPoint(Input.mousePosition);return ((Vector2)point-(Vector2)player.transform.position).normalized;}
+ void Update(){
+  if(Input.GetKeyDown(KeyCode.C))combo.Cancel();
+  if(Input.GetKeyDown(KeyCode.P))clock.Paused=!clock.Paused;
+  double before=clock.Now;clock.Advance(Time.unscaledDeltaTime);float dt=(float)(clock.Now-before);
+  if(dt>0){player.Tick(clock.Now,dt);foreach(var t in targets)t.Tick(clock.Now,dt);player.Move(new Vector2(Input.GetAxisRaw("Horizontal"),Input.GetAxisRaw("Vertical")).normalized,dt);
+   if(Input.GetMouseButtonDown(0)&&health>0&&clock.Now>=nextAttack&&!player.IsBusy)Attack(null);
+   if(Input.GetKeyDown(KeyCode.Space)&&health>0&&EnableEvade)player.BeginEvade(Aim(),clock.Now);
+   if(Input.GetKeyDown(KeyCode.H)){bool blocked=player.IsInvulnerable;if(!blocked)health=Mathf.Max(0,health-1);if(health==0){player.Cancel();combo.Cancel();}trace="Hurt probe "+(blocked?"BLOCKED":"RECEIVED")+" @"+clock.Now.ToString("F3");}
+   if(Input.GetKeyDown(KeyCode.C))combo.Cancel();combo.Tick(clock.Now);
+  }
+  var markerAim=Aim();aimMarker.position=(Vector2)player.transform.position+markerAim*.65f;aimMarker.rotation=Quaternion.Euler(0,0,Mathf.Atan2(markerAim.y,markerAim.x)*Mathf.Rad2Deg);feedback.Tick(clock.Now);view.Present(EnableCombo?combo.Active:null,clock.Now);
+ }
+ void OnCommandJudged(CommandJudgement judgement){
+  view.ShowJudgement(judgement);
+  var opportunity=combo.Active;
+  if(judgement.Grade==JudgementGrade.Fail||opportunity==null||opportunity.Id!=judgement.OpportunityId){trace="Judgement "+judgement.Grade;return;}
+  Attack(opportunity.Id,opportunity.Profile.Steps[judgement.StepIndex].Symbol);
+ }
+ void Attack(string parent,string commandSymbol=null){
+  if(health<=0||player.IsBusy){trace="Followup execution rejected: caster unavailable";return;}
+  var aim=Aim();if(aim.sqrMagnitude<.01f)aim=Vector2.right;string id="execution-"+(++execution);nextAttack=clock.Now+AttackCooldown;
+  if(EnableCombo)combo.Commit(new AttackCommitted{CasterId="caster",ExecutionId=id,SkillId=parent==null?"basic":"command-step",ActionIndex=0,ParentOpportunityId=parent,Aim=aim,At=clock.Now});
+  if(EnableMotion)player.BeginSkill(aim,parent==null?BasicMotion:CommandMotion);
+  var hits=Physics2D.OverlapCircleAll((Vector2)player.transform.position+aim*AttackDistance*.55f,AttackDistance*.6f);var roots=new HashSet<int>();int contacts=0;
+  foreach(var hit in hits){var target=hit.GetComponentInParent<MotionController>();if(target==null||target==player||!targets.Contains(target))continue;
+   var contact=new HitContact{ExecutionId=id,SubHitIndex=0,TargetRootId=target.name,Symbol=commandSymbol??"덩",Point=hit.ClosestPoint(player.transform.position),Direction=aim,At=clock.Now};
+   if(EnableFeedback)feedback.Contact(contact);if(roots.Add(target.GetInstanceID())){contacts++;if(EnableReaction)target.React(contact,new ReactionProfile{IsBoss=target.name=="Boss"||boss});}
+  }
+  trace=id+" "+(commandSymbol??"덩")+" contacts="+contacts+" parent="+(parent??"none");if(contacts>0)clock.HitstopRemaining=.045f;
+ }
+ void OnGUI(){
+  GUILayout.BeginArea(new Rect(12,12,390,460),GUI.skin.box);GUILayout.Label("Variant 1: RhythmText / Free360 / FixedCommand");GUILayout.Label("WASD move | LMB attack | Space evade\nJ K L I commands | P pause | C cancel | H hurt probe");
+  bool previousCombo=EnableCombo;EnableCombo=GUILayout.Toggle(EnableCombo,"Combo");if(previousCombo&&!EnableCombo)combo.Cancel();EnableFeedback=GUILayout.Toggle(EnableFeedback,"Hit feedback");EnableMotion=GUILayout.Toggle(EnableMotion,"Skill motion");EnableEvade=GUILayout.Toggle(EnableEvade,"Evade");EnableReaction=GUILayout.Toggle(EnableReaction,"Reaction");boss=GUILayout.Toggle(boss,"Apply boss caps to all dummies");
+  GUILayout.Label("Basic distance / command distance");BasicMotion.Distance=GUILayout.HorizontalSlider(BasicMotion.Distance,0,2);CommandMotion.Distance=GUILayout.HorizontalSlider(CommandMotion.Distance,0,2);if(player!=null){GUILayout.Label("Evade iframe start / end");player.InvulnerableStart=GUILayout.HorizontalSlider(player.InvulnerableStart,0,.3f);player.InvulnerableEnd=GUILayout.HorizontalSlider(player.InvulnerableEnd,player.InvulnerableStart,.3f);}GUILayout.Label("Clock "+clock.Now.ToString("F3")+" HP "+health+" iframe="+(player!=null&&player.IsInvulnerable));if(combo!=null&&combo.Active!=null){var opportunity=combo.Active;GUILayout.Label(opportunity.Id+" / "+opportunity.State+" / step "+opportunity.StepIndex+" / source "+opportunity.SourceExecutionId);}GUILayout.Label(trace);GUILayout.Label("Prototype v1 / temporary visuals / audio excluded");GUILayout.EndArea();
+ }
+ void OnDestroy(){if(square){Destroy(square.texture);Destroy(square);}}
+ void OnDisable(){if(player!=null)player.Cancel();if(combo!=null)combo.Cancel();}
+}
+}
+
+
+
+
+

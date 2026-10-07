@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6621251844980300854
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8065347238109089009}
+  - component: {fileID: 9026228046068710375}
+  m_Layer: 0
+  m_Name: FixedCommand
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8065347238109089009
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6621251844980300854}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9026228046068710375
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6621251844980300854}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97c8ccd81f2a42c0a987e1ed629825e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleImpactLab.FixedCommandView
+  Bindings:
+  - Action: J
+    Key: 106
+  - Action: K
+    Key: 107
+  - Action: L
+    Key: 108
+  - Action: I
+    Key: 105
+  DisplayFont: {fileID: 12800000, guid: 0135a2a796624b00a1ca2e8f64ac2820, type: 3}
+  Anchor: {x: 0.5, y: 0.62}
+  PixelOffset: {x: 0, y: 0}
+  BottomMargin: 0
+  ResultSeconds: 1.2
+  SuccessBorderThickness: 3
+  SuccessBorderColor: {r: 0.3, g: 0.9, b: 0.55, a: 1}
+  CaptureKeyboard: 1

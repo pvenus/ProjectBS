@@ -1,0 +1,10 @@
+#if UNITY_EDITOR
+using UnityEditor;
+using UnityEditor.SceneManagement;
+namespace BattleImpactLab {
+ public static class BattleImpactLabSceneMenu {
+  [MenuItem("Tools/Battle Impact Lab/Open Variant 1")]
+  public static void Open(){if(EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())EditorSceneManager.OpenScene("Assets/Prototypes/BattleImpactLab/Scenes/BattleImpactLab.unity");}
+ }
+}
+#endif

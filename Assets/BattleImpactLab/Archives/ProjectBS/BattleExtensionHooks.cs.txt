@@ -1,0 +1,30 @@
+using System;
+using UnityEngine;
+
+namespace Character
+{
+    // Native-owned extension points. An integration installs and restores only its
+    // own delegates; null keeps the original combat behavior without any lab code.
+    public static class BattleExtensionHooks
+    {
+#if UNITY_EDITOR
+        // Used only by an explicitly started batch verification scope.
+        // Interactive Editor and player builds retain the original focus gate.
+        public static bool AutomatedInputScopeActive;
+#endif
+        public static Func<Vector2,Vector2,Vector2> AimPointOverride;
+        public static Func<GameObject,GameObject,Vector2,bool> ContactAllowed;
+        public static Func<Vector2,Vector2> EvadeDirectionOverride;
+        public static Func<bool> EvadePressedOverride;
+        public static Func<int,global::Skill.SkillAimMode,Vector2,Vector2> SkillDirectionOverride;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Reset()
+        {
+            AimPointOverride = null; ContactAllowed = null; EvadeDirectionOverride = null;
+            EvadePressedOverride = null; SkillDirectionOverride = null;
+#if UNITY_EDITOR
+            AutomatedInputScopeActive = false;
+#endif
+        }
+    }
+}

@@ -1,0 +1,370 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using Character;
+using Character.Control;
+using Skill;
+using Skill.Service.Helper;
+using Party;
+using Session;
+
+namespace BattleImpactLab
+{
+    // Only the copied native test scene owns this adapter. Native movement, damage,
+    // collision, evasion and map generation retain their original owners.
+    [DefaultExecutionOrder(-19000)]
+    [RequireComponent(typeof(NativeGameSettings))]
+    public sealed class NativeBattleCommandAdapter : MonoBehaviour
+    {
+        public NativeGameSettings Settings;
+        public CommandRhythmTextPresenter RhythmText;
+        public NativeEffectOptions Effects;
+        public FixedCommandView CommandBoard;
+        public NativePresentationEvents Presentation;
+        public NativeComboAttackPresentation AttackPresentation;
+        // Optional scene-local variant modules. Null retains the existing scene behavior.
+        public MonoBehaviour CommandViewOverride;
+        public bool ShowDiagnostics = true;
+        public string VariantLabel = "Variant 1";
+        public Func<Vector2,int,Vector2> CommandAimOverride;
+        public ComboOpportunity ActiveOpportunity => combo?.Active;
+        public double ClockNow => clock.Now;
+        public bool CanAcceptCommands => ReadyForCombat() && Time.deltaTime > 0 && !SeojinInputReader.UiBlocked;
+        public event Action<CommandJudgement> CommandJudged;
+        public void SubmitCommand(string action) { OnInput(action); }
+        MonoBehaviour viewBehaviour;
+        bool presentationCompletionPending;
+        bool wasCombatReady;
+        ComboStartCondition startCondition;
+        float restartDelay;
+        float minimumAttackInterval;
+        double nextCommandCommitAt;
+        int opportunityRequest;
+        double reopenAt;
+        readonly Queue<CommandAttack> attackQueue = new Queue<CommandAttack>();
+        sealed class CommandAttack {
+            public EquipmentSkillRuntimeData Runtime;
+            public int Hit, Step;
+            public string Symbol, Token, Parent;
+            public ManualSkillAim Aim;
+        }
+        readonly LabClock clock = new LabClock();
+        ComboCore combo;
+        ICommandView view;
+        CharacterManager actor;
+        CharacterSkillManager skills;
+        int observedExecution;
+        int childExecution;
+        int pendingAttacks;
+        int appliedContacts;
+        string trace = "Waiting for native Seojin";
+        void Awake()
+        {
+            if (Settings == null) Settings = GetComponent<NativeGameSettings>();
+            combo = new ComboCore(Settings.CreateProfile());
+            startCondition = Settings.ComboStart;
+            restartDelay = Settings.AlwaysRestartDelay;
+            minimumAttackInterval = Mathf.Max(0,Settings.MinimumCommandAttackInterval);
+            if (Presentation == null) Presentation = GetComponent<NativePresentationEvents>();
+            if (Presentation == null) Presentation = gameObject.AddComponent<NativePresentationEvents>();
+            view = CommandViewOverride as ICommandView;
+            if (view == null)
+            {
+                view = CommandBoard != null ? CommandBoard : GetComponentInChildren<FixedCommandView>(true);
+                if (view == null) view = gameObject.AddComponent<FixedCommandView>();
+                CommandBoard = view as FixedCommandView;
+            }
+            else if (CommandBoard != null) CommandBoard.enabled = false;
+            viewBehaviour = view as MonoBehaviour;
+            if (Effects != null && Effects.CameraEffect != null)
+                Effects.CameraEffect.ClampPosition = (camera, position) => {
+                    var xy = Battle.BattleMapBoundsContext.ClampCameraCenter((Vector2)position,camera);
+                    return new Vector3(xy.x,xy.y,position.z);
+                };
+            view.InputIntent += OnInput;
+            combo.Judged += OnJudged;
+            // Every successful step owns an attack; completion never adds another.
+            combo.Followup += request => trace += " / pattern complete";
+            DisableConflictingTestShortcut();
+        }
+        void OnEnable()
+        {
+            CharacterManager.OnAnyDamageApplied += OnDamage;
+            if(viewBehaviour != null) viewBehaviour.enabled=true;
+        }
+        void Update()
+        {
+            DisableConflictingTestShortcut();
+            if (actor == null) BindSeojin();
+            clock.Advance(Time.deltaTime); // Same scaled clock as native skill coroutines.
+            if (RhythmText != null) RhythmText.Tick(clock.Now);
+            if (Effects != null) Effects.Tick(clock.Now);
+            Presentation.Tick(clock.Now);
+        }
+        void LateUpdate()
+        {
+            if (!ReadyForCombat()) {
+                combo.Cancel(); StopPendingAttacks();
+                if (wasCombatReady) Presentation.PublishCancelled(clock.Now);
+                wasCombatReady=false;
+            }
+            else
+            {
+                wasCombatReady=true;
+                // ContactOccurred means native attack hitbox SPAWNED, even on miss.
+                // Admission/cooldown events are not a universal basic-step commit.
+                var window = skills.ManualActionWindow;
+                if (window.ActionKind > 0 && window.GameplayAttackCommitted &&
+                    window.ExecutionId != observedExecution)
+                {
+                    observedExecution = window.ExecutionId;
+                    // A basic attack starts the combo; it is not the command syllable 덩.
+                    Presentation.PublishBasic(new NativeAttackCue { Caster=actor.gameObject,
+                        Receipt="native-basic-"+window.ExecutionId, IsCombo=false, Direction=Aim(),
+                        Point=actor.transform.position, StepIndex=-1, At=clock.Now });
+                    if (startCondition == ComboStartCondition.AttackCommitted && pendingAttacks == 0)
+                        CommitOpportunity(new AttackCommitted { CasterId=actor.GetInstanceID().ToString(),
+                        ExecutionId="native-basic-"+window.ExecutionId, ActionIndex=window.ComboIndex,
+                        SkillId="skill.character.seojin.1.basic_attack.basic_attack",
+                        At=clock.Now, Aim=Aim() });
+                }
+                if (Time.deltaTime > 0) combo.Tick(clock.Now);
+                if (startCondition == ComboStartCondition.Always && pendingAttacks == 0 && clock.Now >= reopenAt &&
+                    (combo.Active == null || combo.Active.State != OpportunityState.Active)) OpenOpportunity("always");
+            }
+            if (Input.GetKeyDown(KeyCode.C)) { combo.Cancel(); StopPendingAttacks(); }
+            if (view is FixedCommandView fixedView) fixedView.CaptureKeyboard = CanAcceptCommands;
+            view.Present(combo.Active, clock.Now);
+        }
+        void OpenOpportunity(string source)
+        {
+            CommitOpportunity(new AttackCommitted { CasterId=actor.GetInstanceID().ToString(),
+                ExecutionId=source+"-"+(++opportunityRequest), SkillId=source, At=clock.Now, Aim=Aim() });
+        }
+        void CommitOpportunity(AttackCommitted attack)
+        {
+            if (combo.Commit(attack)) Presentation.PublishComboStarted(combo.Active.Id,clock.Now);
+        }
+        // A producer must call this only after a real parry is confirmed. No test key fabricates one.
+        public void NotifyParry()
+        {
+            if (isActiveAndEnabled && startCondition == ComboStartCondition.Parry && pendingAttacks == 0 && ReadyForCombat() && Time.deltaTime > 0)
+                OpenOpportunity("parry");
+        }
+        public bool TryStartManualAction()
+        {
+            if (!isActiveAndEnabled || startCondition != ComboStartCondition.ManualAction || !CanAcceptCommands ||
+                pendingAttacks != 0 || actor.GetComponent<SeojinManualControl>()?.ManualAuthorized != true ||
+                combo.Active?.State == OpportunityState.Active) return false;
+            OpenOpportunity("manual-start");
+            return combo.Active?.State == OpportunityState.Active;
+        }
+        void BindSeojin()
+        {
+            var members = PartyManager.Instance?.Members;
+            if (members == null) return;
+            foreach (var member in members)
+            {
+                string id = member?.RuntimeData?.characterSO?.CharacterId;
+                if (id == null || !id.StartsWith("character.seojin.", StringComparison.Ordinal)) continue;
+                actor = member; skills = actor.GetComponent<CharacterSkillManager>();
+                observedExecution = 0;
+                trace = "Seojin bound / native movement and skill profiles";
+                return;
+            }
+        }
+        bool ReadyForCombat()
+        {
+            var battle = GameSession.Instance?.BattleSession?.BattleRuntime;
+            return actor != null && skills != null && actor.IsTargetable && actor.CanUseSkill &&
+                !actor.IsRooted && !actor.IsDying && battle != null && !battle.isCompleted &&
+                !Battle.Morpg.BattleMorpgLiveRoute.IsTransitionLocked(actor);
+        }
+        Vector2 Aim()
+        {
+            var camera = Camera.main;
+            if (camera == null || actor == null) return Vector2.right;
+            var ray = camera.ScreenPointToRay(Input.mousePosition);
+            if (Mathf.Abs(ray.direction.z) < .0001f) return Vector2.right;
+            float distance = (actor.transform.position.z - ray.origin.z) / ray.direction.z;
+            Vector2 direction = (Vector2)ray.GetPoint(distance) - (Vector2)actor.transform.position;
+            return direction.sqrMagnitude > .0001f ? direction.normalized : Vector2.right;
+        }
+        void OnInput(string action)
+        {
+            if (!ReadyForCombat() || Time.deltaTime <= 0 || SeojinInputReader.UiBlocked || combo.Active == null) return;
+            combo.Input(new CommandInputIntent { OpportunityId=combo.Active.Id, Action=action, At=clock.Now });
+        }
+        void OnJudged(CommandJudgement judgement)
+        {
+            view.ShowJudgement(judgement);
+            CommandJudged?.Invoke(judgement);
+            if (judgement.Completed || judgement.Grade == JudgementGrade.Fail) reopenAt = clock.Now + restartDelay;
+            if (judgement.Completed) presentationCompletionPending = true;
+            if (judgement.Grade == JudgementGrade.Fail)
+            {
+                presentationCompletionPending=false;
+                Presentation.PublishCancelled(clock.Now);
+                return;
+            }
+            if (!ReadyForCombat()) return;
+            int step = judgement.StepIndex;
+            if(step < 0 || step >= 8) { combo.Cancel(); trace="Unsupported native command step"; return; }
+            string slot = NativeCommandPattern.Slot(step);
+            var runtime = skills.SkillPool?.GetRuntimeByKey(slot);
+            int hit = NativeCommandPattern.Hit(step);
+            if (runtime?.sourceEquipment?.HitSos == null || hit >= runtime.sourceEquipment.HitSos.Length ||
+                runtime.sourceEquipment.HitSos[hit] == null)
+            {
+                trace = "Command execution rejected: missing native hit profile " + slot + "/" + hit;
+                presentationCompletionPending=false;
+                Presentation.PublishCancelled(clock.Now);
+                combo.Cancel(); return;
+            }
+            string symbol = combo.Active.Profile.Steps[step].Symbol;
+            string token = combo.Active.Id + ":command:" + (++childExecution);
+            // Token retains parent identity. This path never writes a basic action window.
+            Vector2 direction = Aim();
+            if (CommandAimOverride != null) direction = CommandAimOverride(direction, step);
+            if (direction.sqrMagnitude < .0001f) direction = Vector2.right;
+            direction.Normalize();
+            Vector2 origin = actor.transform.position;
+            Vector2 groundPoint = Battle.BattleMapBoundsContext.SweepActorStep(origin,
+                Battle.BattleMapBoundsContext.ClampActorCenter(origin+direction*runtime.resolvedRange),
+                actor.GetComponent<Rigidbody2D>());
+            var aim = step == 0 || step == 3
+                ? new ManualSkillAim(SkillAimMode.GroundPoint,direction,groundPoint)
+                : new ManualSkillAim(SkillAimMode.Direction,direction,Vector2.zero);
+            attackQueue.Enqueue(new CommandAttack { Runtime=runtime, Hit=hit, Step=step, Symbol=symbol, Token=token,
+                Parent=combo.Active.Id, Aim=aim });
+            pendingAttacks++;
+            if (pendingAttacks == 1) StartCoroutine(DrainCommands());
+        }
+        IEnumerator DrainCommands()
+        {
+            while (attackQueue.Count > 0)
+            {
+                var attack = attackQueue.Dequeue();
+                yield return ExecuteNativeCommand(attack.Runtime,attack.Hit,attack.Step,attack.Symbol,attack.Token,attack.Parent,attack.Aim);
+                pendingAttacks = Mathf.Max(0,pendingAttacks-1);
+                if (!ReadyForCombat()) { attackQueue.Clear(); pendingAttacks=0; yield break; }
+            }
+            if (presentationCompletionPending)
+            {
+                presentationCompletionPending=false;
+                Presentation.PublishComboCompleted(clock.Now);
+            }
+        }
+        IEnumerator ExecuteNativeCommand(EquipmentSkillRuntimeData runtime, int hit, int step,
+            string symbol, string token, string parent, ManualSkillAim aim)
+        {
+                AnimationClip body = step == 3 ? runtime.sourceEquipment.Mouse3Profile?.FollowupBodyClip :
+                    runtime.sourceEquipment.CastSo?.BodyActionClip;
+                var startingCue = new NativeAttackCue {
+                    Caster=actor.gameObject, Receipt=token+":sub:0", ParentOpportunityId=parent,
+                    Syllable=NativeCommandPattern.Syllable(step), StepIndex=step, SubHitIndex=0,
+                    IsCombo=true, Direction=aim.Direction, Point=actor.transform.position, BodyClip=body, At=clock.Now };
+                Presentation.PublishCommandStarting(startingCue);
+                bool replaceBody = AttackPresentation != null && AttackPresentation.UsesPoseReplacement(startingCue);
+                if (!replaceBody)
+                    actor.GetComponentInChildren<AnimationMono>()?.PlaySkillBodyAction(body, step >= 4 ? .35f : .3f);
+                float delay = step == 1 ? .125f : step >= 4 ? .05f : .25f;
+                yield return new WaitForSeconds(delay);
+                while (clock.Now < nextCommandCommitAt && ReadyForCombat())
+                    yield return new WaitForSeconds(Mathf.Max(.001f,(float)(nextCommandCommitAt-clock.Now)));
+                if (!ReadyForCombat()) yield break;
+                int count = NativeCommandPattern.SubhitCount(step);
+                for (int subhit = 0; subhit < count; subhit++)
+                {
+                    if (subhit > 0) yield return new WaitForSeconds(.05f);
+                    if (!ReadyForCombat()) yield break;
+                    bool fired = SkillUseHelper.UseSkill(new SkillUseContext {
+                        Runtime=runtime, Caster=actor.transform, CoroutineRunner=this,
+                        SelectedHitIndex=hit,
+                        ComboIndex=NativeCommandPattern.ComboIndex(step,subhit),
+                        ComboToken=token+":sub:"+subhit,
+                        UsePoint=aim.Mode == SkillAimMode.GroundPoint, TargetPoint=aim.Point,
+                        ManualAim=aim,
+                        VisualClipOverride=step == 3 ? runtime.sourceEquipment.Mouse3Profile?.FollowupVfxClip : null,
+                        SuppressVisual=subhit > 0
+                    });
+                    trace = token+" "+symbol+" / native attack "+(fired ? "committed" : "rejected");
+                    if (!fired) { presentationCompletionPending=false; Presentation.PublishCancelled(clock.Now);
+                        combo.Cancel(); attackQueue.Clear(); pendingAttacks=1; yield break; }
+                    {
+                        nextCommandCommitAt=clock.Now+minimumAttackInterval;
+                        string receipt=token+":sub:"+subhit;
+                        string syllable=NativeCommandPattern.Syllable(step,subhit);
+                        int phraseIndex=step>=4 ? step-4 : step==2 ? 1 : 0;
+                        int phraseLength=step>=4 ? 4 : step==1 || step==2 ? 2 : 1;
+                        if (RhythmText != null) RhythmText.ShowCommitted(receipt,syllable,actor.transform.position,clock.Now,phraseIndex,phraseLength);
+                        var committedCue = new NativeAttackCue { Caster=actor.gameObject,
+                            Receipt=receipt, ParentOpportunityId=parent, Syllable=syllable, StepIndex=step,
+                            SubHitIndex=subhit, IsCombo=true, Direction=aim.Direction, Point=actor.transform.position,
+                            BodyClip=body, At=clock.Now };
+                        // Options or approval can change while the attack prepares. Restore
+                        // native animation when the previously selected replacement is no longer ready.
+                        if (replaceBody && (AttackPresentation == null || !AttackPresentation.UsesPoseReplacement(committedCue)))
+                            actor.GetComponentInChildren<AnimationMono>()?.PlaySkillBodyAction(body, step >= 4 ? .35f : .3f);
+                        Presentation.PublishCommand(committedCue);
+                    }
+                }
+        }
+        void OnDamage(CharacterDamageRequest request, CharacterDamageResult result)
+        {
+            if (actor == null || request == null || result == null || result.damage <= 0 || float.IsNaN(result.damage) || float.IsInfinity(result.damage)) return;
+            if (request.attacker != actor.gameObject && request.target != actor.gameObject) return;
+            if (request.attacker == actor.gameObject) appliedContacts++;
+            Presentation.PublishDamage(new NativeDamageCue { Attacker=request.attacker, Target=request.target,
+                Damage=result.damage, Critical=result.isCritical, TargetDied=result.targetDied,
+                CommandReceipt=request.sourceExecutionToken, At=clock.Now });
+            if (isActiveAndEnabled && startCondition == ComboStartCondition.CriticalHit &&
+                request.attacker == actor.gameObject && pendingAttacks == 0 && ReadyForCombat() && Time.deltaTime > 0 &&
+                NativeComboStartPolicy.CriticalMayStart(result.damage, result.isCritical, request.sourceExecutionToken))
+                OpenOpportunity("critical");
+        }
+        void DisableConflictingTestShortcut()
+        {
+            // Native debug K kills every enemy; K belongs to FixedCommand in this copy.
+            foreach (var helper in FindObjectsByType<SpawnTestHelper>(FindObjectsSortMode.None))
+                if (helper.gameObject.scene == gameObject.scene) helper.enabled = false;
+        }
+        void StopPendingAttacks()
+        {
+            attackQueue.Clear();
+            presentationCompletionPending=false;
+            if (pendingAttacks == 0) return;
+            StopAllCoroutines(); pendingAttacks=0;
+            Presentation.PublishCancelled(clock.Now);
+        }
+        void OnGUI()
+        {
+            if (!ShowDiagnostics) return;
+            GUILayout.BeginArea(new Rect(12,12,550,190),GUI.skin.box);
+            GUILayout.Label(VariantLabel + " / " + combo.Active?.Profile.InputMode + " / start: " + startCondition);
+            if (combo.Active == null) GUILayout.Label("Pre-game command mode: " + Settings.CommandSystem);
+            if (startCondition == ComboStartCondition.Parry) GUILayout.Label("Parry: waiting for confirmed NotifyParry() event (native producer absent)");
+            if (startCondition == ComboStartCondition.CriticalHit) GUILayout.Label("Critical: confirmed outgoing critical hit opens the opportunity; combo child hits are excluded");
+            if (startCondition == ComboStartCondition.ManualAction) GUILayout.Label("ManualAction: use the scene's NativeComboStartAction key binding");
+            GUILayout.Label("LMB: native attack -> opportunity | J K K L I I I I | C: cancel");
+            if (combo.Active != null) GUILayout.Label(combo.Active.Id+" / "+combo.Active.State+" / step "+combo.Active.StepIndex);
+            GUILayout.Label("Applied native contacts: "+appliedContacts+" / pending attacks: "+pendingAttacks);
+            var background = GameSession.Instance?.BattleSession?.BattleRuntime?.backgroundSprite;
+            GUILayout.Label("Map: "+(Battle.Morpg.MorpgEnvironmentRuntime.Active != null ? "Chapter 1 MORPG environment active" :
+                background != null ? "legacy background: "+background.name : "missing background binding"));
+            GUILayout.Label(trace); GUILayout.EndArea();
+        }
+        void OnDisable()
+        {
+            CharacterManager.OnAnyDamageApplied -= OnDamage;
+            combo?.Cancel(); StopPendingAttacks();
+            Presentation?.PublishCancelled(clock.Now);
+            if (viewBehaviour != null) viewBehaviour.enabled=false;
+        }
+    }
+}
+
+
+
+

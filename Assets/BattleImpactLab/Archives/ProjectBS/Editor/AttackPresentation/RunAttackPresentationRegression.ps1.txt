@@ -1,0 +1,53 @@
+$ErrorActionPreference = 'Stop'
+$prototypeRoot = Split-Path (Split-Path $PSScriptRoot)
+$projectRoot = (Get-Location).Path
+$nativePath = Join-Path $projectRoot 'Assets/Scripts/Actor/Character/presentation/NpcCastGroundConeTelegraphMono.cs'
+$nativeText = Get-Content -LiteralPath $nativePath -Raw
+$classAt = $nativeText.IndexOf('public sealed class NpcVisualScalePresentationMono')
+if ($classAt -lt 0) { throw 'Native visibility owner no longer found; audit required.' }
+$nativeClass = $nativeText.Substring($classAt)
+function Read-MethodBody([string]$source, [string]$signature) {
+    $methodAt = $source.IndexOf($signature)
+    if ($methodAt -lt 0) { throw ('Method missing: ' + $signature) }
+    $braceAt = $source.IndexOf('{', $methodAt)
+    $depth = 0
+    for ($cursor = $braceAt; $cursor -lt $source.Length; $cursor++) {
+        if ($source[$cursor] -eq '{') { $depth++ }
+        if ($source[$cursor] -eq '}') { $depth--; if ($depth -eq 0) { return $source.Substring($methodAt, $cursor - $methodAt + 1) } }
+    }
+    throw ('Method closing brace missing: ' + $signature)
+}
+$apply = Read-MethodBody $nativeClass 'private void ApplyPresentation()'
+$restore = Read-MethodBody $nativeClass 'private void RestoreAndHide()'
+$component = Get-Content -LiteralPath (Join-Path $prototypeRoot 'Scripts/Integration/AttackPresentation/NativeComboAttackPresentation.cs') -Raw
+$damage = Read-MethodBody $component 'void Damaged(NativeDamageCue cue)'
+if ($damage -match 'poses\.Add|Lease\.Begin|forceRenderingOff|\.enabled\s*=') { throw 'Victim visual ownership regression: Damaged must not create a pose or hide a renderer.' }
+$lease = Get-Content -LiteralPath (Join-Path $prototypeRoot 'Scripts/Presentation/Poses/NativeSpritePoseLease.cs') -Raw
+if ($lease -match '(originals\[[^\]]+\]|renderer)\.enabled\s*=') { throw 'Native enabled-state write reintroduced in attack lease.' }
+$begin = Read-MethodBody $lease 'public bool Begin(Transform visualRoot, AnimationClip clip, float normalized)'
+if ($begin.IndexOf('HasVisibleProxy()') -lt 0 -or $begin.IndexOf('HideOriginals()') -lt $begin.IndexOf('HasVisibleProxy()')) { throw 'Attack proxy must validate before suppressing native rendering.' }
+$follow = Read-MethodBody $lease 'public void Follow()'
+if ($follow -notmatch 'if\s*\(!SourceActive\)\s*\{\s*Clear\(\);\s*return;') { throw 'Inactive visual source must clear even for an unparented Sprite proxy.' }
+$tickVisuals = Read-MethodBody $component 'void TickVisuals(double at)'
+if ($tickVisuals -match 'Lease\.Begin' -or $tickVisuals -notmatch '!pose\.Lease\.SourceActive') { throw 'An interrupted pose must be removed, never replayed from TickVisuals.' }
+$committed = Read-MethodBody $component 'void Committed(NativeAttackCue cue)'
+if ($committed.IndexOf('poses[i].Lease.Clear()') -lt 0 -or $committed.IndexOf('poses[i].Lease.Clear()') -gt $committed.IndexOf('if (replacePose)')) { throw 'Every new commit must release the previous panel even when the next image slot is unavailable.' }
+$testRoot = Join-Path ([IO.Path]::GetTempPath()) ('AttackPresentationRegression-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $testRoot | Out-Null
+$harness = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'AttackPresentationRegressionHarness.cs.txt') -Raw
+$harness.Replace('/*NATIVE_APPLY*/', $apply).Replace('/*NATIVE_RESTORE*/', $restore) | Set-Content -LiteralPath (Join-Path $testRoot 'Harness.cs')
+Copy-Item -LiteralPath (Join-Path $prototypeRoot 'Scripts/Presentation/Poses/NativeAttackPoseSelection.cs') -Destination $testRoot
+Copy-Item -LiteralPath (Join-Path $prototypeRoot 'Scripts/Presentation/Poses/NativeCommandMotionPolicy.cs') -Destination $testRoot
+$dotnetRoot = Split-Path (Get-Command dotnet).Source
+$compiler = Join-Path $dotnetRoot 'sdk/8.0.300/Roslyn/bincore/csc.dll'
+$references = Join-Path $dotnetRoot 'packs/Microsoft.NETCore.App.Ref/8.0.5/ref/net8.0'
+$compilerArgs = @('/nologo', '/target:exe', ('/out:' + (Join-Path $testRoot 'Tests.dll')))
+$compilerArgs += Get-ChildItem -LiteralPath $references -Filter '*.dll' | ForEach-Object { '/reference:' + $_.FullName }
+$compilerArgs += Get-ChildItem -LiteralPath $testRoot -Filter '*.cs' | ForEach-Object FullName
+dotnet $compiler @compilerArgs
+if ($LASTEXITCODE -ne 0) { throw 'Attack regression harness compile failed.' }
+'{"runtimeOptions":{"tfm":"net8.0","framework":{"name":"Microsoft.NETCore.App","version":"8.0.5"}}}' | Set-Content -LiteralPath (Join-Path $testRoot 'Tests.runtimeconfig.json')
+dotnet (Join-Path $testRoot 'Tests.dll')
+if ($LASTEXITCODE -ne 0) { throw 'Attack regression harness failed.' }
+Write-Output 'PASS: victim ownership / native enabled-state / transactional proxy source guards.'
+Write-Output ('Evidence: ' + $testRoot + '; native method bodies executed with renderer carriers, not Unity Play Mode.')

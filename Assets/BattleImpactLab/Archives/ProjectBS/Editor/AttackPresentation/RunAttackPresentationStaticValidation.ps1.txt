@@ -1,0 +1,4 @@
+$ErrorActionPreference = 'Stop'
+$prototype = Split-Path (Split-Path $PSScriptRoot)
+# Includes the attack Inspector and the usual combined native runtime.
+& (Join-Path $prototype 'Editor/Modules/RunModuleValidation.ps1')

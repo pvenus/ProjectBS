@@ -1,0 +1,13 @@
+# Seojin Dung, Gi and Deok pose review receipt
+
+Task: common battle image review, 2026-10-01. Korean mirror: Receipt-ko.md.
+
+Status: pending user approval; review assets only. No scene, runtime slot, existing Sprite, source code or generated SO is assigned or changed.
+
+Three independent built-in image_gen calls created Dung (inward gathering cut), Gi (compact upward vigor strike) and Deok (strong linked horizontal cut). Each call used the inspected authoritative idle and portrait PNGs and its native active_5/6/7 frame-02 as references. Exact prompts, input paths and original generated files are recorded in Prompts.json; measured dimensions, alpha, SHA256 and Sprite GUIDs are recorded in Manifest.json. All three requested 1536x1536, while the actual original output is 1254x1254 RGBA, alpha 0–255. Copies preserve original PNG bytes and alpha; no resize, paint or background removal was performed.
+
+Root review requested targeted built-in edits for Gi and Deok. Both v2 files preserve v1 originals, reference their own v1 plus Dung v1 and original idle/portrait, and improve sword margin and body framing. Manifest.json selects Dung v1, Gi v2 and Deok v2; AllVersions.json keeps all five verification records. Root separately owns selected Dung v2 (GUID 3259afbd791f4cf8b5446cb3a7e4c123) and overrides it in the combined selected manifest. The revised Gi sword has about 8% top margin; Deok fits its entire blade with much more right margin, although foreshortening makes the blade visibly shorter. All v2 outputs remain 1254x1254, matching v1 dimensions. Root read-only pixel inspection measured the colored trace pixels at alpha <=4/255, with none at alpha >=32; raw-alpha preview amplifies them, while normal compositing makes them almost invisible. No further fringe-only generation was needed. Body framing is improved but not pixel-exact. No alpha16 silhouette pixel touches the edges.
+
+Visual inspection found a full character, entire sword and scabbard, consistent face/topknot/costume and dry-ink watercolor style, and no text, HUD or visible backdrop. Native command meaning guides the drawing; precise sword choreography is an art proposal, not a fact verified by the runtime. The v1 body/margin differences are preserved as superseded evidence. Very faint nonzero alpha reaches some image edges; threshold-16 alpha bounds are recorded separately. Runtime sizing remains unapproved.
+
+Single Sprite metadata: centered pivot, PPU100, intended fileID21300000; fresh asset GUID equals spriteID. Unity import/Inspector/Play Mode have not been verified. New owned folder and document metadata are included. Root receives Manifest.json and the PNG paths for combined review; root owns onward delivery to the battle and rhythm/attack chats.

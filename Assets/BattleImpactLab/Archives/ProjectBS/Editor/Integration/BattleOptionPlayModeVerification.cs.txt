@@ -1,0 +1,301 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using BattleImpactLab;
+using BattleImpactLab.Verification;
+using Character;
+using Character.Control;
+using Party;
+using Session;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+// Runs only after an explicit menu/CLI request. Never auto-starts in the user's editor.
+public static class BattleOptionPlayModeVerification
+{
+    const string Key = "ProjectBS.BattleOptions.Verification.";
+    static readonly string[] Scenes = {
+        "Assets/Prototypes/BattleImpactLab/Scenes/BattleOption1.unity",
+        "Assets/Prototypes/BattleImpactLab/Scenes/BattleOption2.unity",
+        "Assets/Prototypes/BattleImpactLab/Scenes/BattleOption3.unity" };
+    static NativeBattleCommandAdapter adapter;
+    static Action<CommandJudgement> judged;
+    static string lastSubmission;
+    static double nextSubmission;
+
+    [Serializable] public sealed class Receipt {
+        public string scene, unityVersion, startedUtc, finishedUtc, result, detail, screenshot;
+        public bool enteredPlayMode, gameSession, battleRuntime, party, seojinBound, skillPool, inputGate;
+        public bool basicAttackAdmitted, basicAttackCommitted, attackCommittedOpportunity;
+        public string comboStartMode;
+        public bool manualStartAdmitted, configuredStartOpportunity;
+        public bool focusSimulation;
+        public bool focusScopeRestored, inputGateRestored;
+        public string inputGateAfterScopeEnd;
+        public bool contactFixtureVisible, depthNearAllowed, depthFarRejected;
+        public string contactFixture;
+        public int editorErrorCount;
+        public string inputGateEvidence;
+        public string commandView, verificationLogFilter;
+        public int nativeHitProfiles, judgements, successfulJudgements, failedJudgements, appliedContacts, errorCount;
+        public string opportunityState, adapterTrace;
+        public List<string> errors = new List<string>();
+        public List<string> editorErrors = new List<string>();
+    }
+    [Serializable] sealed class SetupReceipt { public SceneSetup[] scenes; }
+    static Receipt receipt;
+    static CharacterManager contactFixture;
+
+    [MenuItem("Tools/BS/Battle Prototypes/Verify All Options in Play Mode")]
+    public static void RunInCurrentEditor() { Begin(false); }
+
+    // Invoke without -quit: completion exits the isolated editor explicitly.
+    public static void RunCloneFromCommandLine() {
+        string root = Path.GetFullPath(Path.Combine(Application.dataPath, "..")).TrimEnd(Path.DirectorySeparatorChar);
+        if (!root.EndsWith("UnityValidation", StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("CLI verification requires the dedicated UnityValidation clone.");
+        Begin(true);
+    }
+
+    static void Begin(bool cli) {
+        if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling)
+            throw new InvalidOperationException("Editor is busy; verification did not change its state.");
+        for (int i=0; i<SceneManager.sceneCount; i++)
+            if (SceneManager.GetSceneAt(i).isDirty)
+                throw new InvalidOperationException("Unsaved scene detected; verification did not close or save it.");
+        string output = Path.GetFullPath(Path.Combine(Application.dataPath, "../Artifacts/BattleOptionVerification/" + DateTime.UtcNow.ToString("yyyyMMdd-HHmmss")));
+        Directory.CreateDirectory(output);
+        SessionState.SetString(Key+"Output", output);
+        SessionState.SetString(Key+"OriginalSetup", JsonUtility.ToJson(new SetupReceipt { scenes=EditorSceneManager.GetSceneManagerSetup() }));
+        SessionState.SetBool(Key+"Cli", cli);
+        SessionState.SetInt(Key+"OriginalLogFilter", (int)Debug.unityLogger.filterLogType);
+        if(cli) Debug.unityLogger.filterLogType=LogType.Warning;
+        SessionState.SetBool(Key+"Active", true);
+        SessionState.SetInt(Key+"Index", 0);
+        SessionState.SetInt(Key+"Failed", 0);
+        Register();
+        if (cli && !Application.isBatchMode) {
+            Type gameViewType=typeof(Editor).Assembly.GetType("UnityEditor.GameView");
+            if (gameViewType!=null) EditorWindow.GetWindow(gameViewType).Focus();
+        }
+        OpenNext();
+    }
+
+    [InitializeOnLoadMethod] static void Resume() {
+        if (!SessionState.GetBool(Key+"Active", false)) return;
+        Register();
+        LoadReceipt();
+    }
+    static void Register() {
+        EditorApplication.update -= Tick;
+        EditorApplication.update += Tick;
+        EditorApplication.playModeStateChanged -= StateChanged;
+        EditorApplication.playModeStateChanged += StateChanged;
+        Application.logMessageReceived -= Log;
+        Application.logMessageReceived += Log;
+    }
+    static void OpenNext() {
+        int index = SessionState.GetInt(Key+"Index", 0);
+        if (index >= Scenes.Length) { Finish(); return; }
+        receipt = new Receipt { scene=Scenes[index], unityVersion=Application.unityVersion,
+            startedUtc=DateTime.UtcNow.ToString("O"), result="RUNNING",
+            verificationLogFilter=SessionState.GetBool(Key+"Cli",false)?"Warning; errors/exceptions retained, repetitive ShaderController normal Update telemetry suppressed":"Unchanged" };
+        adapter=null; judged=null; lastSubmission=null; nextSubmission=0; contactFixture=null;
+        SessionState.SetInt(Key+"Phase", 0);
+        SaveReceipt();
+        if (!File.Exists(Scenes[index])) { Complete("BLOCKED", "Scene asset is missing."); return; }
+        try {
+            EditorSceneManager.OpenScene(Scenes[index], OpenSceneMode.Single);
+            SaveReceipt();
+            SessionState.SetInt(Key+"Phase", 1);
+            SessionState.SetString(Key+"Deadline", DateTime.UtcNow.AddSeconds(90).Ticks.ToString());
+            EditorApplication.EnterPlaymode();
+        } catch (Exception e) { Complete("FAILED", e.ToString()); }
+    }
+    static void StateChanged(PlayModeStateChange state) {
+        if (!SessionState.GetBool(Key+"Active", false)) return;
+        if (state == PlayModeStateChange.EnteredPlayMode) {
+            LoadReceipt(); receipt.enteredPlayMode=true;
+            if (SessionState.GetBool(Key+"Cli",false) && Application.isBatchMode) {
+                BattleOptionGameplayProbe.BeginAutomatedInputScope(); receipt.focusSimulation=true;
+            }
+            SessionState.SetInt(Key+"Phase", 2);
+            SessionState.SetString(Key+"PlayStarted", DateTime.UtcNow.Ticks.ToString());
+            if (SessionState.GetBool(Key+"Cli",false) && !Application.isBatchMode) {
+                Type gameViewType=typeof(Editor).Assembly.GetType("UnityEditor.GameView");
+                if (gameViewType!=null) EditorWindow.GetWindow(gameViewType).Focus();
+            }
+            SaveReceipt();
+        } else if (state == PlayModeStateChange.EnteredEditMode && SessionState.GetInt(Key+"Phase", 0)==3) {
+            SessionState.SetInt(Key+"Index", SessionState.GetInt(Key+"Index",0)+1);
+            EditorApplication.delayCall += OpenNext;
+        }
+    }
+    static void Tick() {
+        if (!SessionState.GetBool(Key+"Active", false)) return;
+        int phase=SessionState.GetInt(Key+"Phase",0);
+        if (phase==0 || phase==3) return;
+        if (long.TryParse(SessionState.GetString(Key+"Deadline",""), out long deadline) && DateTime.UtcNow.Ticks>deadline) {
+            Complete("FAILED", "Play Mode verification timed out; see bootstrap/input-gate evidence."); return;
+        }
+        if (phase!=2 || !EditorApplication.isPlaying) return;
+        try { Probe(); }
+        catch (Exception e) { Complete("FAILED", e.ToString()); }
+    }
+    static void Probe() {
+        if (receipt==null) LoadReceipt();
+        receipt.gameSession=GameSession.Instance!=null;
+        receipt.battleRuntime=GameSession.Instance?.BattleSession?.BattleRuntime!=null;
+        receipt.party=PartyManager.Instance?.Members!=null && PartyManager.Instance.Members.Count>0;
+        if (adapter==null) {
+            adapter=UnityEngine.Object.FindFirstObjectByType<NativeBattleCommandAdapter>();
+            if (adapter!=null) {
+                EventInfo evt=adapter.GetType().GetEvent("CommandJudged", BindingFlags.Public|BindingFlags.Instance);
+                if (evt!=null) { judged=OnJudged; evt.AddEventHandler(adapter,judged); }
+            }
+        }
+        CharacterManager actor=adapter!=null ? Field(adapter,"actor") as CharacterManager : null;
+        CharacterSkillManager skills=actor!=null ? actor.GetComponent<CharacterSkillManager>() : null;
+        receipt.seojinBound=actor!=null;
+        receipt.inputGateEvidence=BattleOptionGameplayProbe.InputGateEvidence();
+        if (actor!=null) {
+            if (!receipt.basicAttackAdmitted && BattleOptionGameplayProbe.ManualAuthorized(actor)) {
+                if(contactFixture==null) contactFixture=BattleOptionGameplayProbe.PrepareContactFixture(actor);
+                if(contactFixture!=null) {
+                    receipt.contactFixture=contactFixture.name;
+                    receipt.contactFixtureVisible=BattleOptionGameplayProbe.VisibleBody(contactFixture);
+                    int option=SessionState.GetInt(Key+"Index",0)+1;
+                    float tolerance=option==2?.6f:1.2f;
+                    receipt.depthNearAllowed=BattleOptionGameplayProbe.DepthContact(actor,contactFixture,tolerance-.01f);
+                    receipt.depthFarRejected=!BattleOptionGameplayProbe.DepthContact(actor,contactFixture,tolerance+.01f);
+                }
+                receipt.basicAttackAdmitted=BattleOptionGameplayProbe.TryBasicAttack(actor,Vector2.right);
+            }
+            if (BattleOptionGameplayProbe.GameplayAttackCommitted(actor)) receipt.basicAttackCommitted=true;
+        }
+        receipt.skillPool=skills?.SkillPool!=null;
+        receipt.nativeHitProfiles=0;
+        if (skills?.SkillPool!=null) for (int step=0;step<8;step++) {
+            var runtime=skills.SkillPool.GetRuntimeByKey(NativeCommandPattern.Slot(step));
+            var hits=runtime?.sourceEquipment?.HitSos;
+            int hit=NativeCommandPattern.Hit(step);
+            if (hits!=null && hit<hits.Length && hits[hit]!=null) receipt.nativeHitProfiles++;
+        }
+        if (adapter!=null) {
+            receipt.adapterTrace=Field(adapter,"trace") as string;
+            receipt.commandView=Field(adapter,"view")?.GetType().FullName;
+            receipt.appliedContacts=Convert.ToInt32(Field(adapter,"appliedContacts")??0);
+            receipt.inputGate=(bool)(Property(adapter,"CanAcceptCommands")??false);
+            var opportunity=Property(adapter,"ActiveOpportunity") as ComboOpportunity;
+            var startMode=adapter.Settings.ComboStart;
+            receipt.comboStartMode=startMode.ToString();
+            // Exercise the configured admission API; this does not simulate a Space press.
+            if (startMode==ComboStartCondition.ManualAction && receipt.basicAttackCommitted &&
+                !receipt.manualStartAdmitted && receipt.inputGate && opportunity==null) {
+                receipt.manualStartAdmitted=adapter.TryStartManualAction();
+                opportunity=adapter.ActiveOpportunity;
+            }
+            if (receipt.basicAttackCommitted && opportunity!=null && opportunity.SourceExecutionId.StartsWith("native-basic-",StringComparison.Ordinal))
+                receipt.attackCommittedOpportunity=true;
+            if (opportunity!=null) {
+                if (startMode==ComboStartCondition.ManualAction)
+                    receipt.configuredStartOpportunity=receipt.manualStartAdmitted && opportunity.SourceExecutionId.StartsWith("manual-start",StringComparison.Ordinal);
+                else if (startMode==ComboStartCondition.AttackCommitted)
+                    receipt.configuredStartOpportunity=receipt.attackCommittedOpportunity;
+                else if (startMode==ComboStartCondition.Always)
+                    receipt.configuredStartOpportunity=opportunity.SourceExecutionId.StartsWith("always",StringComparison.Ordinal);
+            }
+            receipt.opportunityState=opportunity?.State.ToString();
+            if (receipt.successfulJudgements<8 && receipt.inputGate && opportunity?.State==OpportunityState.Active) {
+                double now=Convert.ToDouble(Property(adapter,"ClockNow")??0d);
+                var step=opportunity.Profile.Steps[opportunity.StepIndex];
+                double due=opportunity.Profile.InputMode==CommandInputMode.Rhythm ? opportunity.OpenedAt+step.Offset : nextSubmission;
+                string token=opportunity.Id+":"+opportunity.StepIndex;
+                if (now>=due && token!=lastSubmission) {
+                    MethodInfo submit=adapter.GetType().GetMethod("SubmitCommand", BindingFlags.Public|BindingFlags.Instance);
+                    if (submit!=null) { submit.Invoke(adapter,new object[]{step.Action}); lastSubmission=token; nextSubmission=now+.2; }
+                }
+            }
+        }
+        double elapsed=long.TryParse(SessionState.GetString(Key+"PlayStarted",""),out long start) ? (DateTime.UtcNow.Ticks-start)/(double)TimeSpan.TicksPerSecond : 0;
+        if (elapsed>5 && string.IsNullOrEmpty(receipt.screenshot) && Camera.main!=null) CaptureCamera();
+        if (receipt.successfulJudgements>=8 && elapsed>10 && Convert.ToInt32(adapter!=null?Field(adapter,"pendingAttacks")??0:0)==0) {
+            bool passed=receipt.gameSession&&receipt.battleRuntime&&receipt.party&&receipt.seojinBound&&receipt.skillPool&&receipt.nativeHitProfiles==8&&receipt.errorCount==0&&receipt.failedJudgements==0&&receipt.basicAttackAdmitted&&receipt.basicAttackCommitted&&receipt.configuredStartOpportunity;
+            Complete(passed?"PASSED":"FAILED", "Actual Unity Play Mode: bootstrap, native skill profiles, native basic attack admission/commit, configured starter ("+receipt.comboStartMode+"), eight gated command inputs and queued native attacks exercised. ManualAction uses the admission API. Editor-only test scope simulates application focus; physical keyboard/mouse interaction is unverified. Camera PNG excludes overlay UI.");
+        } else if (elapsed>40 && (!receipt.seojinBound || !receipt.battleRuntime || !receipt.skillPool || receipt.nativeHitProfiles<8))
+            Complete("FAILED", "Native battle bootstrap or skill profiles did not become ready within 40 seconds.");
+        else if (elapsed>60 && receipt.successfulJudgements==0)
+            Complete("BLOCKED", "Actual Play Mode entered, but native admission or command input gate remained blocked. "+receipt.inputGateEvidence);
+        else SaveReceipt();
+    }
+    static void OnJudged(CommandJudgement judgement) {
+        if (receipt==null) LoadReceipt(); receipt.judgements++;
+        if (judgement.Grade==JudgementGrade.Fail) receipt.failedJudgements++; else receipt.successfulJudgements++;
+        SaveReceipt();
+    }
+    static object Field(object obj,string name) { return obj.GetType().GetField(name,BindingFlags.Instance|BindingFlags.NonPublic|BindingFlags.Public)?.GetValue(obj); }
+    static object Property(object obj,string name) { return obj.GetType().GetProperty(name,BindingFlags.Instance|BindingFlags.Public)?.GetValue(obj); }
+    static void CaptureCamera() {
+        var camera=Camera.main; var old=camera.targetTexture; var previous=RenderTexture.active;
+        var target=new RenderTexture(1280,720,24); var texture=new Texture2D(1280,720,TextureFormat.RGB24,false);
+        try {
+            camera.targetTexture=target; camera.Render(); RenderTexture.active=target;
+            texture.ReadPixels(new Rect(0,0,1280,720),0,0); texture.Apply();
+            receipt.screenshot=Path.Combine(SessionState.GetString(Key+"Output",""),"option"+(SessionState.GetInt(Key+"Index",0)+1)+"-camera.png");
+            File.WriteAllBytes(receipt.screenshot,texture.EncodeToPNG());
+        } finally { camera.targetTexture=old; RenderTexture.active=previous; UnityEngine.Object.DestroyImmediate(texture); UnityEngine.Object.DestroyImmediate(target); }
+    }
+    static void Log(string message,string stack,LogType type) {
+        if (!SessionState.GetBool(Key+"Active",false) || receipt==null) return;
+        if (type!=LogType.Error && type!=LogType.Exception && type!=LogType.Assert) return;
+        if (stack.Contains("UnityEditor.Search.")) {
+            receipt.editorErrorCount++;
+            if(receipt.editorErrors.Count<10) receipt.editorErrors.Add(message+"\n"+stack);
+            SaveReceipt(); return;
+        }
+        receipt.errorCount++;
+        if (receipt.errors.Count<30) receipt.errors.Add(message+"\n"+stack);
+        SaveReceipt();
+    }
+    static void Complete(string result,string detail) {
+        BattleOptionGameplayProbe.EndAutomatedInputScope();
+        if (receipt==null) LoadReceipt();
+        receipt.focusScopeRestored=!BattleOptionGameplayProbe.AutomatedInputScopeActive;
+        receipt.inputGateAfterScopeEnd=BattleOptionGameplayProbe.InputGateEvidence();
+        receipt.inputGateRestored=adapter==null||!adapter.CanAcceptCommands;
+        if(receipt.focusSimulation&&(!receipt.focusScopeRestored||!receipt.inputGateRestored)) { result="FAILED"; detail+=" Focus scope or native input gate did not restore."; }
+        receipt.result=result; receipt.detail=detail; receipt.finishedUtc=DateTime.UtcNow.ToString("O");
+        SaveReceipt();
+        if (result!="PASSED") SessionState.SetInt(Key+"Failed",SessionState.GetInt(Key+"Failed",0)+1);
+        SessionState.SetInt(Key+"Phase",3);
+        if (EditorApplication.isPlayingOrWillChangePlaymode) EditorApplication.ExitPlaymode();
+        else { SessionState.SetInt(Key+"Index",SessionState.GetInt(Key+"Index",0)+1); EditorApplication.delayCall+=OpenNext; }
+    }
+    static void SaveReceipt() {
+        if (receipt==null) return; string json=JsonUtility.ToJson(receipt,true); SessionState.SetString(Key+"Receipt",json);
+        string output=SessionState.GetString(Key+"Output","");
+        if (!string.IsNullOrEmpty(output)) File.WriteAllText(Path.Combine(output,"option"+(SessionState.GetInt(Key+"Index",0)+1)+".json"),json);
+    }
+    static void LoadReceipt() { receipt=JsonUtility.FromJson<Receipt>(SessionState.GetString(Key+"Receipt","{}")); }
+    static void Finish() {
+        BattleOptionGameplayProbe.EndAutomatedInputScope();
+        bool cli=SessionState.GetBool(Key+"Cli",false); int failed=SessionState.GetInt(Key+"Failed",0);
+        LogType previousFilter=(LogType)SessionState.GetInt(Key+"OriginalLogFilter",(int)LogType.Log);
+        Debug.unityLogger.filterLogType=previousFilter;
+        File.WriteAllText(Path.Combine(SessionState.GetString(Key+"Output",""),"completion.txt"),
+            "completedUtc="+DateTime.UtcNow.ToString("O")+"\nfailed="+failed+"\nfocusSimulationScopeRestored="+(!BattleOptionGameplayProbe.AutomatedInputScopeActive)+
+            "\nlogFilterRestored="+(Debug.unityLogger.filterLogType==previousFilter)+"\noriginalLogFilter="+previousFilter+
+            "\nrestoredLogFilter="+Debug.unityLogger.filterLogType+"\nphysicalKeyboardMouseVerified=false\n");
+        SessionState.SetBool(Key+"Active",false);
+        EditorApplication.update-=Tick; EditorApplication.playModeStateChanged-=StateChanged; Application.logMessageReceived-=Log;
+        var setup=JsonUtility.FromJson<SetupReceipt>(SessionState.GetString(Key+"OriginalSetup","{}"));
+        if (setup?.scenes!=null && setup.scenes.Length>0) EditorSceneManager.RestoreSceneManagerSetup(setup.scenes);
+        Debug.Log("[BattleOptionVerification] COMPLETE failed="+failed+" output="+SessionState.GetString(Key+"Output",""));
+        if (cli) EditorApplication.Exit(failed==0?0:2);
+    }
+}
+#endif

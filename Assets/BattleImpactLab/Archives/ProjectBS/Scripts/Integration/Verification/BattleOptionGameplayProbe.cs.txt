@@ -1,0 +1,80 @@
+#if UNITY_EDITOR
+using System;
+using BattleImpactLab;
+using Character;
+using Character.Control;
+using Party;
+using Skill;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+namespace BattleImpactLab.Verification
+{
+    // Test-only API calls preserve every native admission gate. This is not OS input injection.
+    public static class BattleOptionGameplayProbe
+    {
+        public static bool AutomatedInputScopeActive => BattleExtensionHooks.AutomatedInputScopeActive;
+        public static void BeginAutomatedInputScope()
+        {
+#if UNITY_EDITOR
+            BattleExtensionHooks.AutomatedInputScopeActive=true;
+#endif
+        }
+        public static void EndAutomatedInputScope() { BattleExtensionHooks.AutomatedInputScopeActive=false; }
+        public static string InputGateEvidence()
+        {
+            var ui=EventSystem.current;
+            return "Focused="+Application.isFocused+"; UiBlocked="+SeojinInputReader.UiBlocked+
+                "; Popup="+(UIPopupViewController.Instance!=null&&UIPopupViewController.Instance.HasOpenPopup)+
+                "; PointerOverUI="+(ui!=null&&ui.IsPointerOverGameObject())+
+                "; SelectedUI="+(ui!=null&&ui.currentSelectedGameObject!=null);
+        }
+        public static bool TryBasicAttack(CharacterManager actor,Vector2 direction)
+        {
+            var skills=actor!=null?actor.GetComponent<CharacterSkillManager>():null;
+            var runtime=skills?.SkillPool?.GetRuntimeByKey(SkillPoolSlotKeys.BasicAttack);
+            if(runtime?.sourceEquipment==null)return false;
+            var aim=new ManualSkillAim(SkillAimMode.Direction,direction.normalized,Vector2.zero);
+            return skills.FireManualAim(runtime,aim,()=>false,()=>aim);
+        }
+        public static bool GameplayAttackCommitted(CharacterManager actor)
+        {
+            var skills=actor!=null?actor.GetComponent<CharacterSkillManager>():null;
+            return skills!=null&&skills.ManualActionWindow.GameplayAttackCommitted;
+        }
+        public static bool ManualAuthorized(CharacterManager actor)
+            =>actor!=null&&actor.GetComponent<SeojinManualControl>()?.ManualAuthorized==true;
+        public static CharacterManager PrepareContactFixture(CharacterManager actor)
+        {
+            if(actor==null)return null;
+            foreach(var target in UnityEngine.Object.FindObjectsByType<CharacterManager>(FindObjectsSortMode.None)) {
+                if(target==actor||!target.IsTargetable||target.gameObject.scene!=actor.gameObject.scene)continue;
+                bool partyMember=false;
+                var members=PartyManager.Instance?.Members;
+                if(members!=null)foreach(var member in members)if(member==target){partyMember=true;break;}
+                if(partyMember)continue;
+                var runtime=actor.GetComponent<CharacterSkillManager>()?.SkillPool?.GetRuntimeByKey(SkillPoolSlotKeys.BasicAttack);
+                float distance=Mathf.Clamp((runtime?.resolvedRange??2)*.45f,.75f,1.5f);
+                target.transform.position=actor.transform.position+Vector3.right*distance;
+                return target;
+            }
+            return null;
+        }
+        public static bool VisibleBody(CharacterManager target)
+        {
+            if(target==null)return false;
+            foreach(var sprite in target.GetComponentsInChildren<SpriteRenderer>())
+                if(sprite.enabled&&sprite.sprite!=null&&sprite.color.a>.01f)return true;
+            return false;
+        }
+        public static bool DepthContact(CharacterManager actor,CharacterManager target,float delta)
+        {
+            if(actor==null||target==null)return false;
+            var gate=BattleExtensionHooks.ContactAllowed;
+            if(gate==null)return true;
+            Vector2 spawn=target.transform.position;spawn.y-=delta;
+            return gate(actor.gameObject,target.gameObject,spawn);
+        }
+    }
+}
+#endif

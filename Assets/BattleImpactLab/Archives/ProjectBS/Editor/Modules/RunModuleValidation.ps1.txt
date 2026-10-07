@@ -1,0 +1,39 @@
+param([string]$ProjectRoot = (Resolve-Path (Join-Path $PSScriptRoot '../../../../..')).Path)
+$ErrorActionPreference = 'Stop'
+# Folder-based source validation. All runtime code uses Assembly-CSharp.
+$prototype = Join-Path $ProjectRoot 'Assets/Prototypes/BattleImpactLab'
+$unityData = 'C:/Program Files/Unity/Hub/Editor/6000.3.10f1/Editor/Data'
+$compiler = 'C:/Program Files/dotnet/sdk/8.0.300/Roslyn/bincore/csc.dll'
+$output = Join-Path ([IO.Path]::GetTempPath()) ('BattleImpactFolders-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $output | Out-Null
+function Compile($name, $arguments) {
+    $response = Join-Path $output ($name + '.rsp')
+    Set-Content -LiteralPath $response -Value $arguments
+    & dotnet $compiler ('@' + $response) > (Join-Path $output ($name + '.log')) 2>&1
+    if ($LASTEXITCODE -ne 0) {
+        Get-Content (Join-Path $output ($name + '.log')) | Select-String 'error'
+        throw ($name + ' compile failed; see ' + $output)
+    }
+    Write-Output ('PASS: ' + $name)
+}
+$nativeResponse = Get-ChildItem (Join-Path $ProjectRoot 'Library/Bee/artifacts') -Recurse -Filter 'Assembly-CSharp.rsp' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+if ($null -eq $nativeResponse) { throw 'Existing Unity runtime response file required.' }
+$native = @(Get-Content $nativeResponse.FullName | Where-Object {
+    $_ -notmatch '^[-/](out:|refout:|analyzer:|additionalfile:)' -and
+    $_ -notmatch 'Assets[\\/]Prototypes[\\/]BattleImpactLab[\\/].*\.cs"?$' -and
+    $_ -notmatch '^[-/]reference:.*BattleImpactLab\.(Core|Presentation)\.dll'
+})
+$bridge = Join-Path $ProjectRoot 'Assets/Scripts/Actor/Character/Control/BattleExtensionHooks.cs'
+if (-not ($native -match [regex]::Escape('BattleExtensionHooks.cs'))) { $native += '"' + $bridge + '"' }
+$nativeDll = Join-Path $output 'Assembly-CSharp.dll'
+$sources = @(Get-ChildItem (Join-Path $prototype 'Scripts') -Recurse -Filter '*.cs')
+Compile 'Runtime' ($native + @('-out:"' + $nativeDll + '"') + @($sources | ForEach-Object { '"' + $_.FullName + '"' }))
+$editor = @('/nologo','/nostdlib+','/target:library','/define:UNITY_EDITOR;ENABLE_LEGACY_INPUT_MANAGER;ENABLE_INPUT_SYSTEM',('/reference:"' + $nativeDll + '"'),('/out:"' + (Join-Path $output 'BattleImpactLab.EditorChecks.dll') + '"'))
+$editor += '/reference:"' + $unityData + '/NetStandard/ref/2.1.0/netstandard.dll"'
+$editor += Get-ChildItem ($unityData + '/Managed/UnityEngine') -Filter '*.dll' | ForEach-Object { '/reference:"' + $_.FullName + '"' }
+$editor += Get-ChildItem ($unityData + '/Managed') -Filter 'UnityEditor*.dll' | Where-Object Name -ne 'UnityEditor.dll' | ForEach-Object { '/reference:"' + $_.FullName + '"' }
+$editor += '/reference:"' + (Get-Item (Join-Path $ProjectRoot 'Library/ScriptAssemblies/Unity.InputSystem.dll')).FullName + '"'
+$editor += Get-ChildItem (Join-Path $prototype 'Editor') -Recurse -Filter '*.cs' | ForEach-Object { '"' + $_.FullName + '"' }
+Compile 'Editors' $editor
+[ordered]@{ runtimeAssembly='Assembly-CSharp'; runtimeSources=$sources.Count; customAssemblyDefinitions=0; unityImportVerified=$false; playModeVerified=$false } | ConvertTo-Json | Set-Content (Join-Path $output 'summary.json')
+Write-Output ('Evidence: ' + $output + '; Unity Import/Play Mode unverified.')

@@ -1,0 +1,1808 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!29 &1
+OcclusionCullingSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_OcclusionBakeSettings:
+    smallestOccluder: 5
+    smallestHole: 0.25
+    backfaceThreshold: 100
+  m_SceneGUID: 00000000000000000000000000000000
+  m_OcclusionCullingData: {fileID: 0}
+--- !u!104 &2
+RenderSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 10
+  m_Fog: 0
+  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  m_FogMode: 3
+  m_FogDensity: 0.01
+  m_LinearFogStart: 0
+  m_LinearFogEnd: 300
+  m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
+  m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
+  m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
+  m_AmbientIntensity: 1
+  m_AmbientMode: 0
+  m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
+  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_HaloStrength: 0.5
+  m_FlareStrength: 1
+  m_FlareFadeSpeed: 3
+  m_HaloTexture: {fileID: 0}
+  m_SpotCookie: {fileID: 10001, guid: 0000000000000000e000000000000000, type: 0}
+  m_DefaultReflectionMode: 0
+  m_DefaultReflectionResolution: 128
+  m_ReflectionBounces: 1
+  m_ReflectionIntensity: 1
+  m_CustomReflection: {fileID: 0}
+  m_Sun: {fileID: 0}
+  m_UseRadianceAmbientProbe: 0
+--- !u!157 &3
+LightmapSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 13
+  m_BakeOnSceneLoad: 0
+  m_GISettings:
+    serializedVersion: 2
+    m_BounceScale: 1
+    m_IndirectOutputScale: 1
+    m_AlbedoBoost: 1
+    m_EnvironmentLightingMode: 0
+    m_EnableBakedLightmaps: 1
+    m_EnableRealtimeLightmaps: 0
+  m_LightmapEditorSettings:
+    serializedVersion: 12
+    m_Resolution: 2
+    m_BakeResolution: 40
+    m_AtlasSize: 1024
+    m_AO: 0
+    m_AOMaxDistance: 1
+    m_CompAOExponent: 1
+    m_CompAOExponentDirect: 0
+    m_ExtractAmbientOcclusion: 0
+    m_Padding: 2
+    m_LightmapParameters: {fileID: 0}
+    m_LightmapsBakeMode: 1
+    m_TextureCompression: 1
+    m_ReflectionCompression: 2
+    m_MixedBakeMode: 2
+    m_BakeBackend: 2
+    m_PVRSampling: 1
+    m_PVRDirectSampleCount: 32
+    m_PVRSampleCount: 512
+    m_PVRBounces: 2
+    m_PVREnvironmentSampleCount: 256
+    m_PVREnvironmentReferencePointCount: 2048
+    m_PVRFilteringMode: 1
+    m_PVRDenoiserTypeDirect: 1
+    m_PVRDenoiserTypeIndirect: 1
+    m_PVRDenoiserTypeAO: 1
+    m_PVRFilterTypeDirect: 0
+    m_PVRFilterTypeIndirect: 0
+    m_PVRFilterTypeAO: 0
+    m_PVREnvironmentMIS: 1
+    m_PVRCulling: 1
+    m_PVRFilteringGaussRadiusDirect: 1
+    m_PVRFilteringGaussRadiusIndirect: 1
+    m_PVRFilteringGaussRadiusAO: 1
+    m_PVRFilteringAtrousPositionSigmaDirect: 0.5
+    m_PVRFilteringAtrousPositionSigmaIndirect: 2
+    m_PVRFilteringAtrousPositionSigmaAO: 1
+    m_ExportTrainingData: 0
+    m_TrainingDataDestination: TrainingData
+    m_LightProbeSampleCountMultiplier: 4
+  m_LightingDataAsset: {fileID: 20201, guid: 0000000000000000f000000000000000, type: 0}
+  m_LightingSettings: {fileID: 0}
+--- !u!196 &4
+NavMeshSettings:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_BuildSettings:
+    serializedVersion: 3
+    agentTypeID: 0
+    agentRadius: 0.5
+    agentHeight: 2
+    agentSlope: 45
+    agentClimb: 0.4
+    ledgeDropHeight: 0
+    maxJumpAcrossDistance: 0
+    minRegionArea: 2
+    manualCellSize: 0
+    cellSize: 0.16666667
+    manualTileSize: 0
+    tileSize: 256
+    buildHeightMesh: 0
+    maxJobWorkers: 0
+    preserveTilesOutsideBounds: 0
+    debug:
+      m_Flags: 0
+  m_NavMeshData: {fileID: 0}
+--- !u!1 &55390704
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 55390706}
+  - component: {fileID: 55390705}
+  m_Layer: 0
+  m_Name: Body
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!212 &55390705
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 55390704}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 100
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: d5463ce9fa1e4d3e9d62d9d36ef38365, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 4.12, y: 3.4}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+--- !u!4 &55390706
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 55390704}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.95, z: 0}
+  m_LocalScale: {x: 0.5588235, y: 0.5588235, z: 0.5588235}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 783329013}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &197868937
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 197868939}
+  - component: {fileID: 197868938}
+  m_Layer: 0
+  m_Name: Main Camera
+  m_TagString: MainCamera
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!20 &197868938
+Camera:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 197868937}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_ClearFlags: 2
+  m_BackGroundColor: {r: 0.04, g: 0.04, b: 0.055, a: 1}
+  m_projectionMatrixMode: 1
+  m_GateFitMode: 2
+  m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 50
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
+  m_SensorSize: {x: 36, y: 24}
+  m_LensShift: {x: 0, y: 0}
+  m_NormalizedViewPortRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  near clip plane: 0.3
+  far clip plane: 1000
+  field of view: 60
+  orthographic: 1
+  orthographic size: 5.4
+  m_Depth: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingPath: -1
+  m_TargetTexture: {fileID: 0}
+  m_TargetDisplay: 0
+  m_TargetEye: 3
+  m_HDR: 1
+  m_AllowMSAA: 1
+  m_AllowDynamicResolution: 0
+  m_ForceIntoRT: 0
+  m_OcclusionCulling: 1
+  m_StereoConvergence: 10
+  m_StereoSeparation: 0.022
+--- !u!4 &197868939
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 197868937}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &216657062
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 216657075}
+  - component: {fileID: 216657074}
+  - component: {fileID: 216657073}
+  - component: {fileID: 216657072}
+  - component: {fileID: 216657071}
+  - component: {fileID: 216657070}
+  - component: {fileID: 216657069}
+  - component: {fileID: 216657068}
+  - component: {fileID: 216657067}
+  - component: {fileID: 216657066}
+  - component: {fileID: 216657065}
+  - component: {fileID: 216657064}
+  - component: {fileID: 216657063}
+  m_Layer: 0
+  m_Name: BattleImpactLab - settings and coordination
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &216657063
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 216657062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a69e2dd22d10469fae60e35fb9e03631, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleImpactLab.ComboStartAction
+  Coordinator: {fileID: 216657064}
+  StartKey: 32
+  CancelKey: 99
+  StartCooldown: 0.5
+--- !u!114 &216657064
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 216657062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd6883807683491b9782364a2c9eee5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleImpactLab.ComboCoordinator
+  Settings: {fileID: 216657074}
+  Combat: {fileID: 216657073}
+  CommandView: {fileID: 9141492863405356730}
+  Presentation: {fileID: 216657072}
+  RhythmText: {fileID: 216657067}
+  Effects: {fileID: 216657071}
+  CommitTimeoutSeconds: 2
+  ShowDiagnostics: 1
+  DriveAutomatically: 1
+  Paused: 0
+--- !u!114 &216657065
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 216657062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d82891e5e72c4ae3b44e92a5e38060ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleImpactLab.SharpContactFeedback
+  Events: {fileID: 216657072}
+  Profile: {fileID: 0}
+  FontOverride: {fileID: 12800000, guid: 0135a2a796624b00a1ca2e8f64ac2820, type: 3}
+  EffectLifetime: 0.8
+  EffectHoldSeconds: 0.45
+  EffectOpacity: 1
+  SlashLength: 2.8
+  SlashWidth: 0.1
+  InkDotCount: 5
+  InkRadius: 0.065
+--- !u!114 &216657066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 216657062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44448a987c0047c999acd8fc3fa1375e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleImpactLab.NativeComboAttackPresentation
+  Events: {fileID: 216657072}
+  Movement: 1
+  Reactions: 1
+  ComicPose: 1
+  Particles: 1
+  MoveOnCommandCommit: 1
+  HoldPoseUntilNextCommand: 1
+  PoseGapHoldSeconds: 0.8
+  MaxCommandMoveDistance: 1.5
+  MaxCommandMotionTickSeconds: 0.05
+  RespectNativeMotion: 1
+  Steps:
+  - MoveDistance: 0.55
+    MoveSpeed: 5
+    HitStaggerSeconds: 0.065
+    KnockbackDistance: 0
+    GatherDistance: 0
+    ReactionSpeed: 6
+    GatherStopRadius: 0.8
+    BossDistanceCap: 0.12
+    BossStaggerCap: 0.04
+    HoldComicPose: 1
+    ComicSample: 0.98
+    ComicHold: 0.12
+    ParticleScale: 0.15
+    ParticleLifetime: 0.18
+    ParticleColor: {r: 1, g: 1, b: 1, a: 1}
+    HitSpriteOverride: {fileID: 0}
+  - MoveDistance: 0.25
+    MoveSpeed: 5
+    HitStaggerSeconds: 0.065
+    KnockbackDistance: 0
+    GatherDistance: 0
+    ReactionSpeed: 6
+    GatherStopRadius: 0.8
+    BossDistanceCap: 0.12
+    BossStaggerCap: 0.04
+    HoldComicPose: 1
+    ComicSample: 0.98
+    ComicHold: 0.12
+    ParticleScale: 0.15
+    ParticleLifetime: 0.18
+    ParticleColor: {r: 1, g: 1, b: 1, a: 1}
+    HitSpriteOverride: {fileID: 0}
+  - MoveDistance: 0.25
+    MoveSpeed: 5
+    HitStaggerSeconds: 0.065
+    KnockbackDistance: 0
+    GatherDistance: 0
+    ReactionSpeed: 6
+    GatherStopRadius: 0.8
+    BossDistanceCap: 0.12
+    BossStaggerCap: 0.04
+    HoldComicPose: 1
+    ComicSample: 0.98
+    ComicHold: 0.12
+    ParticleScale: 0.15
+    ParticleLifetime: 0.18
+    ParticleColor: {r: 1, g: 1, b: 1, a: 1}
+    HitSpriteOverride: {fileID: 0}
+  - MoveDistance: 0.7
+    MoveSpeed: 5
+    HitStaggerSeconds: 0.065
+    KnockbackDistance: 0
+    GatherDistance: 0
+    ReactionSpeed: 6
+    GatherStopRadius: 0.8
+    BossDistanceCap: 0.12
+    BossStaggerCap: 0.04
+    HoldComicPose: 1
+    ComicSample: 0.98
+    ComicHold: 0.12
+    ParticleScale: 0.15
+    ParticleLifetime: 0.18
+    ParticleColor: {r: 1, g: 1, b: 1, a: 1}
+    HitSpriteOverride: {fileID: 0}
+  - MoveDistance: 0.12
+    MoveSpeed: 5
+    HitStaggerSeconds: 0.065
+    KnockbackDistance: 0
+    GatherDistance: 0
+    ReactionSpeed: 6
+    GatherStopRadius: 0.8
+    BossDistanceCap: 0.12
+    BossStaggerCap: 0.04
+    HoldComicPose: 1
+    ComicSample: 0.98
+    ComicHold: 0.12
+    ParticleScale: 0.15
+    ParticleLifetime: 0.18
+    ParticleColor: {r: 1, g: 1, b: 1, a: 1}
+    HitSpriteOverride: {fileID: 0}
+  - MoveDistance: 0.12
+    MoveSpeed: 5
+    HitStaggerSeconds: 0.065
+    KnockbackDistance: 0
+    GatherDistance: 0
+    ReactionSpeed: 6
+    GatherStopRadius: 0.8
+    BossDistanceCap: 0.12
+    BossStaggerCap: 0.04
+    HoldComicPose: 1
+    ComicSample: 0.98
+    ComicHold: 0.12
+    ParticleScale: 0.15
+    ParticleLifetime: 0.18
+    ParticleColor: {r: 1, g: 1, b: 1, a: 1}
+    HitSpriteOverride: {fileID: 0}
+  - MoveDistance: 0.12
+    MoveSpeed: 5
+    HitStaggerSeconds: 0.065
+    KnockbackDistance: 0
+    GatherDistance: 0
+    ReactionSpeed: 6
+    GatherStopRadius: 0.8
+    BossDistanceCap: 0.12
+    BossStaggerCap: 0.04
+    HoldComicPose: 1
+    ComicSample: 0.98
+    ComicHold: 0.12
+    ParticleScale: 0.15
+    ParticleLifetime: 0.18
+    ParticleColor: {r: 1, g: 1, b: 1, a: 1}
+    HitSpriteOverride: {fileID: 0}
+  - MoveDistance: 0.12
+    MoveSpeed: 5
+    HitStaggerSeconds: 0.065
+    KnockbackDistance: 0.3
+    GatherDistance: 0
+    ReactionSpeed: 6
+    GatherStopRadius: 0.8
+    BossDistanceCap: 0.12
+    BossStaggerCap: 0.04
+    HoldComicPose: 1
+    ComicSample: 0.98
+    ComicHold: 0.12
+    ParticleScale: 0.15
+    ParticleLifetime: 0.18
+    ParticleColor: {r: 1, g: 1, b: 1, a: 1}
+    HitSpriteOverride: {fileID: 0}
+  PoseMode: 1
+  AttackPoseSpritesApproved: 1
+  DungPose:
+    Sprite: {fileID: 21300000, guid: 3259afbd791f4cf8b5446cb3a7e4c123, type: 3}
+    Offset: {x: 0, y: 0}
+    WorldHeight: 2.1
+    Mirror: 1
+    Hold: 0.15
+  GiPose:
+    Sprite: {fileID: 21300000, guid: 5de4457df118453e9c049f6fad12cff1, type: 3}
+    Offset: {x: 0, y: 0}
+    WorldHeight: 2.1
+    Mirror: 1
+    Hold: 0.15
+  DeokPose:
+    Sprite: {fileID: 21300000, guid: 8664ca6f6dab4dba8e6186c8b3df9db0, type: 3}
+    Offset: {x: 0, y: 0}
+    WorldHeight: 2.1
+    Mirror: 1
+    Hold: 0.15
+  KungPose:
+    Sprite: {fileID: 21300000, guid: b3392025d6104ff1a290223c1bddb47f, type: 3}
+    Offset: {x: 0, y: 0}
+    WorldHeight: 2.1
+    Mirror: 1
+    Hold: 0.15
+  DeoPose:
+    Sprite: {fileID: 21300000, guid: 12bc9d0592c745b1b5fa6e07bbfb26e0, type: 3}
+    Offset: {x: 0, y: 0}
+    WorldHeight: 2.1
+    Mirror: 1
+    Hold: 0.15
+  ReoPose:
+    Sprite: {fileID: 21300000, guid: 19b387888a5f40f8b4481d7fdc88d0bd, type: 3}
+    Offset: {x: 0, y: 0}
+    WorldHeight: 2.1
+    Mirror: 1
+    Hold: 0.15
+  SpriteSet: 0
+  InkImpactSprites:
+  - {fileID: 21300000, guid: 46a3d25a2f8a48f9b26a446f35bb2c20, type: 3}
+  - {fileID: 21300000, guid: d368d1823cf447d2bf310af55036f25f, type: 3}
+  ComicImpactSprites:
+  - {fileID: 21300000, guid: 857266035fd24ca3b087e52aeef23c14, type: 3}
+  - {fileID: 21300000, guid: 64594b923901412e8f033c608b2e99e0, type: 3}
+  CustomImpactSprites: []
+  ParticleScaleMultiplier: 1
+  ParticleOpacity: 1
+  OverrideParticleTiming: 1
+  ParticleHoldSeconds: 0.45
+  ParticleFadeSeconds: 0.35
+  MaxParticles: 48
+  ReceiptLifetime: 8
+  MaxStaggerApplicationsPerCombo: 3
+--- !u!114 &216657067
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 216657062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcb5634e12404045b7a3520d324e2175, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleImpactLab.CommandRhythmTextPresenter
+  FontOverride: {fileID: 12800000, guid: 0135a2a796624b00a1ca2e8f64ac2820, type: 3}
+  WorldCamera: {fileID: 197868938}
+  TextColor: {r: 1, g: 0.9, b: 0.5, a: 1}
+  OutlineColor: {r: 0.04, g: 0.02, b: 0.06, a: 1}
+  Lifetime: 0.9
+  FontSize: 64
+  ScreenOffset: {x: 0, y: -90}
+  SyllableSpacing: 48
+  UseGlyphSprites: 0
+  GlyphSpritesApproved: 0
+  Glyphs:
+  - Symbol: "\uB369"
+    Sprite: {fileID: 0}
+  - Symbol: "\uAE30"
+    Sprite: {fileID: 0}
+  - Symbol: "\uB355"
+    Sprite: {fileID: 0}
+  - Symbol: "\uCFF5"
+    Sprite: {fileID: 0}
+  - Symbol: "\uB354"
+    Sprite: {fileID: 0}
+  - Symbol: "\uB7EC"
+    Sprite: {fileID: 0}
+  GlyphHeight: 96
+  HoldSeconds: 0.25
+  RiseDistance: 30
+  PopScale: 0.15
+--- !u!114 &216657068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 216657062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 135f7de4748b45b78933e18d9f56f171, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleImpactLab.NativeScreenFlashEffect
+  GuiDepth: -1000
+--- !u!114 &216657069
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 216657062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f03934a7a61c496fb0d5261b09d87689, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleImpactLab.NativeScreenPresentation
+  Events: {fileID: 216657072}
+  CameraEffect: {fileID: 216657070}
+  FlashEffect: {fileID: 216657068}
+  LegacyOptions: {fileID: 216657071}
+  CameraEnabled: 1
+  FlashEnabled: 1
+  ZoomOnComboStart: 1
+  ComboZoomScale: 0.88
+  ComboZoomDuration: 0.16
+  RestoreDuration: 0.18
+  ZoomOutOnCompleted: 0
+  CompletedZoomOutScale: 1.06
+  CompletedZoomOutDuration: 0.22
+  ShakeOnDamage: 1
+  HitShakeStrength: 0.06
+  HitShakeDuration: 0.12
+  HitFlash:
+    Enabled: 0
+    Color: {r: 1, g: 1, b: 1, a: 1}
+    Alpha: 0.08
+    Duration: 0.08
+  BasicFlash:
+    Enabled: 0
+    Color: {r: 1, g: 1, b: 1, a: 1}
+    Alpha: 0.08
+    Duration: 0.08
+  CommandFlash:
+    Enabled: 1
+    Color: {r: 1, g: 1, b: 1, a: 1}
+    Alpha: 0.16
+    Duration: 0.08
+  CommandFlashFrequency: 1
+  UseCommandStepEffects: 1
+  ZoomPulseOnCommand: 1
+  ShakeOnCommand: 1
+  CommandSteps:
+  - Syllable: "\uB369"
+    Enabled: 1
+    FlashAlphaMultiplier: 1
+    FlashDurationMultiplier: 1
+    ShakeStrength: 0.014
+    ShakeDuration: 0.08
+    ZoomPulseScale: 0.975
+    ZoomAttackSeconds: 0.035
+    ZoomHoldSeconds: 0.01
+    ZoomReleaseSeconds: 0.1
+  - Syllable: "\uAE30"
+    Enabled: 1
+    FlashAlphaMultiplier: 0.65
+    FlashDurationMultiplier: 1
+    ShakeStrength: 0.008
+    ShakeDuration: 0.08
+    ZoomPulseScale: 0.99
+    ZoomAttackSeconds: 0.035
+    ZoomHoldSeconds: 0.01
+    ZoomReleaseSeconds: 0.1
+  - Syllable: "\uB355"
+    Enabled: 1
+    FlashAlphaMultiplier: 0.9
+    FlashDurationMultiplier: 1
+    ShakeStrength: 0.012
+    ShakeDuration: 0.08
+    ZoomPulseScale: 0.98
+    ZoomAttackSeconds: 0.035
+    ZoomHoldSeconds: 0.01
+    ZoomReleaseSeconds: 0.1
+  - Syllable: "\uCFF5"
+    Enabled: 1
+    FlashAlphaMultiplier: 1.25
+    FlashDurationMultiplier: 1
+    ShakeStrength: 0.022
+    ShakeDuration: 0.08
+    ZoomPulseScale: 0.96
+    ZoomAttackSeconds: 0.035
+    ZoomHoldSeconds: 0.01
+    ZoomReleaseSeconds: 0.1
+  - Syllable: "\uB354"
+    Enabled: 1
+    FlashAlphaMultiplier: 0.65
+    FlashDurationMultiplier: 1
+    ShakeStrength: 0.008
+    ShakeDuration: 0.08
+    ZoomPulseScale: 0.99
+    ZoomAttackSeconds: 0.035
+    ZoomHoldSeconds: 0.01
+    ZoomReleaseSeconds: 0.1
+  - Syllable: "\uB7EC"
+    Enabled: 1
+    FlashAlphaMultiplier: 0.7
+    FlashDurationMultiplier: 1
+    ShakeStrength: 0.009
+    ShakeDuration: 0.08
+    ZoomPulseScale: 0.987
+    ZoomAttackSeconds: 0.035
+    ZoomHoldSeconds: 0.01
+    ZoomReleaseSeconds: 0.1
+  - Syllable: "\uB7EC"
+    Enabled: 1
+    FlashAlphaMultiplier: 0.8
+    FlashDurationMultiplier: 1
+    ShakeStrength: 0.011
+    ShakeDuration: 0.08
+    ZoomPulseScale: 0.982
+    ZoomAttackSeconds: 0.035
+    ZoomHoldSeconds: 0.01
+    ZoomReleaseSeconds: 0.1
+  - Syllable: "\uB7EC"
+    Enabled: 1
+    FlashAlphaMultiplier: 1.2
+    FlashDurationMultiplier: 1
+    ShakeStrength: 0.02
+    ShakeDuration: 0.08
+    ZoomPulseScale: 0.955
+    ZoomAttackSeconds: 0.035
+    ZoomHoldSeconds: 0.01
+    ZoomReleaseSeconds: 0.1
+  ShakeOnCompleted: 1
+  CompletedShakeStrength: 0.12
+  CompletedShakeDuration: 0.2
+--- !u!114 &216657070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 216657062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea845e0985824fd39b44128415e06130, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleImpactLab.NativeCameraEffect
+  Target: {fileID: 197868938}
+--- !u!114 &216657071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 216657062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89e195cf76fd4dd08fa49ffaac1d119e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleImpactLab.NativeEffectOptions
+  ParticleEnabled: 0
+  CameraEnabled: 1
+  ParticleKind: 0
+  CustomSprite: {fileID: 0}
+  ParticleScale: 1
+  ParticleColor: {r: 1, g: 1, b: 1, a: 1}
+  ParticleLifetime: 0.2
+  ZoomMode: 0
+  ZoomScale: 0.9
+  ZoomDuration: 0.2
+  ShakeOnHit: 1
+  ShakeOnComboSuccess: 1
+  HitShakeStrength: 0.06
+  ComboShakeStrength: 0.12
+  HitShakeDuration: 0.12
+  ComboShakeDuration: 0.2
+  Particles: {fileID: 0}
+  CameraEffect: {fileID: 216657070}
+  ScreenPresentation: {fileID: 216657069}
+--- !u!114 &216657072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 216657062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b0d1d70a0fa4fc8a49a18a02d33c901, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleImpactLab.NativePresentationEvents
+--- !u!114 &216657073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 216657062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 964d8074f731428595a11ca2bb8b2772, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleImpactLab.SampleCombatBridge
+  Player: {fileID: 783329012}
+  Targets:
+  - {fileID: 1150864674}
+  - {fileID: 386214131}
+  - {fileID: 1936526895}
+  DirectionMode: 1
+  InputEnabled: 1
+  RequireFocus: 1
+  ControlsLocked: 0
+  BasicAttackKey: 102
+  MouseBasicAttack: 1
+  IgnoreFocusForAutomatedTests: 0
+  MoveSpeed: 3
+  EvadeKey: 306
+  EvadeDistance: 1.4
+  EvadeSpeed: 7
+  EvadeInvulnerabilitySeconds: 0.2
+  EvadeCooldownSeconds: 0.45
+  AttackRange: 2.6
+  DepthTolerance: 0.65
+  HybridDepthCorrection: 0.3
+  BasicDamage: 10
+  CommandDamage: 16
+  CommandDamageMultipliers:
+  - 1
+  - 0.65
+  - 0.8
+  - 1.5
+  - 0.45
+  - 0.45
+  - 0.45
+  - 0.6
+  BasicCooldownSeconds: 0.3
+  MaximumMotionDelta: 0.05
+--- !u!114 &216657074
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 216657062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81df1c42fb554f0dab323835bd920957, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleImpactLab.NativeGameSettings
+  CommandSystem: 1
+  ComboStart: 4
+  PerfectWindow: 0.18
+  GoodWindow: 0.35
+  BadWindow: 0.65
+  AlwaysRestartDelay: 1.4
+  MinimumCommandAttackInterval: 0.12
+--- !u!4 &216657075
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 216657062}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &386214130
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 386214132}
+  - component: {fileID: 386214133}
+  - component: {fileID: 386214131}
+  m_Layer: 0
+  m_Name: Black cloth raider 2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &386214131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 386214130}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5622fc789c184a2cb90df9e6e7307162, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleImpactLab.SpriteBattleActor
+  Body: {fileID: 543722646}
+  Player: 0
+  Boss: 0
+  MaxHealth: 500
+  MovementBounds:
+    serializedVersion: 2
+    x: -7
+    y: -2.8
+    width: 14
+    height: 4.4
+  BlockingLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  CollisionSkin: 0.015
+  MaximumMovePerCall: 0.5
+  MaximumStaggerSeconds: 1.5
+  BossStaggerCap: 0.15
+  BossMovementMultiplier: 0.35
+  AliveTint: {r: 1, g: 1, b: 1, a: 1}
+  CorpseTint: {r: 0.45, g: 0.45, b: 0.45, a: 1}
+  SortByDepth: 1
+  BaseSortingOrder: 100
+--- !u!4 &386214132
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 386214130}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.9, y: -1.15, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 543722647}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &386214133
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 386214130}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.2}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.55, y: 0.4}
+  m_EdgeRadius: 0
+--- !u!1 &543722645
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 543722647}
+  - component: {fileID: 543722646}
+  m_Layer: 0
+  m_Name: Body
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!212 &543722646
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 543722645}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 100
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 43ea294c0d184fbaa10a40d97f5e0b8f, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 6.27, y: 6.27}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+--- !u!4 &543722647
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 543722645}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.9, z: 0}
+  m_LocalScale: {x: 0.28708133, y: 0.28708133, z: 0.28708133}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 386214132}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &623558472
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 623558474}
+  - component: {fileID: 623558473}
+  m_Layer: 0
+  m_Name: Body
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!212 &623558473
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 623558472}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 100
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 43ea294c0d184fbaa10a40d97f5e0b8f, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 6.27, y: 6.27}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+--- !u!4 &623558474
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 623558472}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.9, z: 0}
+  m_LocalScale: {x: 0.28708133, y: 0.28708133, z: 0.28708133}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1936526896}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &783329011
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 783329013}
+  - component: {fileID: 783329014}
+  - component: {fileID: 783329012}
+  m_Layer: 0
+  m_Name: Seojin
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &783329012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 783329011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5622fc789c184a2cb90df9e6e7307162, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleImpactLab.SpriteBattleActor
+  Body: {fileID: 55390705}
+  Player: 1
+  Boss: 0
+  MaxHealth: 1000
+  MovementBounds:
+    serializedVersion: 2
+    x: -7
+    y: -2.8
+    width: 14
+    height: 4.4
+  BlockingLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  CollisionSkin: 0.015
+  MaximumMovePerCall: 0.5
+  MaximumStaggerSeconds: 1.5
+  BossStaggerCap: 0.15
+  BossMovementMultiplier: 0.35
+  AliveTint: {r: 1, g: 1, b: 1, a: 1}
+  CorpseTint: {r: 0.45, g: 0.45, b: 0.45, a: 1}
+  SortByDepth: 1
+  BaseSortingOrder: 100
+--- !u!4 &783329013
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 783329011}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.2, y: -1.4, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 55390706}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &783329014
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 783329011}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.2}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.55, y: 0.4}
+  m_EdgeRadius: 0
+--- !u!1 &901235061
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 901235063}
+  - component: {fileID: 901235062}
+  m_Layer: 0
+  m_Name: Chapter 1 - first battle background
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!212 &901235062
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 901235061}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: -100
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: b67fc11b8f114913b47e79920f948daa, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 25.6, y: 14.4}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+--- !u!4 &901235063
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 901235061}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.75000006, y: 0.75000006, z: 0.75000006}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1082292634
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1082292636}
+  - component: {fileID: 1082292635}
+  m_Layer: 0
+  m_Name: Body
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!212 &1082292635
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1082292634}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 100
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 43ea294c0d184fbaa10a40d97f5e0b8f, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 6.27, y: 6.27}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+--- !u!4 &1082292636
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1082292634}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.9, z: 0}
+  m_LocalScale: {x: 0.28708133, y: 0.28708133, z: 0.28708133}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1150864675}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1150864673
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1150864675}
+  - component: {fileID: 1150864676}
+  - component: {fileID: 1150864674}
+  m_Layer: 0
+  m_Name: Black cloth raider 1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1150864674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1150864673}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5622fc789c184a2cb90df9e6e7307162, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleImpactLab.SpriteBattleActor
+  Body: {fileID: 1082292635}
+  Player: 0
+  Boss: 0
+  MaxHealth: 500
+  MovementBounds:
+    serializedVersion: 2
+    x: -7
+    y: -2.8
+    width: 14
+    height: 4.4
+  BlockingLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  CollisionSkin: 0.015
+  MaximumMovePerCall: 0.5
+  MaximumStaggerSeconds: 1.5
+  BossStaggerCap: 0.15
+  BossMovementMultiplier: 0.35
+  AliveTint: {r: 1, g: 1, b: 1, a: 1}
+  CorpseTint: {r: 0.45, g: 0.45, b: 0.45, a: 1}
+  SortByDepth: 1
+  BaseSortingOrder: 100
+--- !u!4 &1150864675
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1150864673}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.15, y: -1.4, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1082292636}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &1150864676
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1150864673}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.2}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.55, y: 0.4}
+  m_EdgeRadius: 0
+--- !u!1 &1936526894
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1936526896}
+  - component: {fileID: 1936526897}
+  - component: {fileID: 1936526895}
+  m_Layer: 0
+  m_Name: Black cloth raider 3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1936526895
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1936526894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5622fc789c184a2cb90df9e6e7307162, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleImpactLab.SpriteBattleActor
+  Body: {fileID: 623558473}
+  Player: 0
+  Boss: 0
+  MaxHealth: 500
+  MovementBounds:
+    serializedVersion: 2
+    x: -7
+    y: -2.8
+    width: 14
+    height: 4.4
+  BlockingLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  CollisionSkin: 0.015
+  MaximumMovePerCall: 0.5
+  MaximumStaggerSeconds: 1.5
+  BossStaggerCap: 0.15
+  BossMovementMultiplier: 0.35
+  AliveTint: {r: 1, g: 1, b: 1, a: 1}
+  CorpseTint: {r: 0.45, g: 0.45, b: 0.45, a: 1}
+  SortByDepth: 1
+  BaseSortingOrder: 100
+--- !u!4 &1936526896
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1936526894}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.75, y: -1.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 623558474}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &1936526897
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1936526894}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.2}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.55, y: 0.4}
+  m_EdgeRadius: 0
+--- !u!1001 &9141492863405356729
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 936290216122096179, guid: 66d013b56c08f154faacf70f2ac5c8c5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 936290216122096179, guid: 66d013b56c08f154faacf70f2ac5c8c5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 936290216122096179, guid: 66d013b56c08f154faacf70f2ac5c8c5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 936290216122096179, guid: 66d013b56c08f154faacf70f2ac5c8c5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 936290216122096179, guid: 66d013b56c08f154faacf70f2ac5c8c5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 936290216122096179, guid: 66d013b56c08f154faacf70f2ac5c8c5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 936290216122096179, guid: 66d013b56c08f154faacf70f2ac5c8c5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 936290216122096179, guid: 66d013b56c08f154faacf70f2ac5c8c5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 936290216122096179, guid: 66d013b56c08f154faacf70f2ac5c8c5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 936290216122096179, guid: 66d013b56c08f154faacf70f2ac5c8c5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3392352099076667551, guid: 66d013b56c08f154faacf70f2ac5c8c5, type: 3}
+      propertyPath: m_Name
+      value: Command board - adjust Anchor and PixelOffset
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 66d013b56c08f154faacf70f2ac5c8c5, type: 3}
+--- !u!114 &9141492863405356730 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2722697807523390493, guid: 66d013b56c08f154faacf70f2ac5c8c5, type: 3}
+  m_PrefabInstance: {fileID: 9141492863405356729}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74c4558bae2d4b839f9058ee573c4edc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleImpactLab.ApproachingNotesView
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 197868939}
+  - {fileID: 901235063}
+  - {fileID: 783329013}
+  - {fileID: 1150864675}
+  - {fileID: 386214132}
+  - {fileID: 1936526896}
+  - {fileID: 216657075}
+  - {fileID: 9141492863405356729}

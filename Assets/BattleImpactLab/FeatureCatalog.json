@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 3,
+  "root": "Assets/BattleImpactLab",
+  "organization": "Unity folder asset package; no custom assemblies",
+  "runtimeAssembly": "Assembly-CSharp",
+  "features": [
+    {"name":"CommandCombo","path":"Scripts/CommandCombo","owns":["profiles","four-grade judgement","eight syllables","start rules"]},
+    {"name":"CommandUI","path":"Scripts/CommandUI","owns":["input intent","notes","sequence board","sweep gauge"]},
+    {"name":"AttackPresentation","path":"Scripts/AttackPresentation","owns":["approved pose leases","committed movement","hit reactions","impact images"]},
+    {"name":"ActorMotion","path":"Scripts/ActorMotion","owns":["movement","depth aim","evade policy"]},
+    {"name":"HitFeedback","path":"Scripts/HitFeedback","owns":["syllable text","positive-hit slash and ink"]},
+    {"name":"ScreenEffects","path":"Scripts/ScreenEffects","owns":["zoom","shake","flash","effect switches"]},
+    {"name":"Coordination","path":"Scripts/Coordination","owns":["shared clock","judgement connection","execution queue","cancellation","presentation events"]},
+    {"name":"Adapters","path":"Scripts/Adapters","owns":["host actor and combat contracts"]},
+    {"name":"Samples","path":"Scripts/Samples","owns":["independent sprite actor and combat demonstration"]}
+  ],
+  "mandatoryExternalRuntimePackages": [],
+  "unityBuiltInModules": ["com.unity.modules.animation","com.unity.modules.imgui","com.unity.modules.physics2d"],
+  "optionalInputSystem": "Uses host installation only when ENABLE_INPUT_SYSTEM is defined",
+  "selectedDemo": "Scenes/BattleOption2.unity",
+  "hostGameConnection": "Assign BattleCombatBridge and BattleActorBridge subclasses; no global hooks",
+  "nativeHistory": "Archives/ProjectBS contains noncompiled text snapshots, not runtime dependencies",
+  "poseApproval": "Six prior v2 sprites approved by user",
+  "newGlyphApproval": "Pending; unassigned and disabled",
+  "verificationReceipt": "Data/Portability/Receipt.md"
+}

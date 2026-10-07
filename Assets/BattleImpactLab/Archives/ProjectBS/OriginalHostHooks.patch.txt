@@ -1,0 +1,112 @@
+diff --git a/Assets/Scripts/Ability/Skills/Projectiles/ProjectileHitHandler.cs b/Assets/Scripts/Ability/Skills/Projectiles/ProjectileHitHandler.cs
+index 0f6d33f0d..419d11d42 100644
+--- a/Assets/Scripts/Ability/Skills/Projectiles/ProjectileHitHandler.cs
++++ b/Assets/Scripts/Ability/Skills/Projectiles/ProjectileHitHandler.cs
+@@ -426,6 +426,12 @@ public class ProjectileHitHandler : MonoBehaviour
+             return false;
+         }
+ 
++        // Scene-installed policy rejects depth misses before damage, CC, and hit bookkeeping.
++        var prototypeContact = Character.BattleExtensionHooks.ContactAllowed;
++        if (prototypeContact != null && runtimeData.owner != null &&
++            !prototypeContact(runtimeData.owner, other.gameObject, runtimeData.spawnPosition))
++            return false;
++
+         Mouse3SkillProfile mouse3 = runtimeData.sourceEquipment?.Mouse3Profile;
+         float fanAngle = runtimeData.resolvedMouse3Profile?.fanAngle ?? mouse3?.FanAngle ?? 0f;
+         if (fanAngle > 0f)
+@@ -957,6 +963,7 @@ public class ProjectileHitHandler : MonoBehaviour
+                 : null,
+ 
+             target = targetCharacter.gameObject,
++            sourceExecutionToken = runtimeData.comboToken,
+ 
+             baseDamage = baseDamage,
+ 
+diff --git a/Assets/Scripts/Actor/Character/CharacterDamageRequest.cs b/Assets/Scripts/Actor/Character/CharacterDamageRequest.cs
+index 0d72ff9ac..95012aa61 100644
+--- a/Assets/Scripts/Actor/Character/CharacterDamageRequest.cs
++++ b/Assets/Scripts/Actor/Character/CharacterDamageRequest.cs
+@@ -8,6 +8,9 @@ namespace Character
+ 
+         public GameObject target;
+ 
++        // Optional producer identity for consumers of confirmed damage receipts.
++        public string sourceExecutionToken;
++
+         public float baseDamage;
+ 
+         public float attackDamagePercent = 1f;
+diff --git a/Assets/Scripts/Actor/Character/Control/SeojinInputReader.cs b/Assets/Scripts/Actor/Character/Control/SeojinInputReader.cs
+index 3caa1dbd1..22d15a4d3 100644
+--- a/Assets/Scripts/Actor/Character/Control/SeojinInputReader.cs
++++ b/Assets/Scripts/Actor/Character/Control/SeojinInputReader.cs
+@@ -29,7 +29,13 @@ namespace Character.Control
+             get
+             {
+                 var ui=EventSystem.current;
+-                return !Application.isFocused ||
++                bool focused=Application.isFocused;
++#if UNITY_EDITOR
++                // Explicit automated Play Mode scope simulates focus only in the batch test editor.
++                // Player builds and the user's interactive Editor keep the original focus gate.
++                focused=focused || (Application.isBatchMode && BattleExtensionHooks.AutomatedInputScopeActive);
++#endif
++                return !focused ||
+                     (UIPopupViewController.Instance!=null&&UIPopupViewController.Instance.HasOpenPopup) ||
+                     (ui!=null&&(ui.IsPointerOverGameObject()||ui.currentSelectedGameObject!=null));
+             }
+@@ -37,7 +43,7 @@ namespace Character.Control
+         internal static ManualInputFrame Read(Camera camera,Rect bounds,Vector2 casterPosition)
+         {
+             float wheel=UiOwnsWheel()?0f:Input.mouseScrollDelta.y;
+-            var f=new ManualInputFrame{Up=Input.GetKey(KeyCode.W),Down=Input.GetKey(KeyCode.S),Left=Input.GetKey(KeyCode.A),Right=Input.GetKey(KeyCode.D),AttackHeld=Input.GetMouseButton(0),AttackDown=Input.GetMouseButtonDown(0),DashDown=Input.GetKeyDown(KeyCode.Space),ChargeDown=Input.GetKeyDown(KeyCode.LeftShift)||Input.GetKeyDown(KeyCode.RightShift),SecondaryDown=Input.GetMouseButtonDown(1),ActiveSkillActionDown=Input.GetKeyDown(KeyCode.Q),WheelDelta=wheel,UnscaledTime=Time.unscaledTime};
++            var f=new ManualInputFrame{Up=Input.GetKey(KeyCode.W),Down=Input.GetKey(KeyCode.S),Left=Input.GetKey(KeyCode.A),Right=Input.GetKey(KeyCode.D),AttackHeld=Input.GetMouseButton(0),AttackDown=Input.GetMouseButtonDown(0),DashDown=Character.BattleExtensionHooks.EvadePressedOverride != null ? Character.BattleExtensionHooks.EvadePressedOverride() : Input.GetKeyDown(KeyCode.Space),ChargeDown=Input.GetKeyDown(KeyCode.LeftShift)||Input.GetKeyDown(KeyCode.RightShift),SecondaryDown=Input.GetMouseButtonDown(1),ActiveSkillActionDown=Input.GetKeyDown(KeyCode.Q),WheelDelta=wheel,UnscaledTime=Time.unscaledTime};
+             for(int i=0;i<SeojinControlPolicy.Skills.Length;i++)if(Input.GetKeyDown(SeojinControlPolicy.Skills[i])){f.SlotDown=i+1;break;}
+             // Capture one raw world point; only GroundPoint consumes its bounds projection.
+             f.CasterPosition=new ControlVector(casterPosition.x,casterPosition.y);
+@@ -47,6 +53,8 @@ namespace Character.Control
+                 Ray ray=camera.ScreenPointToRay(Input.mousePosition);
+                 if(Mathf.Abs(ray.direction.z)>.0001f){float t=-ray.origin.z/ray.direction.z;if(t>=0)point=ray.origin+ray.direction*t;}
+             }
++            if (Character.BattleExtensionHooks.AimPointOverride != null && !float.IsNaN(point.x))
++                point=Character.BattleExtensionHooks.AimPointOverride(casterPosition,point);
+             f.Aim=new AimSnapshot(new ControlVector(point.x,point.y),bounds.xMin,bounds.yMin,bounds.xMax,bounds.yMax);return f;
+         }
+         private static bool UiOwnsWheel()
+diff --git a/Assets/Scripts/Actor/Character/Control/SeojinManualControl.cs b/Assets/Scripts/Actor/Character/Control/SeojinManualControl.cs
+index e96aa00c0..34c259fc8 100644
+--- a/Assets/Scripts/Actor/Character/Control/SeojinManualControl.cs
++++ b/Assets/Scripts/Actor/Character/Control/SeojinManualControl.cs
+@@ -123,6 +123,19 @@ namespace Character.Control
+             var runtime=Runtime(slot);var mode=runtime?.sourceEquipment?.AimMode??SkillAimMode.Invalid;
+             var source=runtime?.sourceEquipment?.AimInputSource??AimInputSource.Invalid;
+             var direction=source==AimInputSource.KeyboardMoveDirection?aim.KeyboardDirection:aim.Direction;
++            if (slot == SeojinControlPolicy.ShortcutSlot(SeojinControlPolicy.DashShortcutSlotKey) &&
++                source == AimInputSource.KeyboardMoveDirection &&
++                Character.BattleExtensionHooks.EvadeDirectionOverride != null)
++            {
++                var adjusted = Character.BattleExtensionHooks.EvadeDirectionOverride(new Vector2(direction.X,direction.Y));
++                direction = new ControlVector(adjusted.x,adjusted.y).Normalized;
++            }
++            if (source != AimInputSource.KeyboardMoveDirection &&
++                Character.BattleExtensionHooks.SkillDirectionOverride != null)
++            {
++                var adjusted = Character.BattleExtensionHooks.SkillDirectionOverride(slot,mode,new Vector2(direction.X,direction.Y));
++                direction = new ControlVector(adjusted.x,adjusted.y).Normalized;
++            }
+             if(source==AimInputSource.Invalid)mode=SkillAimMode.Invalid;
+             object target=null;
+             if(mode==SkillAimMode.Target&&direction.Nonzero&&skills!=null)
+@@ -174,7 +187,10 @@ namespace Character.Control
+                 facing==AnimationMono.DiagonalDirection.UpLeft||facing==AnimationMono.DiagonalDirection.UpRight?1:-1);
+             if(previousDirection.HasValue)lastFacing=new ControlVector(previousDirection.Value.x,previousDirection.Value.y);
+             var direction=ResolveComboStepDirection(raw,input.Axes,lastFacing);
+-            return new ManualSkillAim(SkillAimMode.Direction,new Vector2(direction.X,direction.Y),Vector2.zero);
++            var nativeDirection = new Vector2(direction.X,direction.Y);
++            if (Character.BattleExtensionHooks.SkillDirectionOverride != null)
++                nativeDirection = Character.BattleExtensionHooks.SkillDirectionOverride(0,SkillAimMode.Direction,nativeDirection).normalized;
++            return new ManualSkillAim(SkillAimMode.Direction,nativeDirection,Vector2.zero);
+         }
+         public void Move(ControlVector v){MoveInput=new Vector2(v.X,v.Y);}
+         public void Clear(bool interrupt)

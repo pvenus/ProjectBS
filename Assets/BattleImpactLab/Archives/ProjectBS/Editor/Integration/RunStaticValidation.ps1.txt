@@ -1,0 +1,5 @@
+$ErrorActionPreference = 'Stop'
+$prototype = Split-Path (Split-Path $PSScriptRoot)
+& (Join-Path $prototype 'Editor/Modules/RunModuleValidation.ps1')
+& (Join-Path $prototype 'Tests/Combo/RunStaticTests.ps1')
+& (Join-Path $PSScriptRoot 'RunNativePatternTests.ps1')

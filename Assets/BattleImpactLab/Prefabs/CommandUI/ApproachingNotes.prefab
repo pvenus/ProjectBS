@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3392352099076667551
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 936290216122096179}
+  - component: {fileID: 2722697807523390493}
+  m_Layer: 0
+  m_Name: ApproachingNotes
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &936290216122096179
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3392352099076667551}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2722697807523390493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3392352099076667551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74c4558bae2d4b839f9058ee573c4edc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleImpactLab.ApproachingNotesView
+  CaptureKeyboard: 1
+  DisplayFont: {fileID: 12800000, guid: 0135a2a796624b00a1ca2e8f64ac2820, type: 3}
+  Anchor: {x: 0.5, y: 0.72}
+  PixelOffset: {x: 0, y: 0}
+  RailWidth: 920
+  RailHeight: 94
+  NoteSize: 52
+  TargetCircleDiameter: 72
+  NoteFontSize: 30
+  LabelFontSize: 20
+  Exposure: 0
+  ApproachSeconds: 2.2
+  ResultSeconds: 1.2
+  GradePulseSeconds: 0.3
+  AnticipationSeconds: 0.35
+  NoteColor: {r: 0.3, g: 0.86, b: 1, a: 1}
+  TargetColor: {r: 0.8, g: 0.95, b: 1, a: 1}
+  PerfectColor: {r: 0.35, g: 0.95, b: 0.6, a: 1}
+  GoodColor: {r: 0.35, g: 0.8, b: 1, a: 1}
+  BadColor: {r: 1, g: 0.7, b: 0.3, a: 1}
+  FailColor: {r: 1, g: 0.35, b: 0.35, a: 1}

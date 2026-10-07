@@ -1,0 +1,82 @@
+{
+  "tool": "built-in image_gen",
+  "requested_size": [
+    1024,
+    1024
+  ],
+  "transparent_background": true,
+  "approved": false,
+  "applied_to_game": false,
+  "assets": [
+    {
+      "id": "kung",
+      "syllable": "쿵",
+      "original_path": "C:/Users/machal89/.codex/generated_images/01a0f6df-748c-7022-80c5-a3efad0d72cf/exec-9596875d-21b5-4c49-b829-b09aa5d74426.png",
+      "prompt": "Use case: precise-object-edit. Image1 EDIT TARGET is the existing correct \"쿵\" ink-brush syllable; image2 is the 덩 alignment/style reference ONLY. Preserve the EXACT text 쿵 (ㅋ + ㅜ + ㅇ), the same glyph stroke anatomy, black broad dry-ink texture, thin warm ivory contours, sparse close ink droplets and transparent alpha. Do not change the letter, copy 덩, add syllables, change stroke proportions relative to each other, or redesign brushwork.\nONLY adjust UNIFORM size and position of the existing whole glyph/droplets to MATCH image2's framing. Visible artwork should begin near12% canvas height, bottom baseline at90% height, and artwork bounding height about78% of canvas. Center horizontally. Current artwork is too tall82.93% and too low93.54% baseline: uniformly reduce the entire existing glyph by approximately6% and move its baseline UP to90%.\nAll glyph parts and droplets fully contained, no crop. Request1024square, genuine transparent background. One same correct syllable ONLY. No HUD/key/English/frame/scene/shadows. Preserve original black/ivory palette and neutral clean alpha edges.",
+      "referenced_image_paths": [
+        "C:/_UnityProjects/ProjectBS/Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/JangdanGlyphs/syllable-kung-v1.png",
+        "C:/_UnityProjects/ProjectBS/Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/JangdanGlyphs/syllable-dung-v1.png"
+      ],
+      "preserved_edit_reference_path": "C:/_UnityProjects/ProjectBS/Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/JangdanGlyphs/syllable-kung-draft1.png",
+      "generation_history": [
+        {
+          "id": "kung",
+          "syllable": "쿵",
+          "original_path": "C:/Users/machal89/.codex/generated_images/01a0f6df-748c-7022-80c5-a3efad0d72cf/exec-0cb7ec48-f495-4292-a911-9754f285624f.png",
+          "prompt": "Use case: text-localization. Asset type: one Korean ink-brush syllable particle Sprite for a rhythm HUD, review only.\nImage1 is a STYLE AND FRAMING reference. Replace its entire text with the single requested Hangul block, and do NOT copy 덩 into the result. Match the reference's bold highly readable upright compact letterform, thick broad BLACK dry-ink strokes with restrained natural brush grain and solid ink cores, very thin warm IVORY contour for dark HUD contrast, and sparse modest black ink droplets near the glyph. Letterform must remain legible and its counters/components clear. No big sticker plaque; the area between strokes/inside holes is transparent.\nMatch reference actual visible size/framing: glyph approximately78% canvas height, top approximately12%, bottom baseline approximately90%, center horizontally, no tilt, fully contained with safe margins. Request1024x1024 square; retain composition similarity to supplied master. Background genuine transparent alpha. Only ONE Hangul block. No English, key letters, labels, punctuation, other syllables, character, scene, HUD, frame, background, ground shadow or additional objects. Pure black and warm ivory, no vivid colored fringes.\nExact text verbatim: \"쿵\". ONE block comprising initial consonant ㅋ (must show TWO horizontal cross strokes, NOT ㄱ), vowel ㅜ (horizontal line with a stem dropping DOWN from its middle), and final ㅇ (clear round ring). Layout: wide ㅋ at top, ㅜ across middle, large ring ㅇ at bottom. Read exactly 쿵. NEVER write 궁, 굼, 덩, or a second syllable.",
+          "referenced_image_paths": [
+            "C:/_UnityProjects/ProjectBS/Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/JangdanGlyphs/syllable-dung-v1.png"
+          ],
+          "path": "Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/JangdanGlyphs/syllable-kung-draft1.png",
+          "guid": "78b388e41da54bc8b9f144db64dd5ba1",
+          "result": "Preserved draft1; correct text, framing difference prompted one targeted built-in alignment edit."
+        }
+      ]
+    },
+    {
+      "id": "deo",
+      "syllable": "더",
+      "original_path": "C:/Users/machal89/.codex/generated_images/01a0f6df-748c-7022-80c5-a3efad0d72cf/exec-fbec1f4f-b96d-492a-8949-be103934cf02.png",
+      "prompt": "Use case: precise-object-edit. Image1 EDIT TARGET is the existing correct \"더\" ink-brush syllable; image2 is the 덩 alignment/style reference ONLY. Preserve the EXACT text 더 (ㄷ + ㅓ), the same glyph stroke anatomy, black broad dry-ink texture, thin warm ivory contours, sparse close ink droplets and transparent alpha. Do not change the letter, copy 덩, add syllables, change stroke proportions relative to each other, or redesign brushwork.\nONLY adjust UNIFORM size and position of the existing whole glyph/droplets to MATCH image2's framing. Visible artwork should begin near12% canvas height, bottom baseline at90% height, and artwork bounding height about78% of canvas. Center horizontally. Current artwork is too small74.24% and baseline too high87.56%: uniformly enlarge the entire existing glyph by approximately5% and move its baseline DOWN to90%.\nAll glyph parts and droplets fully contained, no crop. Request1024square, genuine transparent background. One same correct syllable ONLY. No HUD/key/English/frame/scene/shadows. Preserve original black/ivory palette and neutral clean alpha edges.",
+      "referenced_image_paths": [
+        "C:/_UnityProjects/ProjectBS/Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/JangdanGlyphs/syllable-deo-v1.png",
+        "C:/_UnityProjects/ProjectBS/Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/JangdanGlyphs/syllable-dung-v1.png"
+      ],
+      "preserved_edit_reference_path": "C:/_UnityProjects/ProjectBS/Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/JangdanGlyphs/syllable-deo-draft1.png",
+      "generation_history": [
+        {
+          "id": "deo",
+          "syllable": "더",
+          "original_path": "C:/Users/machal89/.codex/generated_images/01a0f6df-748c-7022-80c5-a3efad0d72cf/exec-5ec5345a-07f0-4179-ae14-5ca5878965e0.png",
+          "prompt": "Use case: text-localization. Asset type: one Korean ink-brush syllable particle Sprite for a rhythm HUD, review only.\nImage1 is a STYLE AND FRAMING reference. Replace its entire text with the single requested Hangul block, and do NOT copy 덩 into the result. Match the reference's bold highly readable upright compact letterform, thick broad BLACK dry-ink strokes with restrained natural brush grain and solid ink cores, very thin warm IVORY contour for dark HUD contrast, and sparse modest black ink droplets near the glyph. Letterform must remain legible and its counters/components clear. No big sticker plaque; the area between strokes/inside holes is transparent.\nMatch reference actual visible size/framing: glyph approximately78% canvas height, top approximately12%, bottom baseline approximately90%, center horizontally, no tilt, fully contained with safe margins. Request1024x1024 square; retain composition similarity to supplied master. Background genuine transparent alpha. Only ONE Hangul block. No English, key letters, labels, punctuation, other syllables, character, scene, HUD, frame, background, ground shadow or additional objects. Pure black and warm ivory, no vivid colored fringes.\nExact text verbatim: \"더\". ONE block comprising ONLY initial consonant ㄷ on LEFT and vowel ㅓ on RIGHT, NO final consonant. The ㄷ is a clearly angular three-sided open-right square: connected top horizontal, left vertical, bottom horizontal; it must NOT be rounded or closed. ㅓ is a long right vertical stem plus one short middle horizontal projecting LEFT, NOTㅕ with two short ticks and NOTㅏ with right tick. Large left ㄷ and rightㅓ both share a near90% bottom baseline, fill the same visible78% height of reference, topnear12%. Read exactly 더. NEVER write 덩/덕 or add an ㅇ/ㄱ below it. One syllable only.",
+          "referenced_image_paths": [
+            "C:/_UnityProjects/ProjectBS/Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/JangdanGlyphs/syllable-dung-v1.png"
+          ],
+          "path": "Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/JangdanGlyphs/syllable-deo-draft1.png",
+          "guid": "2472be566f53475bb59170b8e6bddae8",
+          "result": "Preserved draft1; correct text, framing difference prompted one targeted built-in alignment edit."
+        }
+      ]
+    },
+    {
+      "id": "reo",
+      "syllable": "러",
+      "original_path": "C:/Users/machal89/.codex/generated_images/01a0f6df-748c-7022-80c5-a3efad0d72cf/exec-2eba2b40-7842-4321-8910-aec67440e50b.png",
+      "prompt": "Use case: precise-object-edit. Image1 is EDIT TARGET. Image2 is style master only. Correct ONLY the left consonant in image1 so the ONLY displayed Hangul syllable is exactly \"러\" (ㄹ + ㅓ), not \"터\". Image1 currently has an incorrect E-like shape on LEFT (three horizontals all joined on LEFT).\nMake the LEFT consonant unmistakable ㄹ: preserve three horizontal tiers, but ERASE its upper-left vertical connector between the TOP and MIDDLE bars, replacing that area with genuine TRANSPARENCY. ADD an equally thick RIGHT-side vertical connector between the TOP and MIDDLE bars, connecting their RIGHT ends. KEEP the LEFT-side vertical connector between MIDDLE and BOTTOM bars. Thus the upper gap is OPEN on the LEFT; lower gap is OPEN on the RIGHT. Correct ㄹ is a squared zigzag, NOT English E and NOTㅌ. No continuous vertical line along left of all three tiers.\nPreserve the right vowelㅓ EXACTLY (one LEFT tick on tall vertical), entire placement/size/top/bottom baseline, black dry-brush style/grain, thin warm ivory rim, sparse ink droplets. Preserve transparent alpha and retain one square Sprite. No other letters/English/HUD/background. Text verbatim must read \"러\".",
+      "referenced_image_paths": [
+        "C:/Users/machal89/.codex/generated_images/01a0f6df-748c-7022-80c5-a3efad0d72cf/exec-066f192f-e847-4444-b8af-4916e1941cc5.png",
+        "C:/_UnityProjects/ProjectBS/Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/JangdanGlyphs/syllable-dung-v1.png"
+      ],
+      "generation_history": [
+        {
+          "prompt": "Use case: text-localization. Asset type: one Korean ink-brush syllable particle Sprite for a rhythm HUD, review only.\nImage1 is a STYLE AND FRAMING reference. Replace its entire text with the single requested Hangul block, and do NOT copy 덩 into the result. Match the reference's bold highly readable upright compact letterform, thick broad BLACK dry-ink strokes with restrained natural brush grain and solid ink cores, very thin warm IVORY contour for dark HUD contrast, and sparse modest black ink droplets near the glyph. Letterform must remain legible and its counters/components clear. No big sticker plaque; the area between strokes/inside holes is transparent.\nMatch reference actual visible size/framing: glyph approximately78% canvas height, top approximately12%, bottom baseline approximately90%, center horizontally, no tilt, fully contained with safe margins. Request1024x1024 square; retain composition similarity to supplied master. Background genuine transparent alpha. Only ONE Hangul block. No English, key letters, labels, punctuation, other syllables, character, scene, HUD, frame, background, ground shadow or additional objects. Pure black and warm ivory, no vivid colored fringes.\nExact text verbatim: \"러\". ONE block comprising ONLY initial consonant ㄹ on LEFT and vowel ㅓ on RIGHT, NO final consonant. The ㄹ must be a clearly readable angular stair/zigzag with THREE horizontal tiers and alternating connectors: top horizontal runs right then DOWN on its right end into middle horizontal back left, then DOWN on its left end into bottom horizontal right. Thus ㄹ has two rectangular open gaps, unmistakable ㄹ rather than ㄴ or ㄷ. Rightㅓ is one tall vertical stem with ONLY ONE horizontal middle tick pointing LEFT, notㅕ (two ticks), notㅏ (right tick). Large leftㄹ and rightㅓ share near90% bottom baseline and visible height78% from top12%. Read exactly 러. NEVER write 려, 너, 라, 덩 or add a bottomㅇ. One syllable only.",
+          "referenced_image_paths": [
+            "C:/_UnityProjects/ProjectBS/Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/JangdanGlyphs/syllable-dung-v1.png"
+          ],
+          "original_path": "C:/Users/machal89/.codex/generated_images/01a0f6df-748c-7022-80c5-a3efad0d72cf/exec-066f192f-e847-4444-b8af-4916e1941cc5.png",
+          "result": "Rejected: left consonant was E-like (ㅌ); wrong syllable."
+        }
+      ]
+    }
+  ]
+}

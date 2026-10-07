@@ -1,0 +1,11 @@
+# Gi and Deok glyph review receipt
+
+Task: rhythm option 2 glyph improvement, 2026-10-04. Korean mirror: Receipt-ko.md. Status: user approval pending; game_applied=false.
+
+Two independent built-in image_gen calls produced exactly one Hangul block each: 기 (ㄱ+ㅣ) and 덕 (ㄷ+ㅓ+final ㄱ). The inspected saved 덩 style master was passed as the local image reference for both calls. Visual inspection confirms correct components, black broad dry-ink brush strokes, matching thin warm-ivory rim, sparse nearby droplets, upright framing, and no background, HUD, English, input key, character or extra syllable. No targeted edits were necessary.
+
+The requested size was 1024x1024; both actual PNGs are 1254x1254 RGBA with alpha 0–255. Files are byte-for-byte copies of built-in originals, verified by SHA256. No font rasterization, code-generated substitute, resizing, image manipulation or CLI generation was used. The read-only Verify-And-Record.ps1 checks PNG RGBA color type, actual dimensions, full alpha range, alpha≥32 bounding box and edge pixels, and original byte equality. The alpha≥32 bounds are Gi (216,148,1066,1133) and Deok (204,146,1043,1140), with zero boundary pixels. Top/bottom framing is approximately 12%/90%, and visible height approximately 79%, matching the actual 덩 master rather than the obsolete initial 64%/82% request. Bounds include nearby ink accents and are not OCR evidence; Hangul correctness was checked visually.
+
+PromptHistory.json retains each exact prompt, local reference path and original tool output path. Manifest.json contains the requested per-asset records, actual measurements, SHA256 and GUID. Gi GUID: 14f09323e5a24051aaa54601fe715209. Deok GUID: 1862618b0fb045138b730fc2a51263dc. PNG metas adapt the existing Ink slash template with fresh GUID and matching spriteID, Single Sprite intended fileID21300000/type3, PPU100, centered pivot, Full Rect and preserved source alpha. Owned folder and document metas are included.
+
+No prior Seojin pose, scene, SO, code, existing Sprite or runtime connection was changed. Unity Import, AssetDatabase Sprite identity, Inspector and Play Mode are unverified. Results were delivered to the root coordinator through internal collaboration messages; no other user chat was messaged or created.

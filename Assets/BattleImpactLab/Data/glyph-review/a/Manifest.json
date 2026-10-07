@@ -1,0 +1,89 @@
+{
+  "task": "2026-10-04 Jangdan glyph review",
+  "assets": [
+    {
+      "id": "gi",
+      "syllable": "기",
+      "path": "Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/JangdanGlyphs/syllable-gi-v1.png",
+      "guid": "14f09323e5a24051aaa54601fe715209",
+      "original_path": "C:/Users/machal89/.codex/generated_images/01a0f6df-36e3-7790-a9f4-25a6175890d9/exec-3eaf8bbf-9d3b-43d4-b9d1-95bd0f3b2f06.png",
+      "prompt": "Use case: stylized-concept. Asset type: single Korean Hangul ink-brush glyph Sprite for game rhythm particles, true transparent PNG. Generate exactly one upright Hangul block '기' (components ㄱ + ㅣ, NO final consonant). Reference image is style/frame master '덩': replace its text with 기; do NOT include 덩. Match its black broad thick dry-ink brush strokes with solid black cores and restrained grain, thin warm-ivory contour, sparse nearby black ink droplets. Request1024x1024 square. Match ACTUAL reference framing: visible glyph itself about78% canvas height, TOP near12%, shared HORIZONTAL bottom baseline near90%, centered. For 기, left ㄱ is horizontal top then down at right, right ㅣ is a tall straight vertical stroke. Preserve unmistakable readable ㄱ+ㅣ structure, with clear separation. Same apparent stroke weight as reference and upright square letterform. Entire glyph/rim/droplets inside margins. Actual transparent alpha outside glyph and through open spaces. NO background, dark square, paper, HUD, English, key letters, labels, characters, additional syllables or punctuation, shadows or scene. Only exactly 기 with ink accents, no plate/sticker shape.",
+      "referenced_image_paths": [
+        "C:/_UnityProjects/ProjectBS/Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/JangdanGlyphs/syllable-dung-v1.png"
+      ],
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "png_color_type": 6,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_zero_pixels": 1211003,
+      "alpha_partial_pixels": 361159,
+      "alpha_solid_pixels": 354,
+      "alpha32_edge_pixels": 0,
+      "alpha32_bbox": [
+        216,
+        148,
+        1066,
+        1133
+      ],
+      "sha256": "cf5482c5c9a162a589c32061b907faa3e552cb32d8daca102dc4bae33bc59d7b",
+      "original_sha256": "cf5482c5c9a162a589c32061b907faa3e552cb32d8daca102dc4bae33bc59d7b",
+      "bytes_preserved": true,
+      "requested_size": "1024x1024",
+      "sprite_fileID": 21300000,
+      "sprite_type": 3,
+      "ppu": 100,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "version": "v1",
+      "user_approved": false,
+      "game_applied": false,
+      "unity_import_verified": false
+    },
+    {
+      "id": "deok",
+      "syllable": "덕",
+      "path": "Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/JangdanGlyphs/syllable-deok-v1.png",
+      "guid": "1862618b0fb045138b730fc2a51263dc",
+      "original_path": "C:/Users/machal89/.codex/generated_images/01a0f6df-36e3-7790-a9f4-25a6175890d9/exec-24337bc8-c527-46bd-9cca-70a2ac71629c.png",
+      "prompt": "Use case: stylized-concept. Asset type: single Korean Hangul ink-brush glyph Sprite for rhythm particles, true transparent PNG. Generate exactly one upright Hangul block '덕' (components ㄷ + ㅓ + bottom ㄱ final consonant). Reference is master 덩 only for brush/style/framing; replace round ㅇ final of 덩 with angular ㄱ final to form EXACTLY 덕, NEVER 덩. ㄷ at upper left is open to RIGHT with upper+left+lower strokes. ㅓ at upper right has long vertical and middle short arm pointing LEFT. Bottom final ㄱ has horizontal top then downstroke at RIGHT, unmistakably ㄱ and no loop/circle. Match reference broad thick black dry-ink strokes, solid ink cores restrained grain, thin warm ivory contour, sparse close black droplets. Request1024x1024 square transparent. Match reference actual glyph height about78% canvas, top12%, horizontal bottom baseline90%, centered. Compact upright square Hangul block, clear correct jamo and all margins retained. Nothing outside one 덕 and small ink accents: no paper/backdrop/black square/HUD/keyletters/English/labels/additional syllables/punctuation/characters/groundshadow/plaque/sticker. TRUE alpha everywhere outside letter and through openings. Prioritize accurate reading of 덕.",
+      "referenced_image_paths": [
+        "C:/_UnityProjects/ProjectBS/Assets/Prototypes/BattleImpactLab/Art/ReviewRequests/JangdanGlyphs/syllable-dung-v1.png"
+      ],
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "png_color_type": 6,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_zero_pixels": 1104347,
+      "alpha_partial_pixels": 467722,
+      "alpha_solid_pixels": 447,
+      "alpha32_edge_pixels": 0,
+      "alpha32_bbox": [
+        204,
+        146,
+        1043,
+        1140
+      ],
+      "sha256": "6fec3dfef8842dc1a8d1055238e1e292ec35a4253a0e99f77843187b6a88e7be",
+      "original_sha256": "6fec3dfef8842dc1a8d1055238e1e292ec35a4253a0e99f77843187b6a88e7be",
+      "bytes_preserved": true,
+      "requested_size": "1024x1024",
+      "sprite_fileID": 21300000,
+      "sprite_type": 3,
+      "ppu": 100,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "version": "v1",
+      "user_approved": false,
+      "game_applied": false,
+      "unity_import_verified": false
+    }
+  ]
+}

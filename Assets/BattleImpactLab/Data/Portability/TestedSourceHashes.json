@@ -1,0 +1,177 @@
+{
+  "allActiveSourcesMatchPassedUnityRun": true,
+  "date": "2026-10-07",
+  "actualPlayAssertions": 175,
+  "sources": [
+    {
+      "sha256": "EC3CDC7003F4D83C60067AA41D3FAD6AE7F7A923FFA20CAAE80E744300AE89C9",
+      "path": "Editor/AttackPresentation/NativeComboAttackPresentationEditor.cs"
+    },
+    {
+      "sha256": "B33CA486572AAF63FAA8F1A30D46E70EDABCB549335079D369B9FF9F2D47A8C7",
+      "path": "Editor/CommandCombo/NativeCommandPatternStaticTests.cs"
+    },
+    {
+      "sha256": "66EBDF83983877A23B77EC16F197F125133F45ADE4D1791F1B7E2E600E018EBF",
+      "path": "Editor/CommandUI/FixedCommandPrefabBuilder.cs"
+    },
+    {
+      "sha256": "80A1520BD9FA4DD5336DFEFA18EF6939BD689CE82BF502B10521E16E1AB424A0",
+      "path": "Editor/HitFeedback/HitFeedbackAssetBuilder.cs"
+    },
+    {
+      "sha256": "7C93E78E1DDDD948EAB8CD466AA981EEECB9E6E838D969FE7D8C57BBE9C55EB0",
+      "path": "Editor/Motion/MotionBoundaryChecks.cs"
+    },
+    {
+      "sha256": "1E834CC11FD7B03B416F7158EE1E4177791807CC048386303996C2EB6BBFE210",
+      "path": "Editor/Samples/PortableBattleSceneBuilder.cs"
+    },
+    {
+      "sha256": "F9DC13F12B210E6B6AAE959E9BEB85374ABB41F44B2672E1AA4609EA66B31EAA",
+      "path": "Editor/Samples/PortableImportVerification.cs"
+    },
+    {
+      "sha256": "3F34E1527C1D6501D6732129D829CA0E38E7EE3C7B31AA2CD457A035E5DFF025",
+      "path": "Scripts/ActorMotion/MotionController.cs"
+    },
+    {
+      "sha256": "2B48BC2AFCEB4532740D73E5931E86DB75BEB63E9418D887021429FD035ADD5B",
+      "path": "Scripts/ActorMotion/SideDepthPolicy.cs"
+    },
+    {
+      "sha256": "AA75BEBE64C6B0141027DB51846E918247E35A959FA24222E9FB8E0EF3A04407",
+      "path": "Scripts/Adapters/BattleActorBridge.cs"
+    },
+    {
+      "sha256": "A2A593EA07C0C38952A53FF5D005F5CC4E5A2CC82CA9CC3341EA42937D23AF8C",
+      "path": "Scripts/Adapters/BattleCombatBridge.cs"
+    },
+    {
+      "sha256": "622E0C1D6CC6BB41F129CD315A96573F1EAD3710D5A22AC00C6D91ABBEA9EE3E",
+      "path": "Scripts/AttackPresentation/NativeComboAttackPresentation.cs"
+    },
+    {
+      "sha256": "D2D28B9A143813024A52A856762A6A55E5DE183F69072E969EEACFF40E231085",
+      "path": "Scripts/AttackPresentation/Poses/NativeAttackPoseSelection.cs"
+    },
+    {
+      "sha256": "5A82AC3FBF2F95851D569FE798E9A00E8F32E4AE13ABF19454FFBAE01145A2E3",
+      "path": "Scripts/AttackPresentation/Poses/NativeAttackPresentationSettings.cs"
+    },
+    {
+      "sha256": "226A3E4A2B077A0566533E2C4835A92BDC0D175E83E059E219549FA7D829A55A",
+      "path": "Scripts/AttackPresentation/Poses/NativeCommandMotionPolicy.cs"
+    },
+    {
+      "sha256": "E88D324ECCC928F68D32D5A891FEB82ED8F583D4C05BFD5F54F39BC85D12FD51",
+      "path": "Scripts/AttackPresentation/Poses/NativeSpritePoseLease.cs"
+    },
+    {
+      "sha256": "5F3CB7D01486A0EA0102F4313FBFBF7D5F5A1FE23AA48205B711B30C6D0F9286",
+      "path": "Scripts/CommandCombo/ComboStartAction.cs"
+    },
+    {
+      "sha256": "010CD639B240056838CB1C4C8B85492515BDFB3DB979BC17CC082992DE548103",
+      "path": "Scripts/CommandCombo/NativeComboStartPolicy.cs"
+    },
+    {
+      "sha256": "9304D525FBD0B57176EAF27C5C24100529643A8C7D0F0D3A5D42190D81DADD26",
+      "path": "Scripts/CommandCombo/NativeGameSettings.cs"
+    },
+    {
+      "sha256": "939DA38568559E966A5AF3A5AD538E4EDC6FA86C7F5C5BCD2918350FB405F761",
+      "path": "Scripts/CommandCombo/Contracts/LabContracts.cs"
+    },
+    {
+      "sha256": "220F4AB214F3C7CD6D4733B7BAB31252B3BD4BF0F85EDA2E1D51BA40ECAA336E",
+      "path": "Scripts/CommandCombo/Contracts/NativeCommandPattern.cs"
+    },
+    {
+      "sha256": "7B2A64313A1CB1B90F0218669AC56BF87B6421FB2ADC9A66130B255DB2CC20E0",
+      "path": "Scripts/CommandCombo/Judgement/ComboCore.cs"
+    },
+    {
+      "sha256": "F3B25BB27C9BFC305A119F6812E470074DDBF9CD5DDFC52B085A09F39784B739",
+      "path": "Scripts/CommandUI/ApproachingNotesView.cs"
+    },
+    {
+      "sha256": "AD5269BB3331DBE55CFB044F1B2D8E64E2D20F8D31B4E5972E354E74657F21A2",
+      "path": "Scripts/CommandUI/FixedCommandView.cs"
+    },
+    {
+      "sha256": "C06EC240E22E0DE51D1C24C2AA844A93AC150A6DB43BF075CCDE565360CDFC9B",
+      "path": "Scripts/CommandUI/InkBeatSweepView.cs"
+    },
+    {
+      "sha256": "F9FF9B34AAE9E4EBDA50D8069F688406C8EBB20EED2DC7BAFD25D24B13AD6A5C",
+      "path": "Scripts/Coordination/ComboCoordinator.cs"
+    },
+    {
+      "sha256": "59BD861C3D86B35952A2362BE33606F5D966558C797EE59EED74FC0139E454D8",
+      "path": "Scripts/Coordination/NativePresentationEvents.cs"
+    },
+    {
+      "sha256": "A4ABF363EE1A865C6EDA841C68835F7EDD44110A6828B045B690B4E37D2D03AE",
+      "path": "Scripts/HitFeedback/CommandRhythmTextPresenter.cs"
+    },
+    {
+      "sha256": "91C721DF3CDE07010FEEC5EE826D592129679A99C462C826BFDE47A1F095CAA7",
+      "path": "Scripts/HitFeedback/HitFeedbackPresenter.cs"
+    },
+    {
+      "sha256": "E874C57E4386554453125716AB7AE34FC009EC492B357F5267C9CB84EE6CAF07",
+      "path": "Scripts/HitFeedback/HitFeedbackProfile.cs"
+    },
+    {
+      "sha256": "1E0B5D6BA629A4FA78C9FBEADDF3E79EDA0F8BE38148166F2259A1D3009A1EBE",
+      "path": "Scripts/HitFeedback/SharpContactFeedback.cs"
+    },
+    {
+      "sha256": "9EA1BF4211986D0EF98FD5036FA84F655CEA1F2B6F52EF9FBC48AE9FC52EAF36",
+      "path": "Scripts/Samples/SampleCombatBridge.cs"
+    },
+    {
+      "sha256": "DE26482AC49D27296436333D55BD84CCCE97E2E36BE4C9845E4868D1301075C2",
+      "path": "Scripts/Samples/SpriteBattleActor.cs"
+    },
+    {
+      "sha256": "3CF184933391BC853A45FD9783EEB226F5A88F72E285D7C918002EF1523552AC",
+      "path": "Scripts/ScreenEffects/EffectOpacityEnvelope.cs"
+    },
+    {
+      "sha256": "DB4461CE8D31591B92FD421B39D73F9C2A5A5F71BB4A30FA4CD81C2F5955A822",
+      "path": "Scripts/ScreenEffects/NativeCameraBaselineReset.cs"
+    },
+    {
+      "sha256": "F9F73443F86E973F51F927F1CEDAC610E7F55F71BA26ED4623D92B12CAAA2ABC",
+      "path": "Scripts/ScreenEffects/NativeCameraEffect.cs"
+    },
+    {
+      "sha256": "1004A3DD527E69FE31B079BC3CF1307BB2E707A0DBB3CEC35113C631671A7593",
+      "path": "Scripts/ScreenEffects/NativeEffectOptions.cs"
+    },
+    {
+      "sha256": "51580DCC20F153163AE6124D363D75A470443F11251467390E1683D19DC3CE51",
+      "path": "Scripts/ScreenEffects/NativeParticleEffect.cs"
+    },
+    {
+      "sha256": "13819F070346B87C5F1B16BE99BF1BB6CDD8F87C2B9E891AB125224C65E9B470",
+      "path": "Scripts/ScreenEffects/Presentation/NativeScreenFlashEffect.cs"
+    },
+    {
+      "sha256": "4572AD7DC21E2DA1B7B1A796EDFDFE6219B9F15E1AEFFE8ECCA0B2090DAFA91F",
+      "path": "Scripts/ScreenEffects/Presentation/NativeScreenPresentation.cs"
+    },
+    {
+      "sha256": "092D13A04177BE82A7E4BD968800099EAE9B64382A646C3669C301F1703423E5",
+      "path": "Tests/Combo/ComboCoreStaticTests.cs"
+    },
+    {
+      "sha256": "B4A929BF495FFC1CAC2631D8A42B1906063DBD291E1AD58CE6E9651A872CFD50",
+      "path": "Tests/PlayMode/PortableProbeBridge.cs"
+    }
+  ],
+  "sourceCount": 42,
+  "unity": "6000.3.10f1"
+}

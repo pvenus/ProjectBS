@@ -1,0 +1,84 @@
+using System;
+using Character;
+using UnityEngine;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
+
+namespace BattleImpactLab
+{
+    // An explicit action opens the opportunity. It never applies damage or claims a parry.
+    [DefaultExecutionOrder(-23000)]
+    public sealed class NativeComboStartAction : MonoBehaviour
+    {
+        public NativeBattleCommandAdapter Adapter;
+        public KeyCode StartKey = KeyCode.Space;
+        public KeyCode EvadeKey = KeyCode.LeftControl;
+        [Min(0)] public float StartCooldown = .5f;
+        bool manual;
+        KeyCode startKey, evadeKey;
+        Func<bool> previousEvade, ownedEvade;
+        double nextStart;
+        int lastFrame = -1;
+        public string LastResult { get; private set; } = "Waiting for combat";
+        public KeyCode ActiveStartKey => startKey;
+        public KeyCode ActiveEvadeKey => evadeKey;
+
+        void Awake()
+        {
+            if (Adapter == null) Adapter = GetComponent<NativeBattleCommandAdapter>();
+            var settings = Adapter != null ? Adapter.Settings : null;
+            if (settings == null) settings = GetComponent<NativeGameSettings>();
+            manual = settings != null && settings.ComboStart == ComboStartCondition.ManualAction;
+            startKey = StartKey; evadeKey = EvadeKey;
+        }
+        void OnEnable()
+        {
+            if (!manual) return;
+            previousEvade = BattleExtensionHooks.EvadePressedOverride;
+            ownedEvade = EvadePressed;
+            BattleExtensionHooks.EvadePressedOverride = ownedEvade;
+            nextStart = 0; lastFrame = -1;
+        }
+        bool EvadePressed()
+        {
+            if (!isActiveAndEnabled) return previousEvade != null ? previousEvade() : Pressed(KeyCode.Space);
+            return evadeKey != startKey && Pressed(evadeKey);
+        }
+        void LateUpdate()
+        {
+            if (!manual || Adapter == null || Time.deltaTime <= 0 || lastFrame == Time.frameCount || !Pressed(startKey)) return;
+            lastFrame = Time.frameCount;
+            if (Adapter.ClockNow < nextStart) { LastResult = "Start cooldown"; return; }
+            bool started = Adapter.TryStartManualAction();
+            LastResult = started ? "Combo started" : "Blocked or combo already active";
+            if (started) nextStart = Adapter.ClockNow + Mathf.Max(0, StartCooldown);
+        }
+        static bool Pressed(KeyCode key)
+        {
+#if ENABLE_INPUT_SYSTEM
+            if (Keyboard.current == null) return false;
+            string name = key.ToString();
+            if (key >= KeyCode.Alpha0 && key <= KeyCode.Alpha9) name = "Digit" + ((int)key - (int)KeyCode.Alpha0);
+            else if (key >= KeyCode.Keypad0 && key <= KeyCode.Keypad9) name = "Numpad" + ((int)key - (int)KeyCode.Keypad0);
+            else switch (key) {
+                case KeyCode.LeftControl: name="LeftCtrl"; break;
+                case KeyCode.RightControl: name="RightCtrl"; break;
+                case KeyCode.Return: name="Enter"; break;
+                case KeyCode.KeypadEnter: name="NumpadEnter"; break;
+            }
+            return Enum.TryParse(name, true, out Key inputKey) && inputKey != Key.None && Keyboard.current[inputKey].wasPressedThisFrame;
+#elif ENABLE_LEGACY_INPUT_MANAGER
+            return Input.GetKeyDown(key);
+#else
+            return false;
+#endif
+        }
+        void OnDisable()
+        {
+            if (ownedEvade != null && BattleExtensionHooks.EvadePressedOverride == ownedEvade)
+                BattleExtensionHooks.EvadePressedOverride = previousEvade;
+            ownedEvade = null;
+        }
+    }
+}

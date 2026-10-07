@@ -1,0 +1,40 @@
+using UnityEngine;
+
+namespace BattleImpactLab
+{
+    /// <summary>Meeting controls for the preserved native Variant 1 scene.</summary>
+    public sealed class BattleOption1Guide : MonoBehaviour
+    {
+        public NativeGameSettings Settings;
+        public bool ShowControls = true;
+        GUIStyle body;
+
+        void Start()
+        {
+            if (Settings == null) Settings = GetComponent<NativeGameSettings>();
+            Debug.Log("[BattleOption1] Native scene loaded: RhythmText / Free360 / FixedCommand. " +
+                "Command mode: " + (Settings != null ? Settings.CommandSystem.ToString() : "missing settings"), this);
+        }
+
+        void OnGUI()
+        {
+            float width = Mathf.Min(370, Mathf.Max(160, Screen.width - 24));
+            float left = Mathf.Max(12, Screen.width - width - 12);
+            if (GUI.Button(new Rect(left, 12, width, 30),
+                ShowControls ? "Battle 1 - Hide controls" : "Battle 1 - Show controls"))
+                ShowControls = !ShowControls;
+            if (!ShowControls) return;
+            if (body == null) body = new GUIStyle(GUI.skin.label) { wordWrap = true, fontSize = 14 };
+            GUI.Box(new Rect(left, 46, width, 184), GUIContent.none);
+            GUI.Label(new Rect(left + 10, 54, width - 20, 168),
+                "BATTLE 1: RhythmText / Free360 / FixedCommand\n" +
+                "WASD: move   Mouse: aim in any direction\n" +
+                "Left click: native attack / open combo\n" +
+                "J K K L I I I I: eight command attacks\n" +
+                "Space: native evade   C: cancel combo\n" +
+                "Command mode: " + (Settings != null ? Settings.CommandSystem.ToString() : "unbound") +
+                "\nChange Native Game Settings before Play.\n" +
+                "Unapproved UI / pose art uses existing fallback.", body);
+        }
+    }
+}

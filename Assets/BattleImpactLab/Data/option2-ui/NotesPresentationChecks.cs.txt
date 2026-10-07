@@ -1,0 +1,109 @@
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using BattleImpactLab;
+using UnityEngine;
+
+// Renderer carrier, not a Unity GUI or GPU emulator. Runs the actual view and ComboCore source.
+namespace UnityEngine {
+    public class Object { public static implicit operator bool(Object o)=>o!=null; }
+    public class MonoBehaviour : Object { public bool isActiveAndEnabled=true; protected static void Destroy(Object o){} }
+    [AttributeUsage(AttributeTargets.Field)] public class HeaderAttribute:Attribute { public HeaderAttribute(string s){} }
+    [AttributeUsage(AttributeTargets.Field)] public class TooltipAttribute:Attribute { public TooltipAttribute(string s){} }
+    [AttributeUsage(AttributeTargets.Field)] public class MinAttribute:Attribute { public MinAttribute(float f){} }
+    public struct Vector2 { public float x,y; public Vector2(float x,float y){this.x=x;this.y=y;} }
+    public struct Rect { public float x,y,width,height; public Rect(float x,float y,float w,float h){this.x=x;this.y=y;width=w;height=h;} public float xMax=>x+width; public float yMax=>y+height; }
+    public struct Color { public float r,g,b,a; public Color(float r,float g,float b,float a=1){this.r=r;this.g=g;this.b=b;this.a=a;} public static Color white=>new Color(1,1,1); }
+    public static class Mathf {
+        public static float Max(float a,float b)=>Math.Max(a,b); public static int Max(int a,int b)=>Math.Max(a,b);
+        public static float Min(float a,float b)=>Math.Min(a,b); public static int Min(int a,int b)=>Math.Min(a,b);
+        public static float Clamp(float f,float lo,float hi)=>f<lo?lo:f>hi?hi:f; public static int Clamp(int f,int lo,int hi)=>f<lo?lo:f>hi?hi:f;
+        public static float Clamp01(float f)=>Clamp(f,0,1); public static int RoundToInt(float f)=>(int)Math.Round(f); public static float Sqrt(float f)=>(float)Math.Sqrt(f);
+    }
+    public class Font:Object { public static Font CreateDynamicFontFromOSFont(string[] s,int n)=>new Font(); }
+    public enum TextAnchor { MiddleCenter } public enum FontStyle { Bold } public enum TextClipping { Clip }
+    public class GUIStyle { public GUIStyle(){} public GUIStyle(GUIStyle s){} public TextAnchor alignment; public FontStyle fontStyle; public TextClipping clipping; public Font font; public int fontSize; }
+    public enum TextureFormat { RGBA32 } public enum HideFlags { HideAndDontSave }
+    public class Texture2D:Object { public string name; public HideFlags hideFlags; public Texture2D(int w,int h,TextureFormat f,bool b){} public static Texture2D whiteTexture=new Texture2D(1,1,TextureFormat.RGBA32,false); public void SetPixels(Color[] p){} public void Apply(){} }
+    public class GUISkin { public GUIStyle label=new GUIStyle(); }
+    public static class GUI {
+        public static Color color=Color.white; public static GUISkin skin=new GUISkin(); public static int Groups,Draws; public static List<string> Labels=new List<string>();
+        static void RectCheck(Rect r){if(float.IsNaN(r.x)||float.IsNaN(r.y)||float.IsNaN(r.width)||float.IsNaN(r.height)||float.IsInfinity(r.x)||float.IsInfinity(r.y)||float.IsInfinity(r.width)||float.IsInfinity(r.height)||r.width<0||r.height<0)throw new Exception("Invalid GUI rect");}
+        public static void BeginGroup(Rect r){RectCheck(r);Groups++;} public static void EndGroup(){if(--Groups<0)throw new Exception("Unbalanced GUI groups");}
+        public static void DrawTexture(Rect r,Texture2D t){RectCheck(r);Draws++;} public static void Label(Rect r,string s,GUIStyle style){RectCheck(r);Labels.Add(s);}
+        public static void Clear(){Groups=Draws=0;Labels.Clear();}
+    }
+    public static class Screen { public static int width=1280,height=720; }
+    public static class Time { public static int frameCount; }
+    public enum KeyCode { J,K,L,I }
+    public static class Input { public static HashSet<KeyCode> Pressed=new HashSet<KeyCode>(); public static bool GetKeyDown(KeyCode k)=>Pressed.Contains(k); }
+}
+
+static class NotesChecks {
+    static int checks;
+    static void Check(bool ok,string name){checks++;if(!ok)throw new Exception(name);}
+    static void Invoke(object view,string name)=>view.GetType().GetMethod(name,BindingFlags.NonPublic|BindingFlags.Instance).Invoke(view,null);
+    static T Field<T>(object view,string name)=>(T)view.GetType().GetField(name,BindingFlags.NonPublic|BindingFlags.Instance).GetValue(view);
+    static CommandProfile Profile(CommandInputMode mode=CommandInputMode.Rhythm)=>new CommandProfile {InputMode=mode,Steps=new[]{
+        new CommandStep{Symbol="덩",Action="J",Offset=.8f},new CommandStep{Symbol="기덕",Action="K",Offset=1.4f},new CommandStep{Symbol="기덕",Action="K",Offset=1.7f},
+        new CommandStep{Symbol="쿵",Action="L",Offset=2.3f},new CommandStep{Symbol="더러러러",Action="I",Offset=2.9f},new CommandStep{Symbol="더러러러",Action="I",Offset=3.1f},
+        new CommandStep{Symbol="더러러러",Action="I",Offset=3.3f},new CommandStep{Symbol="더러러러",Action="I",Offset=3.5f}}};
+    static ComboOpportunity Opportunity(string id="manual")=>new ComboOpportunity{Id=id,State=OpportunityState.Active,Profile=Profile(),OpenedAt=0};
+    static void Draw(ApproachingNotesView view){GUI.Clear();GUI.color=new Color(.1f,.2f,.3f,.4f);Invoke(view,"OnGUI");Check(GUI.Groups==0,"Balanced GUI groups");Check(Math.Abs(GUI.color.a-.4f)<.0001f,"GUI color restored");}
+    static void Layout(float w,float h,Vector2 anchor,Vector2 offset,float width,float height){
+        var l=ApproachingNotesView.CalculateLayout(w,h,anchor,offset,width,height); w=Math.Max(1,w);h=Math.Max(1,h);
+        foreach(var r in new[]{l.Board,l.Header,l.Rail,l.Caption,l.History}){
+            Check(r.width>=0&&r.height>=0&&!float.IsNaN(r.x)&&!float.IsNaN(r.y),"Positive finite layout");
+            Check(r.x>=-.001f&&r.y>=-.001f&&r.xMax<=w+.001f&&r.yMax<=h+.001f,"Layout inside viewport");}
+    }
+    static void Main(){
+        Check(Math.Abs(ApproachingNotesView.NotePosition(800,600,2,2)-200)<.001,"Approach start");
+        Check(Math.Abs(ApproachingNotesView.NotePosition(800,600,1,2)-500)<.001,"Approach middle");
+        Check(ApproachingNotesView.NotePosition(800,600,0,2)==800,"Arrival");
+        Check(ApproachingNotesView.NotePosition(800,600,-.2,2)>800,"Late note moves beyond target");
+        Check(!float.IsInfinity(ApproachingNotesView.NotePosition(800,600,.2,0)),"Zero duration safeguard");
+        foreach(var size in new[]{new Vector2(2560,1440),new Vector2(1280,720),new Vector2(640,360),new Vector2(320,180),new Vector2(64,32),new Vector2(1,1),new Vector2(0,0)})
+            foreach(var a in new[]{new Vector2(.5f,.72f),new Vector2(-20,50)})Layout(size.x,size.y,a,new Vector2(-10000,10000),920,94);
+        Layout(640,360,new Vector2(float.NaN,float.PositiveInfinity),new Vector2(float.NaN,float.NegativeInfinity),-9,-2);
+        Layout(640,360,new Vector2(.5f,.72f),new Vector2(),float.NaN,float.PositiveInfinity);
+        var p=Profile();int first,last;
+        ApproachingNotesView.PhraseRange(p.Steps,0,out first,out last);Check(first==0&&last==0,"Dung one note");
+        ApproachingNotesView.PhraseRange(p.Steps,2,out first,out last);Check(first==1&&last==2,"GiDeok shared two notes");
+        ApproachingNotesView.PhraseRange(p.Steps,3,out first,out last);Check(first==3&&last==3,"Kung one note");
+        ApproachingNotesView.PhraseRange(p.Steps,6,out first,out last);Check(first==4&&last==7,"Roll shared four notes");
+        var view=new ApproachingNotesView{CaptureKeyboard=false};var manual=Opportunity();view.Present(manual,0);
+        view.ShowJudgement(new CommandJudgement{OpportunityId="stale",StepIndex=0,Grade=JudgementGrade.Perfect});Check(!Field<JudgementGrade?[]>(view,"grades")[0].HasValue,"Stale judgement ignored");
+        manual.StepIndex=2;view.Present(manual,1.5);Check(!Field<JudgementGrade?[]>(view,"grades")[0].HasValue,"Step index is not success evidence");
+        foreach(var grade in new[]{JudgementGrade.Perfect,JudgementGrade.Good,JudgementGrade.Bad,JudgementGrade.Fail}){
+            view.ShowJudgement(new CommandJudgement{OpportunityId=manual.Id,StepIndex=2,Grade=grade});Check(Field<JudgementGrade?[]>(view,"grades")[2]==grade,"Actual grade stored");Check(Field<JudgementGrade?>(view,"pulseGrade")==grade,"Pulse uses received grade");}
+        view.Present(Opportunity("new"),2);Check(!Field<JudgementGrade?>(view,"pulseGrade").HasValue&&Field<JudgementGrade?[]>(view,"grades")[2]==null,"New opportunity clears presentation");
+        Input.Pressed.Clear();Time.frameCount=100;
+        var core=new ComboCore(Profile(CommandInputMode.SequenceOnly));var realView=new ApproachingNotesView();
+        core.Judged+=realView.ShowJudgement;int intents=0;realView.InputIntent+=action=>{intents++;core.Input(new CommandInputIntent{OpportunityId=core.Active.Id,Action=action,At=100});};
+        core.Commit(new AttackCommitted{CasterId="seojin",ExecutionId="sequence",At=0});
+        for(int i=0;i<8;i++){
+            Input.Pressed.Clear();Input.Pressed.Add((KeyCode)Enum.Parse(typeof(KeyCode),core.Active.Profile.Steps[i].Action));Time.frameCount++;
+            realView.Present(core.Active,100);int before=intents;realView.Present(core.Active,100);Check(intents==before,"One poll per frame");
+        }
+        Check(intents==8&&core.Active.State==OpportunityState.Success,"Real core eight inputs complete");
+        var grades=Field<JudgementGrade?[]>(realView,"grades");Check(grades.Length==8&&Array.TrueForAll(grades,g=>g==JudgementGrade.Good),"Eight success receipts retained");
+        realView.Present(null,100.1);Draw(realView);Check(GUI.Labels.Count>=8&&GUI.Labels.Contains("I G"),"Terminal null displays final eighth receipt");
+        realView.Present(null,102);GUI.Clear();Invoke(realView,"OnGUI");Check(GUI.Draws==0&&GUI.Labels.Count==0,"Result expiry hides board");
+        Invoke(realView,"OnDisable");Check(Field<JudgementGrade?[]>(realView,"grades").Length==0&&Field<string>(realView,"trackedId")==null&&!Field<JudgementGrade?>(realView,"pulseGrade").HasValue,"Disable clears history and pulse");
+        Input.Pressed.Clear();Time.frameCount++;
+        var failCore=new ComboCore(Profile());var failView=new ApproachingNotesView{CaptureKeyboard=false};failCore.Judged+=failView.ShowJudgement;
+        failCore.Commit(new AttackCommitted{CasterId="seojin",ExecutionId="fail",At=0});failView.Present(failCore.Active,.8);
+        failCore.Input(new CommandInputIntent{OpportunityId=failCore.Active.Id,Action="K",At=.8});Check(Field<JudgementGrade?[]>(failView,"grades")[0]==JudgementGrade.Fail,"Wrong key records Fail");
+        Draw(failView);failView.Present(null,1);Draw(failView);Check(GUI.Labels.Contains("J ×"),"Failed history retained after null");
+        foreach(var state in new[]{OpportunityState.Cancelled,OpportunityState.Expired}){
+            var terminal=Opportunity(state.ToString());failView.Present(terminal,3);terminal.State=state;failView.Present(terminal,3.1);failView.Present(null,3.2);Draw(failView);Check(GUI.Draws>0,"Cancellation/expiry result visible");
+        }
+        var visual=Opportunity("geometry");view.Present(visual,0);
+        foreach(var dimensions in new[]{new Vector2(1280,720),new Vector2(320,180),new Vector2(64,32),new Vector2(1,1)}){
+            Screen.width=(int)dimensions.x;Screen.height=(int)dimensions.y;
+            foreach(var mode in new[]{ApproachingNoteExposure.CurrentPhrase,ApproachingNoteExposure.AllUpcoming}){view.Exposure=mode;visual.StepIndex=6;view.Present(visual,3.3);Draw(view);Check(GUI.Draws>0,"Both exposure modes draw safely");}
+        }
+        var malformed=new ApproachingNotesView{CaptureKeyboard=false};malformed.Present(new ComboOpportunity{Id="empty",State=OpportunityState.Active,Profile=null},0);GUI.Clear();Invoke(malformed,"OnGUI");Check(GUI.Draws==0,"Empty data exits safely");
+        Console.WriteLine("PASS: "+checks+" source checks; actual Unity GUI/GPU and physical device input are unverified.");
+    }
+}

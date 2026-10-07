@@ -1,0 +1,19 @@
+# Portable folder integration — 2026-10-07
+
+Current root: **Assets/BattleImpactLab**, replacing Assets/Prototypes/BattleImpactLab. All required runtime scripts, four standalone scenes, art/font, data, prefabs and Editor tools are contained here. No asmdef/asmref or broad Core folder remains.
+
+CommandCombo / CommandUI / AttackPresentation / ActorMotion / HitFeedback / ScreenEffects are connected by Coordination. Adapters holds the explicit actor/combat contracts; Samples supplies replaceable sprite combat. Existing script GUIDs were preserved when moving reusable features. Four original Assets/Scripts changes were reversed with a scoped reverse patch; BattleExtensionHooks.cs/meta was removed. Their original code/diff and the old native scenes/controllers are passive text in Archives/ProjectBS. Unrelated dirty repository changes were not reverted.
+
+The portable demos use byte-identical copies of the real Chapter 1 first-battle background, Seojin/raider idle sprites and Korean font, with new distinct GUIDs. SourceAssets.json records paths and hashes. The six approved v2 poses retain their approval; new glyphs remain unapproved and disabled. This is sample combat through bridges; the complete ProjectBS GameSession/SO/chapter/enemy-AI flow remains in the host project and historical text, rather than a runtime package dependency.
+
+## Verification
+
+- **Actual isolated Unity Import/Play Mode: PASS, 175 assertions**, Editor 6000.3.10f1, normal Play domain reload, batchmode/nographics. Only this folder was copied into an otherwise empty project; only built-in modules were enabled. Evidence: UnityPlayModeEvidence.txt and VerifiedUnityModules.json. Full local log: Artifacts/BattleImpactLabPortability/final/UnityImportPlayMode.log.
+- Four scene dependency closures pass. Actual runtime checks prove eight rhythm inputs → eight committed attacks, positive damage, one glyph per commit, no starter glyph, restored player pose, visible enemy bodies, shared-clock pause, pause-budget cleanup, explicit physics-step attack movement and real Collider2D wall sweep.
+- Adversarial runtime checks prove async dedup, stale/paused/input-blocked callbacks, missing-callback timeout, old-backend cancellation on swap, stagger input authority, reentrant cancellation, earlier-success queue preservation after a failed key, invalid basic/damage timestamps, Always restart ordering and distinct coordinator command receipts.
+- Standalone Unity API compilation passes Legacy / InputSystem / Both without ProjectBS DLLs. PortableFolder and independent Review boundary checks pass metadata coverage, unique GUIDs, serialized-reference closure, no native type dependency and no Assets/Scripts hooks. Current live counts are emitted by those scripts; receipt files themselves add metadata without changing runtime behavior.
+- Existing pure ComboCore / eight-syllable mapping regression, 232 note checks, 24 portable attack checks and screen pulse/lifecycle regression pass after feature-path updates. Stub/static carriers are not substitutes for the actual Unity runtime evidence above.
+
+The empty-project Editor logged a UnityEditor.Search startup indexing exception; the verifier uses Editor update and domain-reload persistence, and all 175 product/runtime checks completed with PASS. Physical keyboard/mouse sampling and final GPU UI/layout/visual quality remain unverified. Motion was stepped explicitly during Play Mode; this does not claim a natural rendered-frame timing demonstration or an end-user visual approval.
+
+At the completion of this implementation/verification increment, no Git branch/staging/commit/push had been performed. Publication scope is Assets/BattleImpactLab and Assets/BattleImpactLab.meta. README describes folder import, sample controls, host bridge responsibilities and Inspector tuning.
